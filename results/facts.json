@@ -1,0 +1,226 @@
+{
+ "corpus": {
+  "sections": 2359,
+  "words": 390539,
+  "sections_by_source": {
+   "pipeline-series": 376,
+   "scikit-learn": 596,
+   "lightgbm": 246,
+   "mlflow": 1141
+  },
+  "chunks": 2261,
+  "vector_size": 1024,
+  "vectors_mb": 9.3
+ },
+ "questions": {
+  "all": 124,
+  "dev": 41,
+  "test": 83,
+  "unanswerable": 24,
+  "by_type": {
+   "dev": {
+    "compare": 3,
+    "how": 11,
+    "lookup": 4,
+    "multi": 3,
+    "unanswerable": 8,
+    "why": 12
+   },
+   "test": {
+    "compare": 7,
+    "how": 29,
+    "lookup": 11,
+    "multi": 7,
+    "unanswerable": 16,
+    "why": 13
+   }
+  },
+  "agent_tasks": {
+   "calc": 8,
+   "hop": 6
+  },
+  "injection_tests": 12,
+  "pooling": {
+   "candidates_read": 1884,
+   "sections_added": 18,
+   "questions_corrected": 15
+  }
+ },
+ "seconds": {
+  "closed9b": {
+   "median_total": 3.85,
+   "median_reading_prompt": 0.23,
+   "median_writing_answer": 3.62
+  },
+  "rag4b": {
+   "median_total": 5.29,
+   "median_reading_prompt": 3.39,
+   "median_writing_answer": 1.81
+  },
+  "rag9b": {
+   "median_total": 9.83,
+   "median_reading_prompt": 6.91,
+   "median_writing_answer": 2.47
+  },
+  "agent9b": {
+   "median_total": 10.53,
+   "median_reading_prompt": 6.07,
+   "median_writing_answer": 3.84
+  }
+ },
+ "tokens": {
+  "closed9b": {
+   "mean_in": 80,
+   "mean_out": 113,
+   "in_per_out": 0.7
+  },
+  "rag4b": {
+   "mean_in": 2182,
+   "mean_out": 82,
+   "in_per_out": 26.6
+  },
+  "rag9b": {
+   "mean_in": 2182,
+   "mean_out": 88,
+   "in_per_out": 24.9
+  },
+  "agent9b": {
+   "mean_in": 2987,
+   "mean_out": 137,
+   "in_per_out": 21.8
+  }
+ },
+ "agent": {
+  "searches_per_question": {
+   "0": 3,
+   "1": 75,
+   "2": 3,
+   "3": 2
+  },
+  "first_search_same_as_question": 0
+ },
+ "good_by_type": {
+  "closed9b": {
+   "compare": [
+    1,
+    7
+   ],
+   "how": [
+    2,
+    29
+   ],
+   "lookup": [
+    0,
+    11
+   ],
+   "multi": [
+    0,
+    7
+   ],
+   "unanswerable": [
+    6,
+    16
+   ],
+   "why": [
+    3,
+    13
+   ]
+  },
+  "rag4b": {
+   "compare": [
+    3,
+    7
+   ],
+   "how": [
+    18,
+    29
+   ],
+   "lookup": [
+    8,
+    11
+   ],
+   "multi": [
+    3,
+    7
+   ],
+   "unanswerable": [
+    16,
+    16
+   ],
+   "why": [
+    7,
+    13
+   ]
+  },
+  "rag9b": {
+   "compare": [
+    5,
+    7
+   ],
+   "how": [
+    19,
+    29
+   ],
+   "lookup": [
+    8,
+    11
+   ],
+   "multi": [
+    5,
+    7
+   ],
+   "unanswerable": [
+    15,
+    16
+   ],
+   "why": [
+    9,
+    13
+   ]
+  },
+  "agent9b": {
+   "compare": [
+    2,
+    7
+   ],
+   "how": [
+    18,
+    29
+   ],
+   "lookup": [
+    8,
+    11
+   ],
+   "multi": [
+    5,
+    7
+   ],
+   "unanswerable": [
+    11,
+    16
+   ],
+   "why": [
+    5,
+    13
+   ]
+  }
+ },
+ "good_if_local_judge_were_believed": {
+  "closed9b": {
+   "judge": 0.325,
+   "used": 0.145
+  },
+  "rag4b": {
+   "judge": 0.735,
+   "used": 0.663
+  },
+  "rag9b": {
+   "judge": 0.783,
+   "used": 0.735
+  },
+  "agent9b": {
+   "judge": 0.735,
+   "used": 0.59
+  }
+ }
+}
