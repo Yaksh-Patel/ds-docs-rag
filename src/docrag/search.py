@@ -66,9 +66,13 @@ class Index:
         return [int(i) for i in np.argsort(-(self.vectors @ self.query_vector(q)))[:k]]
 
     def hybrid(self, q: str, k: int, depth=50) -> list[int]:
+        return self.fuse([q], [q], k, depth)
+
+    def fuse(self, keyword_qs: list[str], vector_qs: list[str], k: int, depth=50) -> list[int]:
         """Reciprocal rank fusion: add 1 / (60 + rank) from each list. Uses ranks, so the scales never clash."""
         score: dict[int, float] = {}
-        for ranked in (self.keyword(q, depth), self.vector(q, depth)):
+        lists = [self.keyword(q, depth) for q in keyword_qs] + [self.vector(q, depth) for q in vector_qs]
+        for ranked in lists:
             for rank, i in enumerate(ranked):
                 score[i] = score.get(i, 0) + 1 / (RRF_K + rank + 1)
         return sorted(score, key=score.get, reverse=True)[:k]
