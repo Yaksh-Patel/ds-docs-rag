@@ -25,6 +25,8 @@ Then on yaksh-patel.github.io: four posts, a one-sheet flow chart, interview que
 - Site (2026-12-29, repo Yaksh-Patel.github.io): four posts (series key `llm-app`), `/blog/llm-sheet/`, `/blog/llm-questions/` (32 questions),
   Work page `docs Q&A`, Resources section 03, and one link each from ML Atlas topics 42, 44, 45 and 64. A fresh reviewer checked every number
   against `results/`; another read it as a newcomer. Page checks clean on phone and desktop.
+- Chat page for the browser (2026-12-29): `python -m docrag.web`, one local server file and `page.html`, no new packages. The README's
+  install steps were followed on a fresh clone. Browser test: `../.site-checks/chk/ragweb.mjs`.
 
 ## Next
 Nothing is pending. Start only what the owner asks for.
@@ -52,10 +54,10 @@ Nothing is pending. Start only what the owner asks for.
 - Local models only: qwen3.5:9b and :4b answer, gemma4:e4b was tried as judge, qwen3-embedding:0.6b embeds. Rerankers: MiniLM, BGE base.
 - Settings are chosen on dev questions; test is reported once.
 - No vector database: a few thousand vectors don't need one.
-- No live chatbot on the site. Saved real answers instead.
+- No live chatbot on the site: GitHub Pages can't run a model. The chat page comes with the repo and runs locally.
 
 ## Restarting after a break
 - Start the models: `OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 ollama serve`
 - `uv sync`, then `ollama list` should show the four models above.
-- `uv` is not installed system-wide on this Mac: `.venv/bin/python -m ...` works without it.
+- `uv` is not installed on this Mac: `.venv/bin/python -m docrag.web` (or `docrag.answer`) works without it.
 - Pushing needs SSH over port 443 when port 22 times out.

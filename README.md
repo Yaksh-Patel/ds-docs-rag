@@ -1,7 +1,7 @@
 # ds-docs-rag
 
 An assistant that answers data science questions from real documentation, cites its sources and says so when the docs don't have the
-answer. It runs on a laptop with open models, at no cost. The point of the project is the measuring: 83 held-back test questions,
+answer. It runs on a laptop with open models, at no cost, in the [browser or the terminal](#run-it-on-your-computer). The point of the project is the measuring: 83 held-back test questions,
 an answer key completed by pooling, and a check on the judge itself.
 
 **Docs:** the scikit-learn 1.10, LightGBM 4.7 and MLflow 3.19 documentation, plus my
@@ -35,20 +35,86 @@ an answer key completed by pooling, and a check on the judge itself.
 Files: [summary](results/summary.json), [search, test](results/search_test.json), [judge check](results/judge_check.json),
 [rewriting, test](results/rewrite_test.json), [sizes and timings](results/facts.json), and every answer in `results/answers_*.jsonl`.
 
-## Run it
+## Run it on your computer
 
-You need [uv](https://docs.astral.sh/uv/) and [Ollama](https://ollama.com), about 10 GB of disk and 16 GB of memory.
+It needs about 10 GB of disk and 16 GB of memory. Everything runs locally, so there is no
+account, key or cost. I tested these steps on a Mac with an M2 Pro; Linux and Windows are not tested.
+
+**1. Install the two tools.** [uv](https://docs.astral.sh/uv/getting-started/installation/) sets up Python and the packages.
+[Ollama](https://ollama.com/download) runs the models. On a Mac with [Homebrew](https://brew.sh):
 
 ```sh
-git clone https://github.com/Yaksh-Patel/ds-docs-rag && cd ds-docs-rag
-uv sync
-ollama serve &                       # skip this if the Ollama app is already running
-ollama pull qwen3-embedding:0.6b && ollama pull qwen3.5:9b
-uv run python -m docrag.answer "Why did my ROC AUC move after I calibrated the model?"
+brew install uv ollama
 ```
 
-The first question builds the search index, which takes a few minutes. With less memory, pull `qwen3.5:4b` and set `ANSWER` to it in
-`src/docrag/llm.py`.
+**2. Get the code.** `uv sync` installs the exact package versions in `uv.lock`, and Python too if you need it.
+
+```sh
+git clone https://github.com/Yaksh-Patel/ds-docs-rag
+cd ds-docs-rag
+uv sync
+```
+
+**3. Start Ollama** and leave it running in its own terminal. Skip this if the Ollama app is already open.
+
+```sh
+ollama serve
+```
+
+**4. Download the models,** once, in a second terminal:
+
+```sh
+ollama pull qwen3-embedding:0.6b    # search, 0.6 GB
+ollama pull qwen3.5:9b              # answers, 7.6 GB
+```
+
+| Model | Used for | ID when tested |
+|---|---|---|
+| `qwen3-embedding:0.6b` | search (required) | `ac6da0dfba84` |
+| `qwen3.5:9b` | answers | `d63f830f28d5` |
+| `qwen3.5:4b`, 4 GB | faster answers, less memory, more mistakes | `7f3251fa6878` |
+
+`ollama list` shows your IDs. A different one means the model has been updated or built for another system, so answers may differ from the
+results above. Tested with Ollama 0.40.
+
+**5. Ask something,** from the `ds-docs-rag` folder. In your browser:
+
+```sh
+uv run python -m docrag.web
+```
+
+This opens http://127.0.0.1:8017. The page shows the answer as it is written, and each citation opens the passage it came from. Only your
+own computer can reach it. Press Ctrl+C in the terminal to stop it.
+
+![The chat page: a question, an answer with numbered citations, and the list of sources the search found](docs/chat.png)
+
+Or in the terminal:
+
+```sh
+uv run python -m docrag.answer "How do I stop LightGBM from overfitting on a small dataset?"
+```
+
+The first question builds the search index, which took about four minutes on my laptop. After that, expect about 10 seconds an answer, and longer when the model
+has to load. Each question stands alone: it doesn't remember the one before.
+
+### Questions to try
+
+- A symptom, without the feature's name: "My model file won't load on the server after I upgraded scikit-learn." Search is weakest here.
+- Something the docs don't cover: "How do I resume a crashed Optuna study?" It should say it can't find that.
+- A false assumption: "Which value of LightGBM's grow_policy builds trees level by level?" There is no such setting.
+
+### If something goes wrong
+
+| What you see | What to do |
+|---|---|
+| `Connection refused`, or "Ollama isn't running" | Start it: `ollama serve` |
+| `404 Not Found` for `/api/chat` or `/api/embed` | A model is missing: repeat step 4 |
+| `address already in use` from `ollama serve` | Ollama is already running, so carry on |
+| "Port 8017 is in use" | `uv run python -m docrag.web --port 8018` |
+| Very slow, or the computer struggles | `ollama pull qwen3.5:4b`, then pick it in the page's Model list. For the terminal, set `ANSWER` to it in `src/docrag/llm.py` |
+| `uv: command not found` | Open a new terminal after installing it |
+
+To remove everything, delete the folder and run `ollama rm qwen3.5:9b qwen3-embedding:0.6b`.
 
 ## Rerun the tests
 

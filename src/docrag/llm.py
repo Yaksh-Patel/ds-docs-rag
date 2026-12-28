@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import json
 import os
+from collections.abc import Iterator
 
 import httpx
 import numpy as np
@@ -39,6 +41,34 @@ def chat(
         "s_prompt": d.get("prompt_eval_duration", 0) / 1e9,
         "s_answer": d.get("eval_duration", 0) / 1e9,
     }
+
+
+def stream(messages, model=ANSWER, max_tokens=500, ctx=8192, seed=7) -> Iterator[str]:
+    """The same call as chat, giving the words as they are written. Closing the generator stops the model."""
+    body = {
+        "model": model, "messages": messages, "stream": True, "think": False, "keep_alive": "10m",
+        "options": {"temperature": 0, "seed": seed, "num_ctx": ctx, "num_predict": max_tokens},
+    }  # fmt: skip
+    with _client.stream("POST", "/api/chat", json=body) as r:
+        if r.is_error:
+            r.read()
+        r.raise_for_status()
+        for line in r.iter_lines():
+            d = json.loads(line)
+            if "error" in d:
+                raise RuntimeError(d["error"])
+            if text := d.get("message", {}).get("content"):
+                yield text
+
+
+def installed() -> list[str] | None:
+    """The models Ollama has, or None if Ollama isn't running."""
+    try:
+        r = _client.get("/api/tags", timeout=3)
+        r.raise_for_status()
+        return [m["name"] for m in r.json()["models"]]
+    except httpx.HTTPError:
+        return None
 
 
 def embed(texts: list[str], batch=32) -> np.ndarray:

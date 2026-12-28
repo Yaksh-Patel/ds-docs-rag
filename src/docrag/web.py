@@ -1,0 +1,168 @@
+"""Ask questions in the browser: python -m docrag.web, then open http://127.0.0.1:8017
+
+A small local server from the standard library. It listens on this machine only and sends nothing anywhere else.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import threading
+import time
+import webbrowser
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+import httpx
+
+from docrag import llm
+from docrag.answer import cited, prompt, refused
+from docrag.settings import FINAL
+
+PAGE = Path(__file__).with_name("page.html")
+MODELS = [llm.ANSWER, llm.SMALL]
+MAX_QUESTION = 2000
+_busy = threading.Lock()  # one question at a time: a laptop has room for one model
+_index = None
+
+
+def get_index():
+    global _index
+    if _index is None:
+        from docrag.search import build
+
+        ix = build()
+        ix.vectors, ix.bm25  # noqa: B018 - load both now; the first time ever this embeds every chunk
+        _index = ix
+    return _index
+
+
+def status() -> dict:
+    have = llm.installed()
+    return {"running": have is not None, "models": [m for m in MODELS if m in (have or [])],
+            "search_model": llm.EMBED in (have or []), "need": {"answer": MODELS, "search": llm.EMBED}}  # fmt: skip
+
+
+def ask(q: str, model: str):
+    """Yield events: stage, sources, text (many), done."""
+    t = time.perf_counter()
+    if _index is None:
+        yield {"stage": "Loading the search index. The very first time this takes a few minutes."}
+    index = get_index()
+    yield {"stage": "Searching the docs"}
+    found = index.search(q, **FINAL)
+    yield {"sources": [{"head": c["head"], "url": c["url"], "text": c["text"]} for c in found]}
+    yield {"stage": "Reading the sources"}
+    text = ""
+    for piece in llm.stream(prompt(q, found), model=model):
+        text += piece
+        yield {"text": piece}
+    marks = cited(text)
+    yield {"done": True, "cited": [m for m in marks if 1 <= m <= len(found)], "refused": refused(text),
+           "bad_citations": [m for m in marks if not 1 <= m <= len(found)],
+           "seconds": round(time.perf_counter() - t, 1), "model": model}  # fmt: skip
+
+
+def explain(e: Exception) -> str:
+    if isinstance(e, httpx.ConnectError):
+        return "Ollama isn't running. Start it with: ollama serve"
+    if isinstance(e, httpx.HTTPStatusError) and e.response.status_code == 404:
+        return f"A model is missing. Run: ollama pull {llm.EMBED} && ollama pull {llm.ANSWER}"
+    return f"Something went wrong: {e}"
+
+
+class Handler(BaseHTTPRequestHandler):
+    def _allowed(self) -> bool:
+        """Only this page may talk to the server, not some other website open in the same browser."""
+        port = self.server.server_address[1]
+        return self.headers.get("Host") in (f"127.0.0.1:{port}", f"localhost:{port}")
+
+    def _send(self, code: int, body: bytes, kind="application/json"):
+        self.send_response(code)
+        self.send_header("Content-Type", f"{kind}; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        if not self._allowed():
+            self._send(403, b"{}")
+        elif self.path == "/":
+            self._send(200, PAGE.read_bytes(), "text/html")
+        elif self.path == "/status":
+            self._send(200, json.dumps(status()).encode())
+        else:
+            self._send(404, b"{}")
+
+    def do_POST(self):
+        # Other sites can't send JSON here without the browser asking first, and this server never says yes
+        if (
+            not self._allowed()
+            or self.headers.get("Content-Type") != "application/json"
+            or self.path != "/ask"
+        ):
+            return self._send(403, b"{}")
+        try:
+            size = int(self.headers.get("Content-Length", 0))
+            body = json.loads(self.rfile.read(size)) if 0 < size < 20_000 else {}
+            q, model = str(body.get("q", "")).strip(), body.get("model", llm.ANSWER)
+        except (ValueError, AttributeError):
+            return self._send(400, b"{}")
+        if not q or len(q) > MAX_QUESTION or model not in MODELS:
+            return self._send(400, b"{}")
+        self.send_response(200)
+        self.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        try:
+            if not _busy.acquire(blocking=False):
+                self._event({"stage": "Waiting for the question before this one"})
+                _busy.acquire()
+            try:
+                events = ask(q, model)
+                try:
+                    for e in events:
+                        self._event(e)
+                finally:
+                    events.close()  # the reader pressed Stop or left: stop the model too
+            finally:
+                _busy.release()
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+        except Exception as e:  # noqa: BLE001 - the page shows the message
+            self._event({"error": explain(e)})
+
+    def _event(self, e: dict):
+        self.wfile.write(json.dumps(e, ensure_ascii=False).encode() + b"\n")
+        self.wfile.flush()
+
+    def log_message(self, *_):
+        pass
+
+
+def main():
+    a = argparse.ArgumentParser(description="Ask the docs in your browser.")
+    a.add_argument("--port", type=int, default=8017)
+    a.add_argument("--no-open", action="store_true", help="don't open the browser")
+    a = a.parse_args()
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
+    except OSError:
+        raise SystemExit(f"Port {a.port} is in use. Try: python -m docrag.web --port {a.port + 1}") from None
+    server.daemon_threads = True
+    url = f"http://127.0.0.1:{a.port}"
+    print(f"Ask the docs at {url}  (Ctrl+C to stop)", flush=True)
+    s = status()
+    if not s["running"]:
+        print("Ollama isn't running yet. In another terminal: ollama serve", flush=True)
+    if not a.no_open:
+        webbrowser.open(url)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nStopped")
+
+
+if __name__ == "__main__":
+    main()

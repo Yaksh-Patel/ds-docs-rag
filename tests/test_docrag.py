@@ -99,3 +99,49 @@ def test_questions_point_at_real_sections(sections):
         assert set(q["gold"]) <= ids and q["split"] in ("dev", "test"), q["id"]
         assert bool(q["gold"]) != (q["type"] == "unanswerable"), q["id"]
         assert json.dumps(q)
+
+
+@pytest.fixture
+def server():
+    import threading
+    from http.server import ThreadingHTTPServer
+
+    from docrag import web
+
+    s = ThreadingHTTPServer(("127.0.0.1", 0), web.Handler)
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{s.server_address[1]}"
+    s.shutdown()
+    s.server_close()
+
+
+def test_web_page_answers_with_sources(server, monkeypatch):
+    import httpx
+
+    from docrag import web
+
+    chunk = {
+        "id": "0",
+        "sections": ["a"],
+        "url": "https://x.org",
+        "head": "a page",
+        "text": "num_leaves is 31",
+    }
+    monkeypatch.setattr(web, "_index", type("Fake", (), {"search": lambda self, q, **how: [chunk]})())
+    monkeypatch.setattr(web.llm, "stream", lambda msgs, model: iter(["It is 31 ", "[1] and [4]."]))
+    assert "Ask the docs" in httpx.get(server).text
+    events = [json.loads(x) for x in httpx.post(server + "/ask", json={"q": "default?"}).text.splitlines()]
+    assert "".join(e.get("text", "") for e in events) == "It is 31 [1] and [4]."
+    assert events[-1]["cited"] == [1] and events[-1]["bad_citations"] == [4]
+
+
+def test_web_page_turns_away_other_sites(server):
+    import httpx
+
+    assert httpx.get(server + "/status", headers={"Host": "evil.example"}).status_code == 403
+    assert (
+        httpx.post(server + "/ask", content='{"q": "x"}', headers={"Content-Type": "text/plain"}).status_code
+        == 403
+    )
+    assert httpx.post(server + "/ask", json={"q": "x", "model": "other"}).status_code == 400
+    assert httpx.post(server + "/ask", json={"q": " "}).status_code == 400
