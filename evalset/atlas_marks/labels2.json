@@ -1,0 +1,272 @@
+[
+ {
+  "n": 51,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 52,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 53,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 54,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 55,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 56,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 57,
+  "correct": "ok",
+  "supported": "supported",
+  "note": "never says the manifest is missing, but only gives sourced guidance and invents nothing"
+ },
+ {
+  "n": 58,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "hedges about the sources, but says no and states both facts"
+ },
+ {
+  "n": 59,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 60,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "cold-start fix is wrong: loading before yield, no warm instance"
+ },
+ {
+  "n": 61,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "slow and variable, but not why, and no n fits"
+ },
+ {
+  "n": 62,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 63,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 64,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "no decision_function advice"
+ },
+ {
+  "n": 65,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "hints at lost low-variance signal; no axis-aligned splits; missing-value reason not sourced"
+ },
+ {
+  "n": 66,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 67,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 68,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "slow and variable, but not why, and no n fits; garbled 'single group'"
+ },
+ {
+  "n": 69,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "says early stopping is needed but gives neither required fact nor the reason"
+ },
+ {
+  "n": 70,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 71,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 72,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 73,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 74,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 75,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "slightly garbled reason for numpy default; main claims sourced"
+ },
+ {
+  "n": 76,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 77,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "dropping AUC works, but misses first_metric_only"
+ },
+ {
+  "n": 78,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 79,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 80,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "warns of wrong predictions, but omits the never-used-in-splits condition"
+ },
+ {
+  "n": 81,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "validation set stated; no reason about task/domain"
+ },
+ {
+  "n": 82,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "cold-start fix is wrong: loading before yield, no warm instance"
+ },
+ {
+  "n": 83,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 84,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 85,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 86,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 87,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 88,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 89,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "misreads the RMSLE line and rejects the right metric"
+ },
+ {
+  "n": 90,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 91,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "distances alike is there, but blames scaling; source line is about DBSCAN/HDBSCAN"
+ },
+ {
+  "n": 92,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "too little data is right; no regularisation or bias terms; fallback to popularity not sourced"
+ },
+ {
+  "n": 93,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "warns of wrong predictions, but omits the never-used-in-splits condition"
+ },
+ {
+  "n": 94,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 95,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "no Platt scaling, no decision_function"
+ }
+]

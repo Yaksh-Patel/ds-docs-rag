@@ -1,9 +1,9 @@
-"""Turn four sets of docs into one file of sections: corpus/sections.jsonl.
+"""Turn four sets of docs into one file of sections, corpus/sections.jsonl, and ML Atlas into corpus/atlas.jsonl.
 
 A section is the text under one heading, with a stable id and a link to the live page.
 Sections are what questions are marked against, so they don't change when chunking does.
 
-python -m docrag.corpus RAW_DIR     # RAW_DIR holds skl/, lgb/, mlf/ and posts/ (see scripts/fetch_docs.sh)
+python -m docrag.corpus RAW_DIR     # RAW_DIR holds skl/, lgb/, mlf/, posts/ and atlas/ (see scripts/fetch_docs.sh)
 """
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SECTIONS = ROOT / "corpus" / "sections.jsonl"
+ATLAS = ROOT / "corpus" / "atlas.jsonl"  # optional: searched only when asked for
 SKL, LGB, MLF = "1.10.0", "4.7.0", "3.19.0"
 MIN_WORDS = 12
 
@@ -210,27 +211,36 @@ def from_posts(raw: Path):
             yield "pipeline-series", name, [title, *path], url + tail, clean_mdx(body)
 
 
-def build(raw: Path) -> list[dict]:
+def build(raw: Path, readers=(from_posts, from_sklearn, from_lightgbm, from_mlflow)) -> list[dict]:
     rows, seen = [], {}
-    for make in (from_posts, from_sklearn, from_lightgbm, from_mlflow):
-        for source, page, path, url, text in make(raw):
+    for make in readers:
+        for source, page, path, url, text, *anchor in make(raw):
             if len(text.split()) < MIN_WORDS:
                 continue
-            base = f"{source}/{page}#{url.partition('#')[2] or 'top'}"
+            base = f"{source}/{page}#{anchor[0] if anchor else url.partition('#')[2] or 'top'}"
             seen[base] = seen.get(base, 0) + 1
             sid = base if seen[base] == 1 else f"{base}~{seen[base]}"
             rows.append({"id": sid, "source": source, "path": path, "url": url, "text": text})
     return rows
 
 
-def load() -> list[dict]:
-    return [json.loads(x) for x in SECTIONS.read_text().splitlines()]
+def load(path: Path = SECTIONS) -> list[dict]:
+    return [json.loads(x) for x in path.read_text().splitlines()]
+
+
+def main(raw: Path):
+    from docrag.atlas import from_atlas
+
+    for path, rows in ((SECTIONS, build(raw)), (ATLAS, build(raw, [from_atlas]))):
+        if not rows:
+            print(f"nothing found in {raw} for {path.name}, so it stays as it is")
+            continue
+        path.parent.mkdir(exist_ok=True)
+        path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+        for s in dict.fromkeys(r["source"] for r in rows):
+            mine = [r for r in rows if r["source"] == s]
+            print(f"{s:16} {len(mine):5} sections {sum(len(r['text'].split()) for r in mine):8,} words")
 
 
 if __name__ == "__main__":
-    rows = build(Path(sys.argv[1]))
-    SECTIONS.parent.mkdir(exist_ok=True)
-    SECTIONS.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
-    for s in dict.fromkeys(r["source"] for r in rows):
-        mine = [r for r in rows if r["source"] == s]
-        print(f"{s:16} {len(mine):5} sections {sum(len(r['text'].split()) for r in mine):8,} words")
+    main(Path(sys.argv[1]))

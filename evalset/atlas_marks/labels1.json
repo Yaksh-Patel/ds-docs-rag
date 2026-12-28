@@ -1,0 +1,308 @@
+[
+ {
+  "n": 0,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "answers about traces, not runs"
+ },
+ {
+  "n": 1,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "says sources lack it; no answer"
+ },
+ {
+  "n": 2,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "mechanism given as future data, not near-in-time similarity; optimism claim misreads source 4, winner's curse link not in sources"
+ },
+ {
+  "n": 3,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 4,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "says sources lack it; no answer"
+ },
+ {
+  "n": 5,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "no error implied by 'without warning'; default branch not mentioned; LightGBM test presented as general"
+ },
+ {
+  "n": 6,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 7,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "says sources lack it; no answer"
+ },
+ {
+  "n": 8,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 9,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "Boruta right but its table row isn't in the sources; tree importance and SHAP missed"
+ },
+ {
+  "n": 10,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "facts right; false extra causal claim and soft-target claim not in sources"
+ },
+ {
+  "n": 11,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 12,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 13,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 14,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 15,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "permutation idea only; wrongly points to top_k_accuracy_score"
+ },
+ {
+  "n": 16,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 17,
+  "correct": "ok",
+  "supported": "supported",
+  "note": "two_round is LightGBM's, not stated"
+ },
+ {
+  "n": 18,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 19,
+  "correct": "ok",
+  "supported": "supported",
+  "note": "two_round is LightGBM's, not stated"
+ },
+ {
+  "n": 20,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 21,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 22,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "0.60 figure is from a different experiment; scaler contrast missing"
+ },
+ {
+  "n": 23,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "permutation tests named, but not the function or target shuffling"
+ },
+ {
+  "n": 24,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 25,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "readiness advice only; no startup probe or longer liveness threshold"
+ },
+ {
+  "n": 26,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 27,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "threshold right, but says weighted scores can be used without correction"
+ },
+ {
+  "n": 28,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 29,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 30,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "shared database phrased conditionally"
+ },
+ {
+  "n": 31,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "says sources lack it; no answer"
+ },
+ {
+  "n": 32,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 33,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "answers about traces, not runs"
+ },
+ {
+  "n": 34,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "says sources lack it; no answer"
+ },
+ {
+  "n": 35,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 36,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 37,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 38,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 39,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 40,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "says sources lack it; no answer"
+ },
+ {
+  "n": 41,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "evaluates on later data, but misses near-in-time similarity"
+ },
+ {
+  "n": 42,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "scaler contrast only implied"
+ },
+ {
+  "n": 43,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "shared database phrased conditionally"
+ },
+ {
+  "n": 44,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "shared credit, but not that the model reads the other copy"
+ },
+ {
+  "n": 45,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "no parameter name or value 1"
+ },
+ {
+  "n": 46,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "hard negatives mentioned, not explained or clearly recommended"
+ },
+ {
+  "n": 47,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 48,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 49,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 50,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ }
+]

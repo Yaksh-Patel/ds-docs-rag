@@ -22,8 +22,8 @@ RERANKERS = {"minilm": "cross-encoder/ms-marco-MiniLM-L6-v2", "bge": "BAAI/bge-r
 
 
 class Index:
-    def __init__(self, chunks: list[dict], name: str):
-        self.chunks, self.name = chunks, name
+    def __init__(self, chunks: list[dict], name: str, parts: list[Index] | None = None):
+        self.chunks, self.name, self.parts = chunks, name, parts
         self._stem = Stemmer.Stemmer("english")
         self._q: dict[str, np.ndarray] = {}
         self._ce: dict[str, object] = {}
@@ -40,6 +40,8 @@ class Index:
     @cached_property
     def vectors(self) -> np.ndarray:
         """Embeddings, cached on disk under a hash of the text and the model, so a change rebuilds them."""
+        if self.parts:  # collections searched together share the vectors each already has
+            return np.vstack([p.vectors for p in self.parts])
         key = hashlib.sha256(json.dumps([llm.EMBED, [c["text"] for c in self.chunks]]).encode()).hexdigest()[
             :12
         ]
@@ -92,10 +94,17 @@ class Index:
         return [self.chunks[i] for i in ids]
 
 
-def build(kind=CHUNKS, words=C.WORDS, headings=True) -> Index:
-    secs = corpus.load()
+def build(kind=CHUNKS, words=C.WORDS, headings=True, atlas=False) -> Index:
+    """atlas: search ML Atlas as well as the docs."""
+    if atlas:
+        two = [build(kind, words, headings), _one(corpus.load(corpus.ATLAS), kind, words, headings, "atlas-")]
+        return Index(two[0].chunks + two[1].chunks, "docs+atlas", two)
+    return _one(corpus.load(), kind, words, headings)
+
+
+def _one(secs: list[dict], kind: str, words: int, headings: bool, pre="") -> Index:
     if kind == "fixed":
-        return Index(C.fixed(secs, words), f"fixed-{words}")
+        return Index(C.fixed(secs, words), f"{pre}fixed-{words}")
     if kind == "packed":
-        return Index(C.packed(secs, words), f"packed-{words}")
-    return Index(C.by_section(secs, words, headings), f"sections-{words}{'' if headings else '-nohead'}")
+        return Index(C.packed(secs, words), f"{pre}packed-{words}")
+    return Index(C.by_section(secs, words, headings), f"{pre}sections-{words}{'' if headings else '-nohead'}")

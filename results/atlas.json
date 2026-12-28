@@ -1,0 +1,201 @@
+{
+ "old_questions": {
+  "with_atlas_good": 53,
+  "docs_only_good": 56,
+  "with_atlas - docs_only": {
+   "n": 83,
+   "diff": -0.036,
+   "ci": [
+    -0.096,
+    0.024
+   ]
+  },
+  "gained": [
+   "mlf-20",
+   "skl-36"
+  ],
+  "lost": [
+   "lgb-16",
+   "ser-05",
+   "skl-09",
+   "skl-17",
+   "skl-28"
+  ],
+  "answers_reused": 20,
+  "questions_with_an_atlas_passage": 31,
+  "refused": {
+   "with_atlas": 20,
+   "docs_only": 19
+  },
+  "docs_only_good_as_published": 61,
+  "docs_only_marks_that_changed": [
+   "lgb-10",
+   "mlf-20",
+   "skl-08",
+   "skl-32",
+   "skl-36"
+  ],
+  "with_atlas": {
+   "n": 83,
+   "good": 0.639,
+   "good_ci": [
+    0.53,
+    0.735
+   ],
+   "answerable": {
+    "n": 67,
+    "correct": 0.567,
+    "partial": 0.179,
+    "wrong": 0.149,
+    "refused": 0.104
+   },
+   "unanswerable": {
+    "n": 16,
+    "handled": 0.938
+   },
+   "supported": 0.9,
+   "cites_something": 1.0,
+   "answers_citing_a_missing_source": 0,
+   "seconds": {
+    "median": 9.9,
+    "p95": 12.5
+   },
+   "tokens_in": 2147,
+   "tokens_out": 89
+  }
+ },
+ "new_questions": {
+  "with_atlas_good": 33,
+  "docs_only_good": 7,
+  "with_atlas - docs_only": {
+   "n": 39,
+   "diff": 0.667,
+   "ci": [
+    0.513,
+    0.795
+   ]
+  },
+  "gained": [
+   "atl-01",
+   "atl-04",
+   "atl-05",
+   "atl-06",
+   "atl-07",
+   "atl-08",
+   "atl-09",
+   "atl-10",
+   "atl-12",
+   "atl-16",
+   "atl-17",
+   "atl-19",
+   "atl-20",
+   "atl-23",
+   "atl-24",
+   "atl-25",
+   "atl-26",
+   "atl-29",
+   "atl-31",
+   "atl-32",
+   "atl-33",
+   "atl-34",
+   "atl-35",
+   "atl-36",
+   "atl-37",
+   "atl-40"
+  ],
+  "lost": [],
+  "answers_reused": 0,
+  "questions_with_an_atlas_passage": 39,
+  "refused": {
+   "with_atlas": 3,
+   "docs_only": 22
+  },
+  "types": {
+   "how": 8,
+   "why": 16,
+   "multi": 2,
+   "lookup": 4,
+   "compare": 4,
+   "unanswerable": 5
+  },
+  "with_atlas": {
+   "n": 39,
+   "good": 0.846,
+   "good_ci": [
+    0.718,
+    0.949
+   ],
+   "answerable": {
+    "n": 34,
+    "correct": 0.824,
+    "partial": 0.147,
+    "wrong": 0.029,
+    "refused": 0.0
+   },
+   "unanswerable": {
+    "n": 5,
+    "handled": 1.0
+   },
+   "supported": 0.882,
+   "cites_something": 0.971,
+   "answers_citing_a_missing_source": 0,
+   "seconds": {
+    "median": 9.6,
+    "p95": 12.1
+   },
+   "tokens_in": 1966,
+   "tokens_out": 114
+  },
+  "docs_only": {
+   "n": 39,
+   "good": 0.179,
+   "good_ci": [
+    0.077,
+    0.308
+   ],
+   "answerable": {
+    "n": 34,
+    "correct": 0.059,
+    "partial": 0.235,
+    "wrong": 0.206,
+    "refused": 0.5
+   },
+   "unanswerable": {
+    "n": 5,
+    "handled": 1.0
+   },
+   "supported": 0.588,
+   "cites_something": 0.941,
+   "answers_citing_a_missing_source": 0,
+   "seconds": {
+    "median": 8.8,
+    "p95": 12.3
+   },
+   "tokens_in": 2042,
+   "tokens_out": 69
+  }
+ },
+ "right_section_found": {
+  "test, rag9b": {
+   "n": 67,
+   "found_in_top_5": 51
+  },
+  "test, atlas9b": {
+   "n": 67,
+   "found_in_top_5": 49
+  },
+  "new, rag9b_new": {
+   "n": 34,
+   "found_in_top_5": 2
+  },
+  "new, atlas9b_new": {
+   "n": 34,
+   "found_in_top_5": 30
+  }
+ },
+ "default_on": {
+  "clearly_better_on_new": true,
+  "at_most_3_points_worse_on_old": false,
+  "on": false
+ }
+}

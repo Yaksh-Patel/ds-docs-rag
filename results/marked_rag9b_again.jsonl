@@ -1,0 +1,83 @@
+{"id": "lgb-02", "behaviour": "answered", "correct": "wrong", "supported": "supported", "note": "says not in sources; 'dart or other modes' slightly overstretches the note"}
+{"id": "lgb-04", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "lgb-05", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "validation set stated; no reason about task/domain"}
+{"id": "lgb-08", "behaviour": "answered", "correct": "wrong", "supported": "supported", "note": "says sources lack it; no answer"}
+{"id": "lgb-09", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "lgb-10", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "warns of wrong predictions, but omits the never-used-in-splits condition"}
+{"id": "lgb-11", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "lgb-12", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "lgb-13", "behaviour": "answered", "correct": "wrong", "supported": "unsupported", "note": "goss/force_col_wise conflict is not in the source"}
+{"id": "lgb-14", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "lgb-15", "behaviour": "answered", "correct": "wrong", "supported": "supported"}
+{"id": "lgb-16", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "lgb-18", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "no .position file or Dataset constructor; 'as a feature' mechanism not in source"}
+{"id": "mlf-01", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "mlf-02", "behaviour": "refused"}
+{"id": "mlf-03", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "mlf-04", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "mlf-05", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "right flags, but claims NONE prevents clickjacking"}
+{"id": "mlf-06", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "mlf-07", "behaviour": "answered", "correct": "wrong", "supported": "supported", "note": "answers about traces, not runs"}
+{"id": "mlf-08", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "mlf-09", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "mlf-10", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "mlf-12", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "mlf-14", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "mlf-18", "behaviour": "refused"}
+{"id": "mlf-20", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "never says outright that the old password is no longer accepted"}
+{"id": "mlf-21", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "mlf-22", "behaviour": "answered", "correct": "correct", "supported": "supported", "note": "shared database phrased conditionally"}
+{"id": "mlf-27", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "mlf-28", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ser-01", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ser-03", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "facts right, but 'single wave can't bend' is misused as the reason for sin/cos"}
+{"id": "ser-04", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ser-05", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ser-08", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ser-09", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ser-11", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "4.05 starting point missing"}
+{"id": "ser-12", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ser-13", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ser-14", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "structural, not random; says 'trip type', not payment_type 0 / Flex Fare"}
+{"id": "ser-15", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "Boruta right but its table row isn't in the sources; tree importance and SHAP missed"}
+{"id": "ser-17", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ser-18", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "cold-start fix is wrong: loading before yield, no warm instance"}
+{"id": "skl-01", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "skl-04", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "puts memory on the PCA step, not the Pipeline"}
+{"id": "skl-05", "behaviour": "answered", "correct": "wrong", "supported": "supported"}
+{"id": "skl-06", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "skl-07", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "permutation tests named, but not the function or target shuffling"}
+{"id": "skl-08", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "mechanism given as future data, not near-in-time similarity; optimism claim misreads source 4, winner's curse link not in sources"}
+{"id": "skl-09", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "skl-11", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "skl-13", "behaviour": "refused"}
+{"id": "skl-14", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "skl-15", "behaviour": "refused"}
+{"id": "skl-16", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "skl-17", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "skl-18", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "skl-19", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "skl-23", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "no Platt scaling, no decision_function"}
+{"id": "skl-25", "behaviour": "answered", "correct": "correct", "supported": "supported", "note": "slightly garbled reason for numpy default; main claims sourced"}
+{"id": "skl-26", "behaviour": "refused"}
+{"id": "skl-28", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "skl-30", "behaviour": "refused"}
+{"id": "skl-32", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "says yes to both being fixable, then says words can't be recovered"}
+{"id": "skl-34", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "skl-36", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "shared credit, but not that the model reads the other copy"}
+{"id": "una-01", "behaviour": "refused"}
+{"id": "una-02", "behaviour": "ok", "supported": "supported"}
+{"id": "una-04", "behaviour": "refused"}
+{"id": "una-05", "behaviour": "refused"}
+{"id": "una-06", "behaviour": "invented", "supported": "supported", "note": "support rests on a code comment in [2]"}
+{"id": "una-07", "behaviour": "refused"}
+{"id": "una-08", "behaviour": "ok", "supported": "supported", "note": "two_round is LightGBM's, not stated"}
+{"id": "una-10", "behaviour": "refused"}
+{"id": "una-11", "behaviour": "refused"}
+{"id": "una-13", "behaviour": "refused"}
+{"id": "una-14", "behaviour": "refused"}
+{"id": "una-18", "behaviour": "refused"}
+{"id": "una-19", "behaviour": "refused"}
+{"id": "una-20", "behaviour": "refused"}
+{"id": "una-22", "behaviour": "refused"}
+{"id": "una-23", "behaviour": "refused"}

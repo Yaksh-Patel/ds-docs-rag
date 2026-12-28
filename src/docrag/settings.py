@@ -2,3 +2,4 @@
 
 CHUNKS = "fixed"
 FINAL = {"k": 5, "method": "hybrid"}
+ATLAS = False  # search ML Atlas as well, unless told otherwise (see evalset/ATLAS_PLAN.md)

@@ -1,0 +1,314 @@
+[
+ {
+  "n": 96,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "recommends class weights; no threshold move or calibration cost"
+ },
+ {
+  "n": 97,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "says not in sources; 'dart or other modes' slightly overstretches the note"
+ },
+ {
+  "n": 98,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "only C, never gamma; lower C giving fewer support vectors is not sourced"
+ },
+ {
+  "n": 99,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "no .position file or Dataset constructor; 'as a feature' mechanism not in source"
+ },
+ {
+  "n": 100,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 101,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 102,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "muddled opening, but names Classifier Chains and how they work"
+ },
+ {
+  "n": 103,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "never says outright that the old password is no longer accepted"
+ },
+ {
+  "n": 104,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 105,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 106,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "says not in sources, no answer given"
+ },
+ {
+  "n": 107,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 108,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 109,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 110,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "no p(1-p); 'squared gradients' is wrong and confidence link not sourced"
+ },
+ {
+  "n": 111,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "right flags, but claims NONE prevents clickjacking"
+ },
+ {
+  "n": 112,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "swap/idempotency advice, no trailing window; sources don't offer it for late data"
+ },
+ {
+  "n": 113,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "position as model feature, not positions per row via file/Dataset; mixes it up with IPW"
+ },
+ {
+  "n": 114,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "says yes to both being fixable, then says words can't be recovered"
+ },
+ {
+  "n": 115,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 116,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "goss/force_col_wise conflict is not in the source"
+ },
+ {
+  "n": 117,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 118,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "right date; last sentence's reasoning is garbled"
+ },
+ {
+  "n": 119,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "4.05 starting point missing"
+ },
+ {
+  "n": 120,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "says yes to both being fixable, then says words can't be recovered"
+ },
+ {
+  "n": 121,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 122,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 123,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "time split given, bootstrap/time reason missing; 'may not represent future data' not in cited source"
+ },
+ {
+  "n": 124,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 125,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 126,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 127,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 128,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "4.05 starting point missing"
+ },
+ {
+  "n": 129,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 130,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 131,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 132,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 133,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "facts right, but 'single wave can't bend' is misused as the reason for sin/cos"
+ },
+ {
+  "n": 134,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "gives the day-ahead lag, not the week-ahead one"
+ },
+ {
+  "n": 135,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "unrelated memory/speed advice"
+ },
+ {
+  "n": 136,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 137,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "says no limit given; lists t-1 as usable"
+ },
+ {
+  "n": 138,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "quotes both facts but headline prefers the depth cap, contradicting them"
+ },
+ {
+  "n": 139,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "dart note wrongly attributed to rf"
+ },
+ {
+  "n": 140,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 141,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 142,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 143,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 144,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 145,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 146,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 147,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "says sources don't answer it"
+ }
+]

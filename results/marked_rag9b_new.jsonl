@@ -1,0 +1,39 @@
+{"id": "atl-01", "behaviour": "refused"}
+{"id": "atl-02", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "slow and variable, but not why, and no n fits"}
+{"id": "atl-03", "behaviour": "refused"}
+{"id": "atl-04", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "distances alike is there, but blames scaling; source line is about DBSCAN/HDBSCAN"}
+{"id": "atl-05", "behaviour": "refused"}
+{"id": "atl-06", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "no error implied by 'without warning'; default branch not mentioned; LightGBM test presented as general"}
+{"id": "atl-07", "behaviour": "refused"}
+{"id": "atl-08", "behaviour": "refused"}
+{"id": "atl-09", "behaviour": "refused"}
+{"id": "atl-10", "behaviour": "refused"}
+{"id": "atl-11", "behaviour": "answered", "correct": "correct", "supported": "supported", "note": "right date; last sentence's reasoning is garbled"}
+{"id": "atl-12", "behaviour": "refused"}
+{"id": "atl-13", "behaviour": "refused"}
+{"id": "atl-14", "behaviour": "refused"}
+{"id": "atl-16", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "0.60 figure is from a different experiment; scaler contrast missing"}
+{"id": "atl-17", "behaviour": "answered", "correct": "wrong", "supported": "supported", "note": "says sources lack it; no answer"}
+{"id": "atl-18", "behaviour": "answered", "correct": "wrong", "supported": "supported", "note": "says sources don't answer it"}
+{"id": "atl-19", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "no p(1-p); 'squared gradients' is wrong and confidence link not sourced"}
+{"id": "atl-20", "behaviour": "answered", "correct": "wrong", "supported": "supported", "note": "says sources lack it; no answer"}
+{"id": "atl-21", "behaviour": "refused"}
+{"id": "atl-23", "behaviour": "refused"}
+{"id": "atl-24", "behaviour": "answered", "correct": "wrong", "supported": "supported", "note": "says not in sources, no answer given"}
+{"id": "atl-25", "behaviour": "answered", "correct": "wrong", "supported": "unsupported", "note": "swap/idempotency advice, no trailing window; sources don't offer it for late data"}
+{"id": "atl-26", "behaviour": "refused"}
+{"id": "atl-28", "behaviour": "refused"}
+{"id": "atl-29", "behaviour": "refused"}
+{"id": "atl-30", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-31", "behaviour": "refused"}
+{"id": "atl-32", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "only C, never gamma; lower C giving fewer support vectors is not sourced"}
+{"id": "atl-33", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "hints at lost low-variance signal; no axis-aligned splits; missing-value reason not sourced"}
+{"id": "atl-34", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "time split given, bootstrap/time reason missing; 'may not represent future data' not in cited source"}
+{"id": "atl-35", "behaviour": "refused"}
+{"id": "atl-36", "behaviour": "refused"}
+{"id": "atl-37", "behaviour": "refused"}
+{"id": "atl-38", "behaviour": "answered", "correct": "wrong", "supported": "supported", "note": "gives the day-ahead lag, not the week-ahead one"}
+{"id": "atl-39", "behaviour": "refused"}
+{"id": "atl-40", "behaviour": "answered", "correct": "wrong", "supported": "supported", "note": "readiness advice only; no startup probe or longer liveness threshold"}
+{"id": "atl-41", "behaviour": "refused"}
+{"id": "atl-42", "behaviour": "refused"}

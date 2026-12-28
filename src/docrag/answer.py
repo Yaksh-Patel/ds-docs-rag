@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import argparse
 import re
-import sys
 
 from docrag import llm
 
@@ -62,9 +62,18 @@ def closed_book(q: str, model=llm.ANSWER) -> dict:
 
 if __name__ == "__main__":
     from docrag.search import build
-    from docrag.settings import FINAL
+    from docrag.settings import ATLAS, FINAL
 
-    r = answer(" ".join(sys.argv[1:]), build(), **FINAL)
+    a = argparse.ArgumentParser(description="Ask one question in the terminal.")
+    a.add_argument("question", nargs="+")
+    a.add_argument(
+        "--atlas",
+        action=argparse.BooleanOptionalAction,
+        default=ATLAS,
+        help="search ML Atlas as well as the docs",
+    )
+    a = a.parse_args()
+    r = answer(" ".join(a.question), build(atlas=a.atlas), **FINAL)
     print(r["answer"], "\n")
     for i, s in enumerate(r["sources"], 1):
         print("*" if i in r["cited"] else " ", f"[{i}]", s["head"], "\n     ", s["url"])

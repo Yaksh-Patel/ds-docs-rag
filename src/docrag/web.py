@@ -17,41 +17,44 @@ import httpx
 
 from docrag import llm
 from docrag.answer import cited, prompt, refused
-from docrag.settings import FINAL
+from docrag.settings import ATLAS, FINAL
 
 PAGE = Path(__file__).with_name("page.html")
 MODELS = [llm.ANSWER, llm.SMALL]
 MAX_QUESTION = 2000
 _busy = threading.Lock()  # one question at a time: a laptop has room for one model
-_index = None
+_index = {}  # with ML Atlas (True) and without (False)
 
 
-def get_index():
-    global _index
-    if _index is None:
+def get_index(atlas: bool):
+    if atlas not in _index:
         from docrag.search import build
 
-        ix = build()
+        ix = build(atlas=atlas)
         ix.vectors, ix.bm25  # noqa: B018 - load both now; the first time ever this embeds every chunk
-        _index = ix
-    return _index
+        _index[atlas] = ix
+    return _index[atlas]
 
 
 def status() -> dict:
     have = llm.installed()
     return {"running": have is not None, "models": [m for m in MODELS if m in (have or [])],
-            "search_model": llm.EMBED in (have or []), "need": {"answer": MODELS, "search": llm.EMBED}}  # fmt: skip
+            "search_model": llm.EMBED in (have or []), "atlas": ATLAS, "need": {"answer": MODELS, "search": llm.EMBED}}  # fmt: skip
 
 
-def ask(q: str, model: str):
+def ask(q: str, model: str, atlas: bool = ATLAS):
     """Yield events: stage, sources, text (many), done."""
     t = time.perf_counter()
-    if _index is None:
+    if atlas not in _index:
         yield {"stage": "Loading the search index. The very first time this takes a few minutes."}
-    index = get_index()
+    index = get_index(atlas)
     yield {"stage": "Searching the docs"}
     found = index.search(q, **FINAL)
-    yield {"sources": [{"head": c["head"], "url": c["url"], "text": c["text"]} for c in found]}
+    yield {
+        "sources": [
+            {"head": c["head"], "title": c["title"], "url": c["url"], "text": c["text"]} for c in found
+        ]
+    }
     yield {"stage": "Reading the sources"}
     text = ""
     for piece in llm.stream(prompt(q, found), model=model):
@@ -107,9 +110,10 @@ class Handler(BaseHTTPRequestHandler):
             size = int(self.headers.get("Content-Length", 0))
             body = json.loads(self.rfile.read(size)) if 0 < size < 20_000 else {}
             q, model = str(body.get("q", "")).strip(), body.get("model", llm.ANSWER)
+            atlas = body.get("atlas", ATLAS)
         except (ValueError, AttributeError):
             return self._send(400, b"{}")
-        if not q or len(q) > MAX_QUESTION or model not in MODELS:
+        if not q or len(q) > MAX_QUESTION or model not in MODELS or not isinstance(atlas, bool):
             return self._send(400, b"{}")
         self.send_response(200)
         self.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
@@ -120,7 +124,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._event({"stage": "Waiting for the question before this one"})
                 _busy.acquire()
             try:
-                events = ask(q, model)
+                events = ask(q, model, atlas)
                 try:
                     for e in events:
                         self._event(e)

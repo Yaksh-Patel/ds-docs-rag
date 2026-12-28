@@ -125,9 +125,11 @@ def test_web_page_answers_with_sources(server, monkeypatch):
         "sections": ["a"],
         "url": "https://x.org",
         "head": "a page",
+        "title": "a section",
         "text": "num_leaves is 31",
     }
-    monkeypatch.setattr(web, "_index", type("Fake", (), {"search": lambda self, q, **how: [chunk]})())
+    fake = type("Fake", (), {"search": lambda self, q, **how: [chunk]})()
+    monkeypatch.setattr(web, "_index", {False: fake, True: fake})
     monkeypatch.setattr(web.llm, "stream", lambda msgs, model: iter(["It is 31 ", "[1] and [4]."]))
     assert "Ask the docs" in httpx.get(server).text
     events = [json.loads(x) for x in httpx.post(server + "/ask", json={"q": "default?"}).text.splitlines()]
@@ -145,3 +147,29 @@ def test_web_page_turns_away_other_sites(server):
     )
     assert httpx.post(server + "/ask", json={"q": "x", "model": "other"}).status_code == 400
     assert httpx.post(server + "/ask", json={"q": " "}).status_code == 400
+
+
+ATLAS_PAGE = """<section class="section" id="sec-tree"><div class="sec-title">Trees</div><div class="sec-desc">Why trees split.</div>
+<div class="card"><div class="card-title">Gini &amp; gain</div><div class="card-body">Pick the <b>best</b> split.</div>
+<table><tr><th>Node</th><th>Gini</th></tr><tr><td>50 / 50</td><td>0.5</td></tr></table><pre>a = 1
+b = 2</pre><svg><text>drawing</text></svg></div><div class="related">See also</div></section>"""
+
+
+def test_atlas_page_becomes_sections():
+    from docrag.atlas import split_topic
+
+    topic, title, parts = split_topic(ATLAS_PAGE)
+    assert (topic, title) == ("tree", "Trees")
+    assert [p[0] for p in parts] == ["Trees", "Gini & gain"]
+    body = parts[1][1]
+    assert "Pick the best split." in body and "50 / 50 | 0.5" in body and "a = 1\nb = 2" in body
+    assert "drawing" not in body and "See also" not in str(parts)
+
+
+def test_atlas_is_added_after_the_docs_and_ids_stay_unique():
+    from docrag.search import build
+
+    docs, both = build(), build(atlas=True)
+    assert both.chunks[: len(docs.chunks)] == docs.chunks
+    assert {c["id"].split("/")[0] for c in both.chunks[len(docs.chunks) :]} == {"ml-atlas"}
+    assert len({c["id"] for c in both.chunks}) == len(both.chunks)

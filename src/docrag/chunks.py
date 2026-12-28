@@ -57,6 +57,7 @@ def by_section(sections: list[dict], words=WORDS, headings=True) -> list[dict]:
 
 def fixed(sections: list[dict], words=WORDS, overlap=OVERLAP) -> list[dict]:
     chunks = []
+    titles = {s["id"]: s["path"][-1] for s in sections}
     for page, group in groupby(sections, key=lambda s: s["id"].split("#")[0]):
         stream = [
             (w, s["id"], s["url"])
@@ -74,7 +75,7 @@ def fixed(sections: list[dict], words=WORDS, overlap=OVERLAP) -> list[dict]:
             ]
             best = max(count, key=count.get)  # link to the section that fills most of the chunk
             chunks.append({"id": f"{page}::f{n}", "sections": keep or [part[0][1]], "url": next(u for _, sid, u in part if sid == best),
-                           "head": page, "text": "".join(w for w, _, _ in part).strip()})  # fmt: skip
+                           "head": page, "title": titles[best], "text": "".join(w for w, _, _ in part).strip()})  # fmt: skip
     return chunks
 
 

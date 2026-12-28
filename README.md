@@ -6,6 +6,7 @@ an answer key completed by pooling, and a check on the judge itself.
 
 **Docs:** the scikit-learn 1.10, LightGBM 4.7 and MLflow 3.19 documentation, plus my
 [13-part data science pipeline series](https://yaksh-patel.github.io/blog/pipeline-sheet/). 2,359 sections, about 390,000 words.
+[ML Atlas](https://yaksh-patel.github.io/ml-guide/), my guide to the ideas behind machine learning, can be [added as a fifth source](#adding-ml-atlas).
 
 ## Results
 
@@ -34,6 +35,28 @@ an answer key completed by pooling, and a check on the judge itself.
 
 Files: [summary](results/summary.json), [search, test](results/search_test.json), [judge check](results/judge_check.json),
 [rewriting, test](results/rewrite_test.json), [sizes and timings](results/facts.json), and every answer in `results/answers_*.jsonl`.
+
+### Adding ML Atlas
+
+ML Atlas is a separate, optional source: 64 topics, 759 sections, about 200,000 words. The scores above are for the docs without it.
+I tested the 9B model with and without it, on the 83 test questions and on 39 new ones written from ML Atlas.
+
+| Questions | Docs only, good | Docs + ML Atlas, good | Difference, 95% interval |
+|---|---|---|---|
+| 39 new, about ideas ML Atlas covers | 7 (18%) | **33 (85%)** | +67 points, 51 to 79 |
+| The 83 test questions, about the docs | **56 (67%)** | 53 (64%) | -4 points, -10 to +2 |
+
+- **It is off by default.** I had [set the rule first](evalset/ATLAS_PLAN.md): on only if it clearly helped the new questions and cost no more
+  than 3 points on the old ones. It cost 3.6. The interval includes zero, so this may be chance.
+- **Turn it on for questions about ideas,** such as why a method behaves as it does. Leave it off for settings and library features.
+- **The new questions favour it,** because they were written from it and the docs often don't cover them. They show that its text is found and
+  used, not that it is better than the docs.
+- **Marks vary.** 48 of the docs-only answers were marked again here, blind and by the same markers as the new ones. Five that were good in the
+  first marking no longer were, which is why this table has 56 and the one above has 61 (73%). Compare the two columns with each other, not
+  with the table above.
+
+Files: [comparison](results/atlas.json), [new questions](evalset/atlas_questions.jsonl), answers in `results/answers_atlas9b*.jsonl` and
+`results/answers_rag9b_new.jsonl`.
 
 ## How it works
 
@@ -112,6 +135,14 @@ Or in the terminal:
 uv run python -m docrag.answer "How do I stop LightGBM from overfitting on a small dataset?"
 ```
 
+To search [ML Atlas](#adding-ml-atlas) as well, choose "Docs + ML Atlas" under the question box, or add `--atlas` in the terminal:
+
+```sh
+uv run python -m docrag.answer --atlas "Why does a decision tree change so much when a few rows are removed?"
+```
+
+The first time, this adds about two minutes to index its text. It needs no extra model.
+
 The first question builds the search index, which took about four minutes on my laptop. After that, expect about 10 seconds an answer, and longer when the model
 has to load. Each question stands alone: it doesn't remember the one before.
 
@@ -148,8 +179,9 @@ To remove everything, delete the folder and run `ollama rm qwen3.5:9b qwen3-embe
 
 ## Update the docs or add a source
 
-All the text the assistant can search is in one file, [`corpus/sections.jsonl`](corpus/sections.jsonl), which comes with the repo. It is a
-saved copy, so changes on the original websites don't show up until you rebuild it. Nothing is trained: rebuilding only reads the text again.
+All the text the assistant can search is in two files that come with the repo: [`corpus/sections.jsonl`](corpus/sections.jsonl) for the docs and
+[`corpus/atlas.jsonl`](corpus/atlas.jsonl) for ML Atlas. They are saved copies, so changes on the original websites don't show up until you
+rebuild them. Nothing is trained: rebuilding only reads the text again.
 
 If you don't have uv but `.venv` exists, use `.venv/bin/python` in place of `uv run python`.
 
@@ -157,15 +189,17 @@ If you don't have uv but `.venv` exists, use `.venv/bin/python` in place of `uv 
 
 ```sh
 rm -rf raw                          # clear any old download
-sh scripts/fetch_docs.sh            # download the docs into raw/
-uv run python -m docrag.corpus raw  # rebuild corpus/sections.jsonl
-git diff --stat corpus              # see whether anything changed
+sh scripts/fetch_docs.sh            # download the docs and ML Atlas into raw/
+uv run python -m docrag.corpus raw  # rebuild both files in corpus/
+git diff --stat corpus              # see whether anything changed, in either file
 uv run python -m docrag.web         # restart the chat page
 ```
 
-If the text changed, the next question rebuilds the search index, which takes a few minutes.
+If the text changed, the next question rebuilds the search index, which takes a few minutes. The docs and ML Atlas are indexed separately, so
+only the one that changed is rebuilt.
 
-This downloads the same scikit-learn, LightGBM and MLflow versions each time, so only the pipeline series can change. For newer versions, first
+This downloads the same scikit-learn, LightGBM and MLflow versions each time, so only the pipeline series and ML Atlas can change. Those two
+are read from their GitHub repos, not the live sites, so push any edits there first. For newer versions, first
 edit the version numbers in `scripts/fetch_docs.sh`, `src/docrag/corpus.py` (they set the links) and `src/docrag/page.html` (the text at the top).
 Newer versions are not tested, and a reorganised docs site may need a change to its reader.
 
@@ -194,9 +228,9 @@ the source's licence allows it.
 
 ### After a change
 
-The results above describe the original four sources only. After any real change, [rerun the tests](#rerun-the-tests), and add questions about
+The main results describe the original four sources, and [the ML Atlas comparison](#adding-ml-atlas) its text on 2026-12-29. After any real change, [rerun the tests](#rerun-the-tests), and add questions about
 the new text. The questions refer to section ids, so check those too if a page was renamed or removed. To go back to the original text, run
-`git checkout corpus/sections.jsonl`.
+`git checkout corpus`.
 
 ## Rerun the tests
 
@@ -208,6 +242,8 @@ uv run python -m docrag.injection
 uv run python -m docrag.report
 uv run python -m docrag.rewrite dev                       # rewriting the question: choose here, then test
 uv run python -m docrag.facts
+uv run python -m docrag.runs rag9b atlas9b --split new    # ML Atlas: the new questions, then atlas9b alone for the old ones
+uv run python -m docrag.atlas_report
 ```
 
 ## How the test set was made
@@ -227,3 +263,4 @@ also scored on the test questions, after one round of scoring that led to the po
 
 The code is under the [MIT licence](LICENSE). `corpus/` holds text from scikit-learn (BSD 3-Clause), LightGBM (MIT) and MLflow
 (Apache 2.0), converted to plain text and split into sections; their licences are in [corpus/licences](corpus/licences).
+The pipeline series and ML Atlas are my own writing.

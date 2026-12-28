@@ -22,7 +22,9 @@ MAIN = 1000  # words of context, about four full chunks
 
 
 def questions(split=None) -> list[dict]:
-    """split: dev, test, tasks (the agent tasks), or None for dev and test together."""
+    """split: dev, test, tasks (the agent tasks), new (written from ML Atlas), or None for dev and test together."""
+    if split == "new":
+        return [json.loads(x) for x in (ROOT / "evalset" / "atlas_questions.jsonl").read_text().splitlines()]
     if split == "tasks":
         return [json.loads(x) for x in (ROOT / "evalset" / "agent_tasks.jsonl").read_text().splitlines()]
     rows = [json.loads(x) for x in QUESTIONS.read_text().splitlines()]

@@ -34,7 +34,7 @@
   .src summary { cursor: pointer; }
   .src.used summary { font-weight: 600; }
   .src pre { white-space: pre-wrap; max-height: 260px; overflow-y: auto; }
-  .src a { color: var(--accent); }
+  .src a, main > p a { color: var(--accent); }
   .tag { background: var(--soft); color: var(--accent); border-radius: 99px; padding: 1px 8px; font-size: 12px; margin-left: 6px; font-weight: 600; }
   footer { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 12px 0 14px; }
   form { display: flex; gap: 10px; align-items: flex-end; }
@@ -47,7 +47,7 @@
 <body>
 <main>
   <h1>Ask the docs</h1>
-  <p class="muted">Answers come from the scikit-learn 1.10, LightGBM 4.7 and MLflow 3.19 docs and a data science pipeline series, with sources. If they don't have the answer, it should say so. It can still be wrong, so open the source before you rely on it.</p>
+  <p class="muted">Answers come from the scikit-learn 1.10, LightGBM 4.7 and MLflow 3.19 docs and a data science pipeline series, with sources. You can add <a href="https://yaksh-patel.github.io/ml-guide/">ML Atlas</a>, which explains the ideas behind them. If they don't have the answer, it should say so. It can still be wrong, so open the source before you rely on it.</p>
   <div class="setup" id="setup" hidden></div>
   <div class="tries" id="tries">
     <button type="button">How do I stop LightGBM from overfitting on a small dataset?</button>
@@ -63,6 +63,7 @@
   </form>
   <div class="opts small muted">
     <span>Runs on this computer. Each question stands alone.</span>
+    <label>Search <select id="where"><option value="docs">Docs only</option><option value="atlas">Docs + ML Atlas</option></select></label>
     <label>Model <select id="model"><option value="">loading</option></select></label>
   </div>
 </div></footer>
@@ -97,11 +98,11 @@ function render(box, text, id, count) {
   });
 }
 
-const section = (url) => { const h = url.split('#')[1]; return h ? ': ' + decodeURIComponent(h).replace(/[-_]+/g, ' ') : ''; };
-
+let picked = false;
 async function status() {
   let s;
   try { s = await (await fetch('/status')).json(); } catch { return; }
+  if (!picked) { $('where').value = s.atlas ? 'atlas' : 'docs'; picked = true; }
   const keep = $('model').value; $('model').textContent = '';
   for (const m of s.models) { const o = el('option', '', m); o.value = m; $('model').append(o); }
   if (s.models.includes(keep)) $('model').value = keep;
@@ -129,7 +130,7 @@ async function ask(q) {
         const d = el('details', 'src'); d.id = id + '-' + (i + 1);
         const pre = el('pre', '', s.text), p = el('p');
         if (s.url.startsWith('https://')) { const a = el('a', '', 'Open the page'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; p.append(a); }
-        d.append(el('summary', '', `[${i + 1}] ${s.head}${section(s.url)}`), p, pre); foot.append(d);
+        d.append(el('summary', '', `[${i + 1}] ${s.head}: ${s.title}`), p, pre); foot.append(d);
       });
     }
     if (e.text) { stage.hidden = true; text += e.text; render(body, text, id, sources.length); }
@@ -143,7 +144,7 @@ async function ask(q) {
     }
   };
   try {
-    const r = await fetch('/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, model: $('model').value }), signal: running.signal });
+    const r = await fetch('/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, model: $('model').value, atlas: $('where').value === 'atlas' }), signal: running.signal });
     if (!r.ok) throw new Error('refused');
     const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
     for (let rest = ''; ;) {

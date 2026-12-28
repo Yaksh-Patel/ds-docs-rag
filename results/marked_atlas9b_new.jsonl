@@ -1,0 +1,39 @@
+{"id": "atl-01", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-02", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "slow and variable, but not why, and no n fits; garbled 'single group'"}
+{"id": "atl-03", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "threshold right, but says weighted scores can be used without correction"}
+{"id": "atl-04", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-05", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-06", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-07", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-08", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-09", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-10", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-11", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-12", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-13", "behaviour": "refused"}
+{"id": "atl-14", "behaviour": "ok", "supported": "supported"}
+{"id": "atl-16", "behaviour": "answered", "correct": "correct", "supported": "supported", "note": "scaler contrast only implied"}
+{"id": "atl-17", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-18", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "quotes both facts but headline prefers the depth cap, contradicting them"}
+{"id": "atl-19", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-20", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "facts right; false extra causal claim and soft-target claim not in sources"}
+{"id": "atl-21", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "hard negatives mentioned, not explained or clearly recommended"}
+{"id": "atl-23", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-24", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-25", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-26", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-28", "behaviour": "refused"}
+{"id": "atl-29", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-30", "behaviour": "answered", "correct": "correct", "supported": "supported", "note": "hedges about the sources, but says no and states both facts"}
+{"id": "atl-31", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-32", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-33", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-34", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-35", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-36", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-37", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-38", "behaviour": "answered", "correct": "wrong", "supported": "supported", "note": "says no limit given; lists t-1 as usable"}
+{"id": "atl-39", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "too little data is right; no regularisation or bias terms; fallback to popularity not sourced"}
+{"id": "atl-40", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "atl-41", "behaviour": "refused"}
+{"id": "atl-42", "behaviour": "ok", "supported": "supported", "note": "never says the manifest is missing, but only gives sourced guidance and invents nothing"}
