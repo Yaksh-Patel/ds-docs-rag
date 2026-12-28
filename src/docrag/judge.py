@@ -79,7 +79,7 @@ def main(runs):
     from docrag.search import build
 
     texts = {c["id"]: c["text"] for c in build().chunks}
-    qs = {q["id"]: q for q in questions()}
+    qs = {q["id"]: q for q in questions() + questions("tasks")}
     for run in runs:
         path = RESULTS / f"judged_{run}.jsonl"
         done = {json.loads(x)["id"] for x in path.read_text().splitlines()} if path.exists() else set()

@@ -18,6 +18,9 @@ RESULTS = ROOT / "results"
 
 
 def questions(split=None) -> list[dict]:
+    """split: dev, test, tasks (the agent tasks), or None for dev and test together."""
+    if split == "tasks":
+        return [json.loads(x) for x in (ROOT / "evalset" / "agent_tasks.jsonl").read_text().splitlines()]
     rows = [json.loads(x) for x in QUESTIONS.read_text().splitlines()]
     return [r for r in rows if split in (None, r["split"])]
 

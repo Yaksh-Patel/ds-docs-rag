@@ -1,6 +1,6 @@
 """Answer every test question one way and save each answer as it finishes. Safe to stop and restart.
 
-python -m docrag.runs rag9b|rag4b|closed9b|agent9b [--split dev]
+python -m docrag.runs rag9b|rag4b|closed9b|agent9b [--split dev|tasks]
 """
 
 from __future__ import annotations
