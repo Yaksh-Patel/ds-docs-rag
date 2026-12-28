@@ -35,6 +35,24 @@ an answer key completed by pooling, and a check on the judge itself.
 Files: [summary](results/summary.json), [search, test](results/search_test.json), [judge check](results/judge_check.json),
 [rewriting, test](results/rewrite_test.json), [sizes and timings](results/facts.json), and every answer in `results/answers_*.jsonl`.
 
+## How it works
+
+**No model was trained or fine-tuned, and you don't need to train one.** The models are used exactly as downloaded from Ollama. This is
+retrieval-augmented generation (RAG): find the relevant text first, then have the model answer from it.
+
+| Step | When | What happens |
+|---|---|---|
+| 1. Prepare the docs | Once, on the first question | The docs are cut into 2,261 passages of about 220 words. `qwen3-embedding:0.6b` turns each into a list of numbers that captures its meaning. |
+| 2. Search | Every question | A keyword search and a meaning search both run, and their rankings are combined. The best five passages are kept. |
+| 3. Answer | Every question | `qwen3.5:9b` gets the question, those five passages and written rules: use only these sources, cite them, and say so if the answer isn't there. |
+
+The model doesn't learn the docs. It reads the five passages fresh each time and keeps nothing afterwards.
+
+**What was tuned is the setup around the models:** how the text is cut, how it is searched, and whether to rewrite the question first.
+
+**Why not fine-tune?** Fine-tuning suits changing how a model writes or behaves better than teaching it facts. With RAG, the docs can be
+updated without training anything, and each answer can point to its source. Fine-tuning was not run here, so there is no comparison.
+
 ## Run it on your computer
 
 It needs about 10 GB of disk and 16 GB of memory. Everything runs locally, so there is no
@@ -102,6 +120,18 @@ has to load. Each question stands alone: it doesn't remember the one before.
 - A symptom, without the feature's name: "My model file won't load on the server after I upgraded scikit-learn." Search is weakest here.
 - Something the docs don't cover: "How do I resume a crashed Optuna study?" It should say it can't find that.
 - A false assumption: "Which value of LightGBM's grow_policy builds trees level by level?" There is no such setting.
+
+### Will I get exactly the same models?
+
+Not guaranteed. A name like `qwen3.5:9b` is a label, not a fixed version:
+
+- **A newer model gets its own name,** so `qwen3.5:9b` won't turn into a later Qwen generation.
+- **The files behind a name can still be replaced,** for example with a corrected or repackaged build.
+- **The same name can give different builds on different computers.** My Mac got the `nvfp4` build of the two answer models. Ollama's
+  default build for those names is `q4_K_M`, with different files and sizes. The results above are for the `nvfp4` build only.
+- **A model you have downloaded stays as it is** until you pull it again.
+
+To check, compare `ollama list` with the IDs in step 4. `ollama show qwen3.5:9b` prints the build next to "quantization".
 
 ### If something goes wrong
 
