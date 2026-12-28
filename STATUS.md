@@ -42,6 +42,13 @@ Nothing is pending. Start only what the owner asks for.
 3. Ideas, none started: search ML Atlas only for questions about ideas (route by question type), more test questions to settle the rewrite result, k=8, a better embedding model, an agent that must search with the
    user's own words first.
 
+## Backlog
+- **Open the chat page on a phone** (owner's idea, 2026-12-29; "not now", so build it only when asked). Today the server listens on 127.0.0.1 and
+  `Handler._allowed` refuses any other Host. Plan: an opt-in `python -m docrag.web --phone` that listens on the Mac's Wi-Fi address, prints a link
+  with a random key (`http://<mac-ip>:8017/?key=...`), requires the key on every request and accepts that address as Host. The default stays
+  local only. Same Wi-Fi only, not encrypted, so home networks only; the Mac must be awake with Ollama running, and macOS may ask to allow
+  incoming connections. Add tests for a missing or wrong key, a README section, and a try on a real phone. About 10 minutes.
+
 ## Next session prompt
 > Read ds-docs-rag/STATUS.md and .site-checks/README.md. The LLM app series is live. Apply my notes on it: (paste notes). Every number must stay in
 > step with ds-docs-rag/results. Check changed pages on phone and desktop, commit and push.
