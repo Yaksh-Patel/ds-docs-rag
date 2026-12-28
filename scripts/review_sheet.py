@@ -16,6 +16,15 @@ out = [
     "Note the number of any that is wrong or unclear, with a few words on why.", "",
 ]  # fmt: skip
 for i, r in enumerate(picked, 1):
-    links = ", ".join(f"[{g.split('#')[-1][:50]}]({url[g]})" for g in r["gold"]) or "none: the docs should not answer this"
-    out += [f"**{i}. {r['q']}** `{r['id']}`", "", f"- Reference answer: {r['answer']}", f"- Source: {links}", ""]
+    links = (
+        ", ".join(f"[{g.split('#')[-1][:50]}]({url[g]})" for g in r["gold"])
+        or "none: the docs should not answer this"
+    )
+    out += [
+        f"**{i}. {r['q']}** `{r['id']}`",
+        "",
+        f"- Reference answer: {r['answer']}",
+        f"- Source: {links}",
+        "",
+    ]
 (ROOT / "evalset/REVIEW.md").write_text("\n".join(out))

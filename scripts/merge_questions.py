@@ -7,7 +7,12 @@ from collections import Counter, defaultdict
 from docrag.corpus import ROOT
 
 DEV_SHARE = 1 / 3
-rows = [json.loads(x) for f in sorted((ROOT / "evalset").glob("part_*.jsonl")) for x in f.read_text().splitlines() if x]
+rows = [
+    json.loads(x)
+    for f in sorted((ROOT / "evalset").glob("part_*.jsonl"))
+    for x in f.read_text().splitlines()
+    if x
+]
 groups = defaultdict(list)
 for r in rows:
     kind = r["type"] if r["type"] in ("multi", "unanswerable") else "single"
