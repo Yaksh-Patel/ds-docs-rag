@@ -12,7 +12,7 @@ from collections import Counter
 import numpy as np
 from scipy.stats import beta
 
-from docrag import corpus, report
+from docrag import chunks, corpus, report, search
 from docrag.corpus import ROOT
 from docrag.evaluate import RESULTS, hit, questions, save
 from docrag.search import build
@@ -120,6 +120,7 @@ def main():
             "sections": len(secs), "words": sum(len(s["text"].split()) for s in secs),
             "sections_by_source": Counter(s["source"] for s in secs),
             "chunks": len(ix.chunks), "vector_size": int(ix.vectors.shape[1]),
+            "words_per_chunk": chunks.WORDS, "words_shared_with_the_next_chunk": chunks.OVERLAP, "rank_fusion_constant": search.RRF_K,
             "vectors_mb": round(ix.vectors.nbytes / 1e6, 1),
         },
         "questions": {

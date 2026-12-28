@@ -10,6 +10,9 @@
   },
   "chunks": 2261,
   "vector_size": 1024,
+  "words_per_chunk": 220,
+  "words_shared_with_the_next_chunk": 40,
+  "rank_fusion_constant": 60,
   "vectors_mb": 9.3
  },
  "questions": {
