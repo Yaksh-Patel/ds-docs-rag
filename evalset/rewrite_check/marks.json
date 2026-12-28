@@ -1,0 +1,296 @@
+[
+ {
+  "id": "skl-26",
+  "sid": "lightgbm/Parallel-Learning-Guide#integrations",
+  "accept": false,
+  "replaces": null,
+  "why": "pointer to distributed LightGBM guides only"
+ },
+ {
+  "id": "mlf-27",
+  "sid": "mlflow/ml/model/signatures#signature-playground-and-examples",
+  "accept": false,
+  "replaces": null,
+  "why": "only links to a signature notebook"
+ },
+ {
+  "id": "skl-05",
+  "sid": "pipeline-series/ds-pipeline-04-eda-preprocessing#class-imbalance-text-and-images",
+  "accept": false,
+  "replaces": null,
+  "why": "imbalance, text, images; no target transform"
+ },
+ {
+  "id": "mlf-07",
+  "sid": "mlflow/self-hosting/security/basic-http-auth#permissions",
+  "accept": false,
+  "replaces": null,
+  "why": "permission table; nothing on gc or deletion"
+ },
+ {
+  "id": "skl-26",
+  "sid": "lightgbm/Parameters#tree_learner",
+  "accept": false,
+  "replaces": null,
+  "why": "tree_learner option, no fork or joblib"
+ },
+ {
+  "id": "skl-26",
+  "sid": "lightgbm/Features#voting-parallel",
+  "accept": false,
+  "replaces": null,
+  "why": "voting parallel communication cost only"
+ },
+ {
+  "id": "ser-17",
+  "sid": "mlflow/ml#mlflow-for-ml-models-core-capabilities",
+  "accept": false,
+  "replaces": null,
+  "why": "MLflow feature overview, off topic"
+ },
+ {
+  "id": "skl-05",
+  "sid": "scikit-learn/modules/array_api#metrics",
+  "accept": false,
+  "replaces": null,
+  "why": "list of metrics only"
+ },
+ {
+  "id": "skl-05",
+  "sid": "scikit-learn/modules/array_api#estimators",
+  "accept": false,
+  "replaces": null,
+  "why": "list of array API estimators only"
+ },
+ {
+  "id": "skl-26",
+  "sid": "lightgbm/Parameters#valid",
+  "accept": false,
+  "replaces": null,
+  "why": "validation data path parameter"
+ },
+ {
+  "id": "skl-07",
+  "sid": "pipeline-series/ds-pipeline-05-features#when-features-overlap-importance-lies",
+  "accept": false,
+  "replaces": null,
+  "why": "shuffles features for importance, not the target"
+ },
+ {
+  "id": "skl-07",
+  "sid": "scikit-learn/modules/cross_validation#leave-p-out-lpo",
+  "accept": false,
+  "replaces": null,
+  "why": "Leave-P-Out splitter, no significance test"
+ },
+ {
+  "id": "skl-26",
+  "sid": "lightgbm/Parameters#learning_rate",
+  "accept": false,
+  "replaces": null,
+  "why": "learning_rate parameter"
+ },
+ {
+  "id": "skl-07",
+  "sid": "scikit-learn/modules/cross_validation#cross-validation-iterators-with-stratification-based-on-class-labels",
+  "accept": false,
+  "replaces": null,
+  "why": "stratified splitting, no permutation test"
+ },
+ {
+  "id": "skl-26",
+  "sid": "lightgbm/Parallel-Learning-Guide#choose-appropriate-parallel-algorithm",
+  "accept": false,
+  "replaces": null,
+  "why": "LightGBM distributed algorithm choice"
+ },
+ {
+  "id": "skl-07",
+  "sid": "pipeline-series/ds-pipeline-05-features#selecting-outside-cross-validation",
+  "accept": false,
+  "replaces": null,
+  "why": "selection leakage on noise; no permutation_test_score or shuffled targets"
+ },
+ {
+  "id": "skl-05",
+  "sid": "scikit-learn/modules/compose#access-pipeline-steps",
+  "accept": false,
+  "replaces": null,
+  "why": "accessing pipeline steps, no target transform"
+ },
+ {
+  "id": "ser-13",
+  "sid": "pipeline-series/ds-pipeline-09-tuning-final-model#which-one-when",
+  "accept": false,
+  "replaces": null,
+  "why": "tuning method table, no trip counts"
+ },
+ {
+  "id": "skl-05",
+  "sid": "scikit-learn/modules/preprocessing#standardization-or-mean-removal-and-variance-scaling",
+  "accept": false,
+  "replaces": null,
+  "why": "scales features, not the target"
+ },
+ {
+  "id": "skl-26",
+  "sid": "lightgbm/Parameters#num_iterations",
+  "accept": false,
+  "replaces": null,
+  "why": "num_iterations parameter"
+ },
+ {
+  "id": "skl-26",
+  "sid": "lightgbm/Parallel-Learning-Guide#distributed-learning-guide",
+  "accept": false,
+  "replaces": null,
+  "why": "distributed learning intro only"
+ },
+ {
+  "id": "skl-05",
+  "sid": "scikit-learn/metadata_routing#metadata-routing-support-status",
+  "accept": false,
+  "replaces": null,
+  "why": "only names TransformedTargetRegressor in a list; does not say what it does"
+ },
+ {
+  "id": "skl-07",
+  "sid": "scikit-learn/modules/cross_validation#stratified-k-fold",
+  "accept": false,
+  "replaces": null,
+  "why": "stratified k-fold, no permutation test"
+ },
+ {
+  "id": "skl-26",
+  "sid": "lightgbm/FAQ#why-is-early-stopping-not-enabled-by-default-in-lightgbm",
+  "accept": false,
+  "replaces": null,
+  "why": "early stopping, off topic"
+ },
+ {
+  "id": "skl-07",
+  "sid": "scikit-learn/modules/cross_validation#leave-one-out-loo",
+  "accept": false,
+  "replaces": null,
+  "why": "leave-one-out, no permutation test"
+ },
+ {
+  "id": "skl-26",
+  "sid": "lightgbm/Features#gpu-support",
+  "accept": false,
+  "replaces": null,
+  "why": "GPU links only"
+ },
+ {
+  "id": "skl-05",
+  "sid": "scikit-learn/modules/array_api#meta-estimators",
+  "accept": false,
+  "replaces": null,
+  "why": "array API meta-estimator list only"
+ },
+ {
+  "id": "skl-26",
+  "sid": "scikit-learn/modules/ensemble#parameters",
+  "accept": false,
+  "replaces": null,
+  "why": "forest parameters, no n_jobs hang"
+ },
+ {
+  "id": "skl-26",
+  "sid": "lightgbm/Parameters#num_leaves",
+  "accept": false,
+  "replaces": null,
+  "why": "num_leaves parameter"
+ },
+ {
+  "id": "lgb-02",
+  "sid": "scikit-learn/modules/ensemble#random-forests-and-other-randomized-tree-ensembles",
+  "accept": false,
+  "replaces": null,
+  "why": "sklearn forests; no LightGBM bagging settings"
+ },
+ {
+  "id": "skl-05",
+  "sid": "scikit-learn/modules/array_api#moving-estimators-between-devices",
+  "accept": false,
+  "replaces": null,
+  "why": "moves estimators between devices"
+ },
+ {
+  "id": "ser-17",
+  "sid": "mlflow/ml/model-registry#model-registry-in-practice",
+  "accept": false,
+  "replaces": null,
+  "why": "registry availability, off topic"
+ },
+ {
+  "id": "skl-05",
+  "sid": "scikit-learn/modules/preprocessing#scaling-features-to-a-range",
+  "accept": false,
+  "replaces": null,
+  "why": "scales features, not the target"
+ },
+ {
+  "id": "skl-07",
+  "sid": "scikit-learn/modules/cross_validation#random-permutations-cross-validation-a-k-a-shuffle-split",
+  "accept": false,
+  "replaces": null,
+  "why": "shuffles rows for splits, not targets"
+ },
+ {
+  "id": "skl-26",
+  "sid": "lightgbm/Features#data-parallel-in-lightgbm",
+  "accept": false,
+  "replaces": null,
+  "why": "data parallel communication cost"
+ },
+ {
+  "id": "skl-26",
+  "sid": "lightgbm/Parallel-Learning-Guide#how-distributed-lightgbm-works",
+  "accept": false,
+  "replaces": null,
+  "why": "pointer to integrations only"
+ },
+ {
+  "id": "skl-26",
+  "sid": "lightgbm/Features#applications-and-metrics",
+  "accept": false,
+  "replaces": null,
+  "why": "list of objectives and metrics"
+ },
+ {
+  "id": "ser-17",
+  "sid": "mlflow/ml/model-registry#model-registry-in-oss-mlflow",
+  "accept": false,
+  "replaces": null,
+  "why": "registering models, off topic"
+ },
+ {
+  "id": "skl-05",
+  "sid": "scikit-learn/modules/compose#build-a-pipeline",
+  "accept": false,
+  "replaces": null,
+  "why": "building a Pipeline, no target transform"
+ },
+ {
+  "id": "ser-13",
+  "sid": "pipeline-series/ds-pipeline-09-tuning-final-model#validation-design-comes-first",
+  "accept": false,
+  "replaces": null,
+  "why": "validation design, no trip counts or shadow test"
+ },
+ {
+  "id": "skl-26",
+  "sid": "lightgbm/Parameters#data",
+  "accept": false,
+  "replaces": null,
+  "why": "training data path parameter"
+ },
+ {
+  "id": "skl-05",
+  "sid": "pipeline-series/ds-pipeline-04-eda-preprocessing#one-container-for-all-of-it",
+  "accept": false,
+  "replaces": null,
+  "why": "log1p on features only; target not transformed"
+ }
+]

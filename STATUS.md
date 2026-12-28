@@ -18,20 +18,23 @@ Then on yaksh-patel.github.io: four posts, a one-sheet flow chart, interview que
   The local judge's marks are `results/judged_*.jsonl`; it proved too generous (`results/judge_check.json`), so they are not used.
 - Injection tests: 3 of 12 obeyed, with and without the prompt rule. Numbers are all in `results/summary.json` and the README.
 
+- Search fix tested (2026-12-29): 18 ways of rewriting the question, chosen on dev, scored once on test. 72% to 79% found within 1,000
+  words, interval -3 to +18 points: not clearly better by the rule set beforehand, so search is unchanged and no answers were rerun.
+  `docrag.rewrite`, `results/rewrite_*.json`, `evalset/rewrite_check/`. Counts and timings for the posts: `docrag.facts`, `results/facts.json`.
+
 ## Next
-1. Owner looks at the results (README) and checks 30 questions: `evalset/REVIEW.md`. **Nothing goes on the site before that.**
-2. If any question or answer changes: edit `evalset/questions.jsonl`, rerun `scripts/apply_marks.py` and `docrag.report`, update the README.
-3. Site (repo Yaksh-Patel.github.io; follow the pipeline series for style, data files, one-sheet, question include and page checks):
-   four posts (1 search, 2 grounded answers, 3 evaluation and the judge that was too kind, 4 agent, injection, cost),
-   a one-sheet flow chart, interview questions, a Work page, Resources section 03, links with ML Atlas.
-4. Optional improvements worth a post section: k=8, query rewriting, or a better embedding model, since search is the weak point.
+1. Site work is under way (repo Yaksh-Patel.github.io; brief in `../.site-checks/LLM_BRIEF.md`): four posts, one-sheet, questions, Work page,
+   Resources section 03, ML Atlas links.
+2. The owner is happy to publish but has not checked `evalset/REVIEW.md`: never claim a human check.
+3. If any question or answer changes: edit `evalset/questions.jsonl`, rerun `scripts/apply_marks.py` and `docrag.report`, update the README.
+4. Ideas, none started: more test questions to settle the rewrite result, k=8, a better embedding model.
 
 ## Notes for the posts
 - Five failures worth telling: mlf-07 (cited, faithful to its source, answers a different question), lgb-13 (wrong neighbour in a long
   parameter list, and misread), skl-05 (user never says the feature's name), lgb-02 (answer in the FAQ in other words), una-06 (invents a
   default the docs never state, with a citation). Full text in `results/answers_rag9b.jsonl`.
-- Main thread: users describe symptoms, docs use feature names, so search fails first. Untested idea: rewrite the question into the
-  docs' words before searching. Try on dev first, report on test, before claiming anything.
+- Main thread: users describe symptoms, docs use feature names, so search fails first. Rewriting the
+  question first is promising, not proven.
 - Say plainly that larger AI models wrote the questions and marked the answers. Claim a human check only if the owner did one.
 - Reranker wording: "didn't help", not "hurt": the intervals include zero.
 

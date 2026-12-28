@@ -20,6 +20,10 @@ an answer key completed by pooling, and a check on the judge itself.
 
 - **Search is the weak point, not the model.** With the right section in the prompt, the 9B model got 44 of 51 fully right and none wrong.
   Without it, 2 of 16.
+- **Rewriting the question first gave no clear gain.** Users describe symptoms and the docs use feature names, so I had the 9B model turn
+  each question into the docs' words and searched with both. The right section turned up within 1,000 words for 79% of the 67 test
+  questions, up from 72%: 9 gained, 4 lost, and an interval of -3 to +18 points. That includes zero, so the search stays as it was and
+  the answers were not rerun with it. The new search had returned 42 sections nobody had read; a blind reader found that none answered.
 - **The agent did worse than one plain search,** by 14 points (interval 4 to 27). It rewrote the question, lost detail, almost never
   searched twice, and guessed more often when it should have refused. On 14 tasks made for it, it tied at 4 right.
 - **Meaning-based search plus keywords beat keywords alone** by 13 points (3 to 25). How the text was cut made no clear difference,
@@ -27,8 +31,8 @@ an answer key completed by pooling, and a check on the judge itself.
 - **The local judge was too generous.** On 72 answers it passed 10 that both independent markers failed, so the table above doesn't use it.
 - **A rule in the prompt did not stop prompt injection.** The model obeyed 3 of 12 instructions planted in a document, with the rule or without.
 
-Files: [summary](results/summary.json), [search, test](results/search_test.json), [judge check](results/judge_check.json), and every
-answer in `results/answers_*.jsonl`.
+Files: [summary](results/summary.json), [search, test](results/search_test.json), [judge check](results/judge_check.json),
+[rewriting, test](results/rewrite_test.json), [sizes and timings](results/facts.json), and every answer in `results/answers_*.jsonl`.
 
 ## Run it
 
@@ -53,6 +57,8 @@ uv run python -m docrag.evaluate dev                      # search methods; then
 uv run python -m docrag.runs rag9b rag4b closed9b agent9b # answers, saved as they finish
 uv run python -m docrag.injection
 uv run python -m docrag.report
+uv run python -m docrag.rewrite dev                       # rewriting the question: choose here, then test
+uv run python -m docrag.facts
 ```
 
 ## How the test set was made
@@ -63,7 +69,7 @@ uv run python -m docrag.report
    sections to the answer key and corrected 15 questions ([corrections](evalset/corrections.json)).
 4. Answers were marked blind, without the system's name ([rules](evalset/marks/RULES.md)).
 
-**Limits.** The question writers, reviewers and markers were larger AI models (Claude), not people. Two of them, marking the same 72
+**Limits.** The question writers, reviewers and markers were larger AI models (Claude), and no person has checked their marks. Two of them, marking the same 72
 answers separately, agreed on 94% of pass or fail decisions. 83 questions is a small test, so read the intervals. All search setups were
 also scored on the test questions, after one round of scoring that led to the pooling step; the final choice used the tuning questions only.
 
