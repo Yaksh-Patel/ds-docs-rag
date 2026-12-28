@@ -9,21 +9,25 @@ Then on yaksh-patel.github.io: four posts, a one-sheet flow chart, interview que
 ## Done
 - Corpus: 2,359 sections, about 390,000 words (scikit-learn 1.10, LightGBM 4.7, MLflow 3.19 docs, 13 pipeline posts).
   `corpus/sections.jsonl`, built by `docrag.corpus`. Section ids are fixed: the test questions refer to them.
-- Code written: `corpus`, `chunks`, `search`, `llm`, `answer`, `evaluate` (search scores).
+- 124 questions in `evalset/questions.jsonl` (41 dev, 83 test; 24 have no answer in the docs). Answer key completed by pooling
+  every method's results (1,884 candidates read by reviewers who couldn't see the method; 18 added, 15 questions corrected).
+  Plus 14 agent tasks and 12 injection tests.
+- Search compared: `results/search_dev.json`, `results/search_test.json`. Chosen on dev: fixed 220-word chunks, hybrid, no reranker, k=5.
 
-## In progress
-- [ ] Test questions (3 writers, `evalset/part_*.jsonl`), then merge into `questions.jsonl` with a dev/test split
-- [ ] Embeddings for three chunkings, in `index/` (not in Git)
+## Running (each saves as it goes and skips what's done, so just start it again)
+    python -m docrag.runs rag9b rag4b closed9b agent9b
+    python -m docrag.runs --split tasks rag9b agent9b
+    python -m docrag.injection ; python -m docrag.injection --bare
 
 ## Next
-1. `python -m docrag.evaluate`: pick the search method on dev only, put it in `settings.py`, report on test
-2. Answer runs on test: 9B, 4B, no search (closed book), agent. Save every answer in `results/`
-3. Judge with a different model family (gemma4:e4b), check the judge against hand labels
-4. Owner checks about 30 questions and answers by hand
-5. Agent with a search tool and a calculator; injection tests; cost, speed, logging
-6. README, tests, CI; push
-7. Show the results to the owner BEFORE anything goes on the site
-8. Posts and pages on the site
+1. `python -m docrag.judge rag9b rag4b closed9b agent9b rag9b_tasks agent9b_tasks` (needs gemma4:e4b)
+2. Check the judge: label about 60 answers independently, report agreement
+3. Owner checks 30 questions: `evalset/REVIEW.md`
+4. `docrag.report`: one summary with intervals and paired differences, in `results/summary.json`
+5. README; push
+6. Show the results to the owner BEFORE anything goes on the site  <- good place to start a fresh session
+7. Site: four posts (search; grounded answers; evaluation; agent, safety, cost), one-sheet flow chart, interview questions,
+   Work page, Resources section 03. Same style as the pipeline series.
 
 ## Decisions
 - Local models only: qwen3.5:9b and :4b answer, gemma4:e4b judges, qwen3-embedding:0.6b embeds. Rerankers: MiniLM, BGE base.
