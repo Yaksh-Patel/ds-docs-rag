@@ -32,7 +32,7 @@ answer in `results/answers_*.jsonl`.
 
 ## Run it
 
-You need [uv](https://docs.astral.sh/uv/) and [Ollama](https://ollama.com), about 14 GB of disk and 16 GB of memory.
+You need [uv](https://docs.astral.sh/uv/) and [Ollama](https://ollama.com), about 10 GB of disk and 16 GB of memory.
 
 ```sh
 git clone https://github.com/Yaksh-Patel/ds-docs-rag && cd ds-docs-rag
