@@ -122,6 +122,43 @@
   "ordinary_answers_with_an_uncited_line": 5,
   "ordinary_answers": 64
  },
+ "marks": {
+  "rag9b_vs_rag4b": {
+   "both": 54,
+   "only_first": 7,
+   "only_second": 1,
+   "neither": 21
+  },
+  "agent9b_vs_rag9b_if_judge_believed": {
+   "both": 51,
+   "only_first": 10,
+   "only_second": 14,
+   "neither": 8
+  },
+  "judge_check_by_system": {
+   "rag9b": 26,
+   "closed9b": 12,
+   "agent9b": 12,
+   "rag4b": 22
+  },
+  "judge_check_where_markers_agree": {
+   "all_say_correct": 36,
+   "only_judge_says_correct": 10,
+   "only_markers_say_correct": 1,
+   "none_say_correct": 21
+  },
+  "judge_says_correct_where_markers_split": 4,
+  "rag9b_correct_and_supported": {
+   "correct, supported": 44,
+   "correct, unsupported": 2,
+   "partial, supported": 7,
+   "partial, unsupported": 2,
+   "wrong, supported": 5,
+   "wrong, unsupported": 1
+  },
+  "answers_saved": 360,
+  "answers_marked": 298
+ },
  "good_by_type": {
   "closed9b": {
    "compare": [

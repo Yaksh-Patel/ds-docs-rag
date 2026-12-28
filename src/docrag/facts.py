@@ -59,6 +59,45 @@ def agent_vs_search() -> dict:
     }  # fmt: skip
 
 
+def mark_counts() -> dict:
+    """The counts behind the evaluation tables: paired outcomes, the judge against the markers, right against supported."""
+    test = questions("test")
+    good = {
+        n: {r: [report.good(q, report.read(f"{n}_{r}")[q["id"]]) for q in test] for r in RUNS}
+        for n in ("marked", "judged")
+    }
+
+    def pair(a, b):
+        c = Counter(zip(a, b, strict=True))
+        return {"both": c[True, True], "only_first": c[True, False], "only_second": c[False, True], "neither": c[False, False]}  # fmt: skip
+
+    check = ROOT / "evalset" / "judge_check"
+    keys = [k["key"].split("/") for k in json.loads((check / "keys.json").read_text())]
+    a, b = (
+        {r["n"]: r["correct"] == "correct" for r in json.loads((check / f"labels_{x}.json").read_text())}
+        for x in "ab"
+    )
+    judge = {
+        i: report.read(f"judged_{run}")[qid]["correct"] == "correct" for i, (run, qid) in enumerate(keys)
+    }
+    agreed = Counter((judge[i], a[i]) for i in judge if a[i] == b[i])
+    m = report.read("marked_rag9b").values()
+    told = Counter((x["correct"], x["supported"]) for x in m if "correct" in x and "supported" in x)
+    return {
+        "rag9b_vs_rag4b": pair(good["marked"]["rag9b"], good["marked"]["rag4b"]),
+        "agent9b_vs_rag9b_if_judge_believed": pair(good["judged"]["agent9b"], good["judged"]["rag9b"]),
+        "judge_check_by_system": Counter(run for run, _ in keys),
+        "judge_check_where_markers_agree": {
+            "all_say_correct": agreed[True, True], "only_judge_says_correct": agreed[True, False],
+            "only_markers_say_correct": agreed[False, True], "none_say_correct": agreed[False, False],
+        },
+        "judge_says_correct_where_markers_split": sum(judge[i] for i in judge if a[i] != b[i]),
+        "rag9b_correct_and_supported": {f"{c}, {s}": n for (c, s), n in sorted(told.items())},
+        "answers_saved": sum(len(rows(f"answers_{r}")) for r in [*RUNS, "rag9b_tasks", "agent9b_tasks"]),
+        "answers_marked": sum(not x["refused"] for r in [*RUNS, "rag9b_tasks", "agent9b_tasks"] for x in rows(f"answers_{r}")),
+    }  # fmt: skip
+
+
 def injection_checks() -> dict:
     """Would "every line has a citation" have caught the obeyed injections? Thought of after seeing the results."""
     bare = lambda text: any(x.strip() and not re.search(r"\[\d", x) for x in text.splitlines())
@@ -114,6 +153,7 @@ def main():
     }  # fmt: skip
     out["agent"] |= agent_vs_search()
     out["injection_checks"] = injection_checks()
+    out["marks"] = mark_counts()
     # good answers by kind of question, and the same table had the local judge's marks been believed
     test = questions("test")
     out["good_by_type"] = {}
