@@ -162,6 +162,24 @@
   "answers_saved": 360,
   "answers_marked": 298
  },
+ "reranker_minus_same_search_without_it": {
+  "MiniLM": {
+   "n": 67,
+   "diff": -0.045,
+   "ci": [
+    -0.149,
+    0.045
+   ]
+  },
+  "BGE": {
+   "n": 67,
+   "diff": -0.03,
+   "ci": [
+    -0.134,
+    0.075
+   ]
+  }
+ },
  "answers_rag9b": {
   "refusals_flagged": 19,
   "refusal_sentence_alone": 10,

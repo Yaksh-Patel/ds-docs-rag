@@ -170,6 +170,11 @@ def main():
     out["agent"] |= agent_vs_search()
     out["injection_checks"] = injection_checks()
     out["marks"] = mark_counts()
+    found = json.loads((RESULTS / "search_test.json").read_text())
+    out["reranker_minus_same_search_without_it"] = {
+        r: report.paired(found[f"packed, hybrid + {r}"]["hits"], found["packed, hybrid"]["hits"])
+        for r in ("MiniLM", "BGE")
+    }
     out["answers_rag9b"] = answer_shape()
     # good answers by kind of question, and the same table had the local judge's marks been believed
     test = questions("test")
