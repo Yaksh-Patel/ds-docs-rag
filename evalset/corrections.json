@@ -1,0 +1,72 @@
+{
+ "lgb-17": {
+  "q": "In my sparse matrix a blank cell really means unknown, not 0. How do I tell LightGBM that?"
+ },
+ "ser-15": {
+  "q": "In the NYC taxi trip-time project, fake random columns were mixed in with the real ones. Which ways of choosing columns let every fake one through, and which kept them all out even on the small sample?",
+  "answer": "Keeping anything with tree importance (split count or gain) or mean absolute SHAP above zero let all ten fake columns through. Boruta was the one that let none in at either sample size."
+ },
+ "skl-17": {
+  "q": "I forecast unit sales that grow exponentially, and forecasts that come in too low hurt more than ones that are too high. Which built-in sklearn error measure works on the log scale and is harsher on low forecasts?"
+ },
+ "skl-29": {
+  "q": "Another team will send us fitted sklearn models that we need back as Python objects, and security won't allow files that can run arbitrary code when opened. What should they save them with instead of joblib?"
+ },
+ "mlf-16": {
+  "q": "MLflow: I tag everything with the team name. Filtering runs by that tag works, but the same filter in search_logged_models doesn't. Why?"
+ },
+ "mlf-24": {
+  "type": "how"
+ },
+ "skl-02": {
+  "answer": "Use HDBSCAN (OPTICS is also reasonable). DBSCAN assumes one density level everywhere, while these explore many density scales and so can find groups of different density.",
+  "must_have": [
+   "use HDBSCAN (or OPTICS)",
+   "DBSCAN assumes the same density everywhere; the alternative does not"
+  ]
+ },
+ "skl-34": {
+  "q": "My table has a handful of wildly wrong rows. How do TheilSenRegressor and HuberRegressor each deal with them, and what happens to Theil-Sen once I have lots of columns?"
+ },
+ "mlf-13": {
+  "q": "I only want my PyTorch Lightning training recorded automatically by MLflow, not the scikit-learn preprocessing that runs before it. How do I do that?"
+ },
+ "mlf-17": {
+  "answer": "Pass a reference instead of a pipeline object as transformers_model: the path of a local checkpoint (with the task argument set), or a Hub repo ID. MLflow then logs the model without loading it into memory.",
+  "must_have": [
+   "pass a local checkpoint path (or a Hub repo ID) instead of a pipeline object"
+  ]
+ },
+ "skl-27": {
+  "q": "I turned on metadata routing and pass row weights to cross_validate because I want a weighted score, but the model itself should train without them. How do I tell sklearn that?",
+  "answer": "Say on the model that it should not get the weights: set_fit_request(sample_weight=False). The scorer should ask for them, set_score_request(sample_weight=True), unless that is already the default.",
+  "must_have": [
+   "set_fit_request(sample_weight=False) on the estimator"
+  ]
+ },
+ "lgb-12": {
+  "must_have": [
+   "do not one-hot encode it; pass integer codes and let LightGBM handle them (as categorical, or as numeric when there are very many levels)"
+  ]
+ },
+ "mlf-02": {
+  "answer": "The usual cause is the file-based backend, which has no indexing. Move to a database backend, for example sqlite:///mlflow.db, migrating the existing runs. A smaller fix is installing LibYAML and reinstalling PyYAML.",
+  "must_have": [
+   "use a database backend instead of the local file store (or speed up the file store with LibYAML)"
+  ]
+ },
+ "skl-16": {
+  "answer": "Pick saga: it supports L1, learns a true multinomial model and suits large datasets. newton-cd also supports L1 and multiclass. The default lbfgs only supports L2 or no penalty.",
+  "must_have": [
+   "saga (or newton-cd)",
+   "the default lbfgs does not support L1"
+  ]
+ },
+ "skl-28": {
+  "answer": "Plot a learning curve: scores for growing training sizes. If the validation score has flattened, or both scores have converged, more data will not help much. If validation is still improving, or training is still well above it, more data will probably help.",
+  "must_have": [
+   "plot a learning curve (scores against training set size)",
+   "a flat or converged curve means more data will not help much"
+  ]
+ }
+}

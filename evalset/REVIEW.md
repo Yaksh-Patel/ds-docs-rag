@@ -3,10 +3,10 @@
 For each: is the question fair, and is the reference answer right? Open the link if unsure.
 Note the number of any that is wrong or unclear, with a few words on why.
 
-**1. I only want my PyTorch training recorded automatically, not the scikit-learn preprocessing that runs before it. How do I do that?** `mlf-13`
+**1. I only want my PyTorch Lightning training recorded automatically by MLflow, not the scikit-learn preprocessing that runs before it. How do I do that?** `mlf-13`
 
 - Reference answer: Either call only mlflow.pytorch.autolog(), or call mlflow.sklearn.autolog(disable=True) and then mlflow.autolog().
-- Source: [enable--disable-autologging-for-specific-libraries](https://mlflow.org/docs/3.19.0/ml/tracking/autolog/#enable--disable-autologging-for-specific-libraries)
+- Source: [enable--disable-autologging-for-specific-libraries](https://mlflow.org/docs/3.19.0/ml/tracking/autolog/#enable--disable-autologging-for-specific-libraries), [supported-libraries](https://mlflow.org/docs/3.19.0/ml/tracking/autolog/#supported-libraries)
 
 **2. I want to pick the best ten columns for a k-nearest-neighbours model, but recursive elimination complains the model has no coefficients or importances. What can I use, and what does it cost me?** `skl-12`
 
@@ -16,9 +16,9 @@ Note the number of any that is wrong or unclear, with a few words on why.
 **3. Each patient has many scans and only 4% of scans show the disease. Which splitter keeps a patient out of both sides at once and also keeps the 4% roughly even from fold to fold?** `skl-06`
 
 - Reference answer: StratifiedGroupKFold. It keeps each group within a single split while trying to preserve the class distribution in every fold.
-- Source: [stratifiedgroupkfold](https://scikit-learn.org/1.10/modules/cross_validation.html#stratifiedgroupkfold), [group-k-fold](https://scikit-learn.org/1.10/modules/cross_validation.html#group-k-fold), [cross-validation-for-classifiers](https://yaksh-patel.github.io/blog/2026/12/28/ds-pipeline-07-classification/#cross-validation-for-classifiers)
+- Source: [stratifiedgroupkfold](https://scikit-learn.org/1.10/modules/cross_validation.html#stratifiedgroupkfold), [group-k-fold](https://scikit-learn.org/1.10/modules/cross_validation.html#group-k-fold), [cross-validation-for-classifiers](https://yaksh-patel.github.io/blog/2026/12/28/ds-pipeline-07-classification/#cross-validation-for-classifiers), [cross-validation-variants](https://yaksh-patel.github.io/blog/2026/12/28/ds-pipeline-04-eda-preprocessing/#cross-validation-variants)
 
-**4. In my sparse matrix a blank cell really means unknown, not 0. How do I tell the boosting library that?** `lgb-17`
+**4. In my sparse matrix a blank cell really means unknown, not 0. How do I tell LightGBM that?** `lgb-17`
 
 - Reference answer: Set zero_as_missing=true. Zeros and the unrecorded entries of a sparse matrix are then treated as missing; by default the unrecorded entries count as zeros.
 - Source: [missing-value-handle](https://lightgbm.readthedocs.io/en/v4.7.0/Advanced-Topics.html#missing-value-handle), [zero_as_missing](https://lightgbm.readthedocs.io/en/v4.7.0/Parameters.html#zero_as_missing)
@@ -33,12 +33,12 @@ Note the number of any that is wrong or unclear, with a few words on why.
 - Reference answer: By default the imputers drop a column that is entirely missing in the training data. Set keep_empty_features=True to keep it, filled with a constant that is usually zero.
 - Source: [keeping-the-number-of-features-constant](https://scikit-learn.org/1.10/modules/impute.html#keeping-the-number-of-features-constant), [the-code](https://yaksh-patel.github.io/blog/2026/12/28/ds-pipeline-04-eda-preprocessing/#the-code)
 
-**7. In the NYC taxi trip-time project, fake random columns were mixed in with the real ones. Which ways of choosing columns were completely fooled, and which let none through?** `ser-15`
+**7. In the NYC taxi trip-time project, fake random columns were mixed in with the real ones. Which ways of choosing columns let every fake one through, and which kept them all out even on the small sample?** `ser-15`
 
-- Reference answer: Keeping anything with tree importance (split count or gain) or mean absolute SHAP above zero let all ten fake columns through. Boruta never let any in.
+- Reference answer: Keeping anything with tree importance (split count or gain) or mean absolute SHAP above zero let all ten fake columns through. Boruta was the one that let none in at either sample size.
 - Source: [ten-planted-noise-columns](https://yaksh-patel.github.io/blog/2026/12/28/ds-pipeline-05-features/#ten-planted-noise-columns)
 
-**8. I forecast unit sales that grow exponentially, and running out of stock hurts more than having too much. Which built-in sklearn error measure is harsher on forecasts that come in too low?** `skl-17`
+**8. I forecast unit sales that grow exponentially, and forecasts that come in too low hurt more than ones that are too high. Which built-in sklearn error measure works on the log scale and is harsher on low forecasts?** `skl-17`
 
 - Reference answer: Mean squared logarithmic error (mean_squared_log_error, or its root). It suits targets with exponential growth and penalises an under-prediction more than an over-prediction.
 - Source: [mean-squared-logarithmic-error](https://scikit-learn.org/1.10/modules/model_evaluation.html#mean-squared-logarithmic-error), [metrics-and-how-each-one-misleads](https://yaksh-patel.github.io/blog/2026/12/28/ds-pipeline-06-regression/#metrics-and-how-each-one-misleads)
@@ -68,7 +68,7 @@ Note the number of any that is wrong or unclear, with a few words on why.
 - Reference answer: About 11,841. johnson_lindenstrauss_min_dim(n_samples=1e6, eps=0.1) gives that conservative minimum, and it depends only on the number of samples and the allowed distortion.
 - Source: [the-johnson-lindenstrauss-lemma](https://scikit-learn.org/1.10/modules/random_projection.html#the-johnson-lindenstrauss-lemma)
 
-**14. I tag everything with the team name. Filtering runs by that tag works, but the same filter on logged models doesn't. Why?** `mlf-16`
+**14. MLflow: I tag everything with the team name. Filtering runs by that tag works, but the same filter in search_logged_models doesn't. Why?** `mlf-16`
 
 - Reference answer: search_logged_models doesn't support filtering by tags, unlike search_runs. You can filter on metrics, params and attributes instead.
 - Source: [key-differences-from-search_runs](https://mlflow.org/docs/3.19.0/ml/search/search-models/#key-differences-from-search_runs)
@@ -93,7 +93,7 @@ Note the number of any that is wrong or unclear, with a few words on why.
 - Reference answer: Use minimal cost-complexity pruning through the ccp_alpha parameter. It penalises the number of leaves and removes the weakest links until their effective alpha exceeds ccp_alpha.
 - Source: [minimal-cost-complexity-pruning](https://scikit-learn.org/1.10/modules/tree.html#minimal-cost-complexity-pruning)
 
-**19. My table has a handful of wildly wrong rows. How do TheilSenRegressor and HuberRegressor each deal with them, and which one stops helping once I have lots of columns?** `skl-34`
+**19. My table has a handful of wildly wrong rows. How do TheilSenRegressor and HuberRegressor each deal with them, and what happens to Theil-Sen once I have lots of columns?** `skl-34`
 
 - Reference answer: Theil-Sen is based on a generalised median, while Huber keeps outliers but gives them less weight through a linear loss. Theil-Sen loses its robustness in high dimension and becomes no better than ordinary least squares.
 - Source: [theil-sen-estimator-generalized-median-based-estim](https://scikit-learn.org/1.10/modules/linear_model.html#theil-sen-estimator-generalized-median-based-estimator), [huber-regression](https://scikit-learn.org/1.10/modules/linear_model.html#huber-regression)
@@ -106,7 +106,7 @@ Note the number of any that is wrong or unclear, with a few words on why.
 **21. LocalOutlierFactor won't let me call predict on rows that arrived today. What do I need to change, and is it then safe to score my training rows too?** `skl-19`
 
 - Reference answer: Create it with novelty=True before fitting; then predict works on new data. Do not use predict on the training rows, as the results would be wrong; read negative_outlier_factor_ for those.
-- Source: [novelty-detection-with-local-outlier-factor](https://scikit-learn.org/1.10/modules/outlier_detection.html#novelty-detection-with-local-outlier-factor)
+- Source: [novelty-detection-with-local-outlier-factor](https://scikit-learn.org/1.10/modules/outlier_detection.html#novelty-detection-with-local-outlier-factor), [novelty-and-outlier-detection](https://scikit-learn.org/1.10/modules/outlier_detection.html#novelty-and-outlier-detection)
 
 **22. Only one case in ten is positive. Is it worth oversampling or using SMOTE before I train a boosted tree model, or is there something simpler?** `ser-05`
 
@@ -115,8 +115,8 @@ Note the number of any that is wrong or unclear, with a few words on why.
 
 **23. The experiment tracking page takes ages to open now that we have thousands of runs saved in a local folder. What's the fix?** `mlf-02`
 
-- Reference answer: The usual cause is the file-based backend, which has no indexing. Use a database instead, for example mlflow server --backend-store-uri sqlite:///mlflow.db.
-- Source: [mlflow-uisdk-is-slow](https://mlflow.org/docs/3.19.0/self-hosting/troubleshooting/#mlflow-uisdk-is-slow), [file-store-performance](https://mlflow.org/docs/3.19.0/self-hosting/architecture/backend-store/#file-store-performance), [local-file-system-legacy](https://mlflow.org/docs/3.19.0/self-hosting/architecture/backend-store/#local-file-system-legacy)
+- Reference answer: The usual cause is the file-based backend, which has no indexing. Move to a database backend, for example sqlite:///mlflow.db, migrating the existing runs. A smaller fix is installing LibYAML and reinstalling PyYAML.
+- Source: [mlflow-uisdk-is-slow](https://mlflow.org/docs/3.19.0/self-hosting/troubleshooting/#mlflow-uisdk-is-slow), [file-store-performance](https://mlflow.org/docs/3.19.0/self-hosting/architecture/backend-store/#file-store-performance), [local-file-system-legacy](https://mlflow.org/docs/3.19.0/self-hosting/architecture/backend-store/#local-file-system-legacy), [top](https://mlflow.org/docs/3.19.0/self-hosting/)
 
 **24. StandardScaler throws a ValueError on my word-count matrix. I don't want to blow up memory by making it dense. What are my options?** `skl-21`
 

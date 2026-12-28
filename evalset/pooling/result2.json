@@ -1,0 +1,131 @@
+[
+ {
+  "id": "lgb-02",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "lgb-06",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "lgb-10",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "lgb-14",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "lgb-18",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "mlf-04",
+  "add": [],
+  "problem": "Candidate running-notebooks#setup-instructions blames the same Invalid Host header error on the CORS origins allowlist, which conflicts with the --allowed-hosts answer. The reference matches the network security page and looks right."
+ },
+ {
+  "id": "mlf-08",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "mlf-12",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "mlf-16",
+  "add": [],
+  "problem": "Docs contradict themselves: candidate tracking-api#searching-and-querying-logged-models filters search_logged_models with tags.environment, and search-models#top and #search-logged-models-overview say tags are searchable. The reference follows the explicit No Tag Support line in the gold section."
+ },
+ {
+  "id": "mlf-20",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "mlf-24",
+  "add": [],
+  "problem": "Typed multi, but the gold section #retargeting-experiment-artifact-roots alone shows the full command with --from, --to, --resource-type and --artifact-policy retarget, so it covers every must_have by itself."
+ },
+ {
+  "id": "mlf-28",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "ser-04",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "ser-08",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "ser-12",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "ser-16",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "skl-02",
+  "add": [
+   "scikit-learn/modules/clustering#hierarchical-clustering~2"
+  ],
+  "problem": "OPTICS is also a defensible answer: candidate clustering#optics says it allows variable density extraction of clusters. The must_have accepts only HDBSCAN."
+ },
+ {
+  "id": "skl-06",
+  "add": [
+   "pipeline-series/ds-pipeline-04-eda-preprocessing#cross-validation-variants"
+  ],
+  "problem": ""
+ },
+ {
+  "id": "skl-10",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "skl-14",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "skl-18",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "skl-22",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "skl-26",
+  "add": [],
+  "problem": "Possibly dated: candidate model_evaluation#creating-a-custom-scorer-object says the default joblib backend is loky, while the FAQ answer assumes multiprocessing with fork. The reference is faithful to the FAQ."
+ },
+ {
+  "id": "skl-30",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "skl-34",
+  "add": [],
+  "problem": "Candidate linear_model#different-scenario-and-useful-concepts says none of the robust models (Huber included) will probably work with many features, so \"which one stops helping\" is less clear-cut than the reference suggests."
+ }
+]

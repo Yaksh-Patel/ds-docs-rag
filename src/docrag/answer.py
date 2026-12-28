@@ -22,7 +22,9 @@ If you do not know, reply with exactly: I don't know."""
 
 
 def prompt(q: str, found: list[dict]) -> list[dict]:
-    src = "\n\n".join(f'<source id="{i}">\n{c["text"]}\n</source>' for i, c in enumerate(found, 1))
+    src = "\n\n".join(
+        f'<source id="{i}" page="{c["head"]}">\n{c["text"]}\n</source>' for i, c in enumerate(found, 1)
+    )
     return [
         {"role": "system", "content": SYSTEM},
         {"role": "user", "content": f"{src}\n\nQuestion: {q}"},

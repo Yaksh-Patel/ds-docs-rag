@@ -1,0 +1,135 @@
+[
+ {
+  "id": "lgb-01",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "lgb-05",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "lgb-09",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "lgb-13",
+  "add": [],
+  "problem": "Reference is fine, but the gold section Parameters-Tuning#enable-feature-pre-filtering-when-creating-dataset recommends feature_pre_filter=True (for speed) and only mentions False in passing; alone it does not clearly give the fix."
+ },
+ {
+  "id": "lgb-17",
+  "add": [],
+  "problem": "Question says only 'the boosting library'; LightGBM is never named, so the target library is ambiguous."
+ },
+ {
+  "id": "mlf-03",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "mlf-07",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "mlf-11",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "mlf-15",
+  "add": [
+   "mlflow/ml/search/search-runs#top",
+   "mlflow/ml/search/search-runs#7---chained-queries"
+  ],
+  "problem": ""
+ },
+ {
+  "id": "mlf-19",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "mlf-23",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "mlf-27",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "ser-03",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "ser-07",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "ser-11",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "ser-15",
+  "add": [],
+  "problem": "'Which let none through' is ambiguous: at 30,000 rows permutation importance, the F-test and RFECV also kept 0 noise columns. Only Boruta kept 0 at both sizes, which the reference should say."
+ },
+ {
+  "id": "skl-01",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "skl-05",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "skl-09",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "skl-13",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "skl-17",
+  "add": [],
+  "problem": "Pinball loss (mean_pinball_loss with alpha > 0.5) is also a built-in sklearn metric that is harsher on under-prediction, so MSLE is not the only valid answer; only the exponential-growth hint points to it."
+ },
+ {
+  "id": "skl-21",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "skl-25",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "skl-29",
+  "add": [],
+  "problem": "ONNX is a defensible alternative: model_persistence#model-persistence calls it the 'most secure option' and suggests it when only predictions are needed. The question does not say whether the Python object is needed."
+ },
+ {
+  "id": "skl-33",
+  "add": [
+   {
+    "sid": "pipeline-series/ds-pipeline-07-classification#mistakes-id-watch-for",
+    "replaces": "scikit-learn/modules/calibration#calibrating-a-classifier"
+   }
+  ],
+  "problem": ""
+ }
+]

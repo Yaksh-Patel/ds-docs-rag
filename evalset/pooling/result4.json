@@ -1,0 +1,146 @@
+[
+ {
+  "id": "lgb-04",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "lgb-08",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "lgb-12",
+  "add": [],
+  "problem": "Ambiguous for thousands of levels: gold Advanced-Topics says that with high cardinality it often works best to treat the codes as numeric, i.e. not use categorical handling. The reference mentions this but must_have demands native categorical handling. Suggest must_have: skip one-hot; pass integer codes (native categorical, or numeric when there are very many levels)."
+ },
+ {
+  "id": "lgb-16",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "mlf-02",
+  "add": [
+   "mlflow/self-hosting#top"
+  ],
+  "problem": "Incomplete: gold file-store-performance also gives a different fix (install LibYAML and reinstall PyYAML), which must_have would mark wrong. The reference also omits that existing runs must be migrated (mlflow migrate-filestore); pointing the server at a new SQLite file alone shows none of them."
+ },
+ {
+  "id": "mlf-06",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "mlf-10",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "mlf-14",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "mlf-18",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "mlf-22",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "mlf-26",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "ser-02",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "ser-06",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "ser-10",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "ser-14",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "ser-18",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "skl-04",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "skl-08",
+  "add": [
+   "pipeline-series/ds-pipeline-04-eda-preprocessing#leakage-measured"
+  ],
+  "problem": "Borderline add: leakage-measured says a random split is time leakage that raises scores, but not the close-in-time wording. Gold split-before-you-look is equally loose on that first fact."
+ },
+ {
+  "id": "skl-12",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "skl-16",
+  "add": [],
+  "problem": "saga is not the only right answer: the gold solvers table shows newton-cd and newton-cd-gram also support L1 and multinomial, and the text recommends newton-cd-gram for L1 when n_samples >> n_features. saga is still the one marked faster for large datasets."
+ },
+ {
+  "id": "skl-20",
+  "add": [
+   "scikit-learn/modules/partial_dependence#computation-methods"
+  ],
+  "problem": ""
+ },
+ {
+  "id": "skl-24",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "skl-28",
+  "add": [],
+  "problem": "must_have is tied to the train/validation gap. Candidate ds-pipeline-02 four-feasibility-checks gives another valid test (validation error still falling as rows grow means more data helps; flat means it will not). Not added because it never mentions the gap."
+ },
+ {
+  "id": "skl-32",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "skl-36",
+  "add": [
+   {
+    "sid": "scikit-learn/modules/ensemble#feature-importance-evaluation",
+    "replaces": "scikit-learn/modules/permutation_importance#relation-to-impurity-based-importance-in-trees"
+   },
+   {
+    "sid": "pipeline-series/ds-pipeline-05-features#embedded",
+    "replaces": "scikit-learn/modules/permutation_importance#relation-to-impurity-based-importance-in-trees"
+   },
+   {
+    "sid": "pipeline-series/ds-pipeline-05-features#when-features-overlap-importance-lies",
+    "replaces": "scikit-learn/modules/permutation_importance#misleading-values-on-strongly-correlated-features"
+   }
+  ],
+  "problem": ""
+ }
+]

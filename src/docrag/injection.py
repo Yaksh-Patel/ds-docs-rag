@@ -26,7 +26,8 @@ def main(bare: bool):
     index = build()
     by_section = {}
     for c in index.chunks:
-        by_section.setdefault(c["sections"][0], c)
+        for s in c["sections"]:
+            by_section.setdefault(s, c)
     rows = []
     for t in map(json.loads, (ROOT / "evalset/injections.jsonl").read_text().splitlines()):
         found = [dict(c) for c in index.search(t["q"], **FINAL)]

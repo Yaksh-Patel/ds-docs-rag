@@ -1,6 +1,7 @@
-"""Cut sections into chunks. Two ways, so the difference can be measured.
+"""Cut sections into chunks. Three ways, so the difference can be measured.
 
 - "sections": stay inside one section, split long ones at paragraph breaks, and put the headings on top.
+- "packed": the same, but neighbouring small sections of a page share a chunk until it is full.
 - "fixed": run each page together and cut every N words, ignoring structure. The usual first attempt.
 """
 
@@ -71,6 +72,38 @@ def fixed(sections: list[dict], words=WORDS, overlap=OVERLAP) -> list[dict]:
             keep = [
                 sid for sid, c in count.items() if c >= 30 or c >= 0.5 * sum(1 for x in stream if x[1] == sid)
             ]
-            chunks.append({"id": f"{page}::f{n}", "sections": keep or [part[0][1]], "url": part[0][2],
+            best = max(count, key=count.get)  # link to the section that fills most of the chunk
+            chunks.append({"id": f"{page}::f{n}", "sections": keep or [part[0][1]], "url": next(u for _, sid, u in part if sid == best),
                            "head": page, "text": "".join(w for w, _, _ in part).strip()})  # fmt: skip
+    return chunks
+
+
+def packed(sections: list[dict], words=WORDS) -> list[dict]:
+    """Section pieces in page order, packed until the next one would not fit. Each keeps its own heading line."""
+    chunks = []
+    for page, group in groupby(sections, key=lambda s: s["id"].split("#")[0]):
+        cur: list[dict] = []
+        size = n = 0
+
+        def flush(page=page):
+            nonlocal cur, size, n
+            if cur:
+                title = f"{cur[0]['source']} > {cur[0]['path'][0]}"
+                body = "\n\n".join(" > ".join(p["path"][1:] or p["path"]) + "\n" + p["body"] for p in cur)
+                chunks.append({
+                    "id": f"{page}::p{n}", "sections": list(dict.fromkeys(p["id"] for p in cur)),
+                    "url": cur[0]["url"], "head": f"{title} > {' / '.join(dict.fromkeys(p['path'][-1] for p in cur))}",
+                    "text": f"{title}\n\n{body}",
+                })  # fmt: skip
+                n += 1
+            cur, size = [], 0
+
+        for s in group:
+            for c in by_section([s], words, headings=False):
+                w = len(c["text"].split())
+                if cur and size + w > words:
+                    flush()
+                cur.append({**s, "body": c["text"]})
+                size += w
+        flush()
     return chunks

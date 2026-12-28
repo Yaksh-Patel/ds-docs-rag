@@ -12,6 +12,7 @@ import Stemmer
 
 from docrag import chunks as C
 from docrag import corpus, llm
+from docrag.settings import CHUNKS
 
 INDEX = corpus.ROOT / "index"
 # Qwen3-Embedding wants the query, not the documents, to carry an instruction
@@ -87,8 +88,10 @@ class Index:
         return [self.chunks[i] for i in ids]
 
 
-def build(kind="sections", words=C.WORDS, headings=True) -> Index:
+def build(kind=CHUNKS, words=C.WORDS, headings=True) -> Index:
     secs = corpus.load()
     if kind == "fixed":
         return Index(C.fixed(secs, words), f"fixed-{words}")
+    if kind == "packed":
+        return Index(C.packed(secs, words), f"packed-{words}")
     return Index(C.by_section(secs, words, headings), f"sections-{words}{'' if headings else '-nohead'}")

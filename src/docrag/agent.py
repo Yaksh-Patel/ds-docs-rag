@@ -81,7 +81,9 @@ def run(q: str, index, model=llm.ANSWER, k=4, **search) -> dict:
                 for c in index.search(query, k=k, **search) if query.strip() else []:
                     if c["id"] not in [s["id"] for s in sources]:
                         sources.append({"id": c["id"], "url": c["url"], "head": c["head"]})
-                        lines.append(f'<source id="{len(sources)}">\n{c["text"]}\n</source>')
+                        lines.append(
+                            f'<source id="{len(sources)}" page="{c["head"]}">\n{c["text"]}\n</source>'
+                        )
                 result = "\n\n".join(lines) or "Nothing new found. Try different words."
                 steps.append({"tool": name, "input": query, "new_sources": len(lines)})
             elif name == "calculate":

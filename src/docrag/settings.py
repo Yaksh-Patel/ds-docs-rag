@@ -1,3 +1,4 @@
-"""The one configuration that was chosen on the dev questions and is used everywhere after that."""
+"""The one configuration, chosen on the dev questions and used everywhere after that."""
 
-FINAL = {"k": 5, "method": "hybrid", "reranker": "bge"}
+CHUNKS = "fixed"
+FINAL = {"k": 5, "method": "hybrid"}

@@ -1,0 +1,146 @@
+[
+ {
+  "id": "lgb-03",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "lgb-07",
+  "add": [
+   "pipeline-series/ds-pipeline-07-classification#mistakes-id-watch-for"
+  ],
+  "problem": ""
+ },
+ {
+  "id": "lgb-11",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "lgb-15",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "mlf-01",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "mlf-05",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "mlf-09",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "mlf-13",
+  "add": [
+   "mlflow/ml/tracking/autolog#supported-libraries"
+  ],
+  "problem": "Reference omits a limit: autolog#autolog-pytorch says PyTorch autologging supports only models trained with PyTorch Lightning, so mlflow.pytorch.autolog() may record little for a plain PyTorch loop."
+ },
+ {
+  "id": "mlf-17",
+  "add": [],
+  "problem": "Possible second valid answer: large-models#persist-pretrained-guide passes a Hub repo ID string (no pipeline object) as transformers_model, logging a reference and persisting weights later. The must_have facts accept only a local checkpoint path."
+ },
+ {
+  "id": "mlf-21",
+  "add": [
+   "mlflow/self-hosting/security/role-based-access-control#sub-resource-tiers"
+  ],
+  "problem": ""
+ },
+ {
+  "id": "mlf-25",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "ser-01",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "ser-05",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "ser-09",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "ser-13",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "ser-17",
+  "add": [
+   {
+    "sid": "pipeline-series/ds-pipeline-03-raw-data#checklist",
+    "replaces": "pipeline-series/ds-pipeline-03-raw-data#joins-that-go-wrong"
+   },
+   {
+    "sid": "pipeline-series/ds-pipeline-03-raw-data#mistakes-id-watch-for",
+    "replaces": "pipeline-series/ds-pipeline-03-raw-data#joins-that-go-wrong"
+   }
+  ],
+  "problem": ""
+ },
+ {
+  "id": "skl-03",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "skl-07",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "skl-11",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "skl-15",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "skl-19",
+  "add": [
+   "scikit-learn/modules/outlier_detection#novelty-and-outlier-detection"
+  ],
+  "problem": ""
+ },
+ {
+  "id": "skl-23",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "skl-27",
+  "add": [
+   "scikit-learn/metadata_routing#api-interface"
+  ],
+  "problem": "Reference is only true with auto-requests off. metadata_routing#auto-requested-metadata says sample_weight is auto-requested by default once routing is enabled, so set_score_request(True) is usually unnecessary; only set_fit_request(False) is needed. The reference also omits enable_metadata_routing=True, which is off by default and may be the cause of the user's error."
+ },
+ {
+  "id": "skl-31",
+  "add": [],
+  "problem": ""
+ },
+ {
+  "id": "skl-35",
+  "add": [],
+  "problem": ""
+ }
+]
