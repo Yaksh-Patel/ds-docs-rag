@@ -1,0 +1,452 @@
+[
+ {
+  "n": 1,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 4,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 7,
+  "correct": "partial",
+  "supported": null,
+  "note": "says files stay, but no mlflow gc; suggests S3 lifecycle instead"
+ },
+ {
+  "n": 10,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 13,
+  "correct": "partial",
+  "supported": null,
+  "note": "path + download right; misdescribes uri"
+ },
+ {
+  "n": 16,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "secret key right; shared auth DB not stated, conflates with token key"
+ },
+ {
+  "n": 19,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 22,
+  "correct": "partial",
+  "supported": null,
+  "note": "handles changing variance but never names quantile regression"
+ },
+ {
+  "n": 25,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 28,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 31,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 34,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 37,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 40,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 43,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 46,
+  "correct": "partial",
+  "supported": null,
+  "note": "base64 only; no ISO 8601, no signature"
+ },
+ {
+  "n": 49,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "method wrong (isotonic); imbalanced part right"
+ },
+ {
+  "n": 52,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "setting right; gain/loss answered with deterministic instead"
+ },
+ {
+  "n": 55,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "SQLite-then-export workaround not in sources"
+ },
+ {
+  "n": 58,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 61,
+  "correct": "partial",
+  "supported": null,
+  "note": "sin/cos right; still recommends it for LightGBM"
+ },
+ {
+  "n": 64,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 67,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "no decision_function advice"
+ },
+ {
+  "n": 70,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 73,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 76,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 79,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 82,
+  "correct": "partial",
+  "supported": null,
+  "note": "monotonic constraints named only vaguely; no parameter or value"
+ },
+ {
+  "n": 85,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 88,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 91,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "mini-batch description not in sources"
+ },
+ {
+  "n": 94,
+  "correct": "partial",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 97,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 100,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 103,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 106,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 109,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "names rf, not dart; gbdt part right"
+ },
+ {
+  "n": 112,
+  "correct": "partial",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 115,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 118,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "names --uvicorn-opts without the timeout value"
+ },
+ {
+  "n": 121,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 124,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 127,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 130,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "double is right; no-blanks input_example alternative would infer integer"
+ },
+ {
+  "n": 133,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 136,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 139,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 142,
+  "correct": "wrong",
+  "supported": null,
+  "note": "says not a bug, but the explanation is wrong"
+ },
+ {
+  "n": 145,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 148,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 151,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "no .position file / Dataset constructor"
+ },
+ {
+  "n": 154,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "does not say artifacts moved location"
+ },
+ {
+  "n": 157,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 160,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 163,
+  "correct": "correct",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 166,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 169,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 172,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 175,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 178,
+  "correct": "wrong",
+  "supported": null,
+  "note": "manual DataFrame workaround, no set_output"
+ },
+ {
+  "n": 181,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 184,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 187,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 190,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 193,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 196,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 199,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 202,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "both figures given, but calls the change significant"
+ },
+ {
+  "n": 205,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 208,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 211,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 214,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 217,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 220,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 223,
+  "correct": "partial",
+  "supported": null,
+  "note": "pins to SHA; nothing on getting updates"
+ }
+]

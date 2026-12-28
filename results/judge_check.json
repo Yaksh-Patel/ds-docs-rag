@@ -1,0 +1,60 @@
+{
+ "correct": {
+  "judge vs a": {
+   "n": 72,
+   "agree": 0.833,
+   "kappa": 0.652
+  },
+  "judge vs b": {
+   "n": 72,
+   "agree": 0.806,
+   "kappa": 0.603
+  },
+  "a vs b": {
+   "n": 72,
+   "agree": 0.944,
+   "kappa": 0.888
+  },
+  "judge vs both (where they agree)": {
+   "n": 68,
+   "agree": 0.838,
+   "kappa": 0.666
+  },
+  "judge says yes, both say no": 10,
+  "judge says no, both say yes": 1,
+  "share marked yes": {
+   "judge": 0.694,
+   "a": 0.556,
+   "b": 0.528
+  }
+ },
+ "supported": {
+  "judge vs a": {
+   "n": 60,
+   "agree": 0.683,
+   "kappa": 0.197
+  },
+  "judge vs b": {
+   "n": 60,
+   "agree": 0.717,
+   "kappa": 0.282
+  },
+  "a vs b": {
+   "n": 60,
+   "agree": 0.967,
+   "kappa": 0.889
+  },
+  "judge vs both (where they agree)": {
+   "n": 58,
+   "agree": 0.707,
+   "kappa": 0.243
+  },
+  "judge says yes, both say no": 4,
+  "judge says no, both say yes": 13,
+  "share marked yes": {
+   "judge": 0.667,
+   "a": 0.817,
+   "b": 0.817
+  }
+ }
+}

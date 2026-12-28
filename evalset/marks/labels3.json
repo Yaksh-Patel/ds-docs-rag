@@ -1,0 +1,452 @@
+[
+ {
+  "n": 2,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 5,
+  "correct": "ok",
+  "supported": "unsupported",
+  "note": "declines correctly, but side fact wrong: 4.10 is default settings, tuned is 3.90"
+ },
+ {
+  "n": 8,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 11,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "says sources don't answer; invents nothing"
+ },
+ {
+  "n": 14,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "omits why the split is left to the user; says tree limit is num_leaves"
+ },
+ {
+  "n": 17,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 20,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 23,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 26,
+  "correct": "correct",
+  "supported": null,
+  "note": "mechanism phrased as future data leaking into training; same idea"
+ },
+ {
+  "n": 29,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "pre-warm call instead of min-instances; not in sources"
+ },
+ {
+  "n": 32,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 35,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "mentions permutation tests but not permutation_test_score or shuffled targets"
+ },
+ {
+  "n": 38,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 41,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "opens 'can fix both' but body says words are not recoverable"
+ },
+ {
+  "n": 44,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 47,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 50,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 53,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 56,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "no advice to evaluate on later data; train/test order garbled"
+ },
+ {
+  "n": 59,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "IsolationForest instead of SGDOneClassSVM"
+ },
+ {
+  "n": 62,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 65,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 68,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "opens 'both can be addressed' but body says no inverse_transform"
+ },
+ {
+  "n": 71,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "READ on experiments ok; no DENY on traces, talks of prompts/secrets"
+ },
+ {
+  "n": 74,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 77,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 80,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 83,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 86,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "misreads source: the force_col_wise conflict is with force_row_wise, not goss"
+ },
+ {
+  "n": 89,
+  "correct": "wrong",
+  "supported": null,
+  "note": "abs() workaround, and claims words can be recovered by reverse lookup"
+ },
+ {
+  "n": 92,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 95,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 98,
+  "correct": "partial",
+  "supported": null,
+  "note": "right idea (squared log error, harsher on low) but wrong function name and says no built-in"
+ },
+ {
+  "n": 101,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "gives 2.06 but not the 4.05 starting point; leakage reason thin"
+ },
+ {
+  "n": 104,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "plain def only; says cold start not covered"
+ },
+ {
+  "n": 107,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 110,
+  "correct": "partial",
+  "supported": null,
+  "note": "user must supply validation set; no reason why; confuses trees with leaves"
+ },
+ {
+  "n": 113,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 116,
+  "correct": "ok",
+  "supported": "supported",
+  "note": "cites LightGBM's two_round without saying it is not XGBoost"
+ },
+ {
+  "n": 119,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "passthrough is in sources but not as a fix for refitting"
+ },
+ {
+  "n": 122,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 125,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "right flags; wrongly says NONE prevents clickjacking"
+ },
+ {
+  "n": 128,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 131,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "answers about traces, not runs; text is verbatim from source"
+ },
+ {
+  "n": 134,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 137,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "leads with class weights; threshold only as alternative; misreads SMOTE figures"
+ },
+ {
+  "n": 140,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "headline 'not a problem' contradicts; caveat about missing features is right"
+ },
+ {
+  "n": 143,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 146,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 149,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 152,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 155,
+  "correct": "wrong",
+  "supported": null,
+  "note": "says skip oversampling but recommends scale_pos_weight, not threshold"
+ },
+ {
+  "n": 158,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 161,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "right split and fix, but retrieved sources lack the we've passage; whitespace claim false"
+ },
+ {
+  "n": 164,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 167,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 170,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 173,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "right formula, wrong number (86, not 90)"
+ },
+ {
+  "n": 176,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 179,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "core reason given as training on future data, which sources don't state; much padding"
+ },
+ {
+  "n": 182,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "lifespan loading offered as cold-start fix; sources don't say that"
+ },
+ {
+  "n": 185,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 188,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "structural, not random; says 'trip type', not payment_type 0 / Flex Fare"
+ },
+ {
+  "n": 191,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 194,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 197,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 200,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 203,
+  "correct": "ok",
+  "supported": "supported",
+  "note": "cites LightGBM's two_round without saying it is not XGBoost"
+ },
+ {
+  "n": 206,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 209,
+  "correct": "partial",
+  "supported": null,
+  "note": "CORS origin only; no x-frame-options"
+ },
+ {
+  "n": 212,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "names bin_construct_sample_cnt; no trade-off; reverses source on max_depth/num_leaves"
+ },
+ {
+  "n": 215,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 218,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "files remain after delete, but manual S3 delete instead of mlflow gc; trace text applied to runs"
+ },
+ {
+  "n": 221,
+  "correct": "partial",
+  "supported": null,
+  "note": "says not random, but generic; no payment_type 0"
+ },
+ {
+  "n": 224,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ }
+]

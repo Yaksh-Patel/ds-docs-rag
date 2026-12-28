@@ -1,6 +1,6 @@
 # Status
 
-Working notes for whoever picks this up next. Last updated 2026-12-28.
+Working notes for whoever picks this up next. Last updated 2026-12-29.
 
 ## What this is
 A small RAG assistant over data science docs, built and measured on a laptop (M2 Pro, 16 GB), at no cost.
@@ -14,23 +14,20 @@ Then on yaksh-patel.github.io: four posts, a one-sheet flow chart, interview que
   Plus 14 agent tasks and 12 injection tests.
 - Search compared: `results/search_dev.json`, `results/search_test.json`. Chosen on dev: fixed 220-word chunks, hybrid, no reranker, k=5.
 
-## Running (each saves as it goes and skips what's done, so just start it again)
-    python -m docrag.runs rag9b rag4b closed9b agent9b
-    python -m docrag.runs --split tasks rag9b agent9b
-    python -m docrag.injection ; python -m docrag.injection --bare
+- Answers: `results/answers_*.jsonl`. Marks used for the scores: `results/marked_*.jsonl` (blind, larger models).
+  The local judge's marks are `results/judged_*.jsonl`; it proved too generous (`results/judge_check.json`), so they are not used.
+- Injection tests: 3 of 12 obeyed, with and without the prompt rule. Numbers are all in `results/summary.json` and the README.
 
 ## Next
-1. `python -m docrag.judge rag9b rag4b closed9b agent9b rag9b_tasks agent9b_tasks` (needs gemma4:e4b)
-2. Check the judge: label about 60 answers independently, report agreement
-3. Owner checks 30 questions: `evalset/REVIEW.md`
-4. `docrag.report`: one summary with intervals and paired differences, in `results/summary.json`
-5. README; push
-6. Show the results to the owner BEFORE anything goes on the site  <- good place to start a fresh session
-7. Site: four posts (search; grounded answers; evaluation; agent, safety, cost), one-sheet flow chart, interview questions,
-   Work page, Resources section 03. Same style as the pipeline series.
+1. Owner looks at the results (README) and checks 30 questions: `evalset/REVIEW.md`. **Nothing goes on the site before that.**
+2. If any question or answer changes: edit `evalset/questions.jsonl`, rerun `scripts/apply_marks.py` and `docrag.report`, update the README.
+3. Site (repo Yaksh-Patel.github.io; follow the pipeline series for style, data files, one-sheet, question include and page checks):
+   four posts (1 search, 2 grounded answers, 3 evaluation and the judge that was too kind, 4 agent, injection, cost),
+   a one-sheet flow chart, interview questions, a Work page, Resources section 03, links with ML Atlas.
+4. Optional improvements worth a post section: k=8, query rewriting, or a better embedding model, since search is the weak point.
 
 ## Decisions
-- Local models only: qwen3.5:9b and :4b answer, gemma4:e4b judges, qwen3-embedding:0.6b embeds. Rerankers: MiniLM, BGE base.
+- Local models only: qwen3.5:9b and :4b answer, gemma4:e4b was tried as judge, qwen3-embedding:0.6b embeds. Rerankers: MiniLM, BGE base.
 - Settings are chosen on dev questions; test is reported once.
 - No vector database: a few thousand vectors don't need one.
 - No live chatbot on the site. Saved real answers instead.

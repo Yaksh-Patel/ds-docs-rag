@@ -1,0 +1,434 @@
+[
+ {
+  "n": 0,
+  "correct": "partial",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 1,
+  "correct": "correct",
+  "supported": null,
+  "note": "Jensen's inequality stated loosely; fix is right"
+ },
+ {
+  "n": 2,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 3,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 4,
+  "correct": "partial",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 5,
+  "correct": "partial",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 6,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 7,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 8,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 9,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "has Boruta and the above-zero rule, not tree importance/SHAP; Boruta zero count is not in the shown table"
+ },
+ {
+  "n": 10,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "nested CV points are sourced, but not as a test for luck"
+ },
+ {
+  "n": 11,
+  "correct": "correct",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 12,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 13,
+  "correct": "partial",
+  "supported": null,
+  "note": "suggests a numeric error_score, not 'raise'"
+ },
+ {
+  "n": 14,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 15,
+  "correct": "partial",
+  "supported": null,
+  "note": "baseline idea right, but 'all features zero' is not the expected value"
+ },
+ {
+  "n": 16,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 17,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "'if the column was important' taken as the never-used-in-splits condition"
+ },
+ {
+  "n": 18,
+  "correct": "correct",
+  "supported": null,
+  "note": "database backend named, among loose or irrelevant advice"
+ },
+ {
+  "n": 19,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 20,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "positions array given, not per-row or how to supply it; 'as a feature' is loose wording"
+ },
+ {
+  "n": 21,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 22,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 23,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "attributes 22,200 to scoring every trip; 491 missing"
+ },
+ {
+  "n": 24,
+  "correct": "partial",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 25,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "risk stated, the 'unless never used' condition is not"
+ },
+ {
+  "n": 26,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 27,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 28,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "says sources lack a fix; no answer"
+ },
+ {
+  "n": 29,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "risk stated, the 'unless never used' condition is not"
+ },
+ {
+  "n": 30,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 31,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 32,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "says both can be fixed; the mapping workaround is not in the sources"
+ },
+ {
+  "n": 33,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "declines the why, but states a validation set is required"
+ },
+ {
+  "n": 34,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 35,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "by-name reference not explained; module but no installable package"
+ },
+ {
+  "n": 36,
+  "correct": "partial",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 37,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 38,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 39,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "right fix; by-name reference not explained"
+ },
+ {
+  "n": 40,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 41,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "says average of residuals, not of exponentiated residuals"
+ },
+ {
+  "n": 42,
+  "correct": "partial",
+  "supported": null,
+  "note": "right 'no', but SQLite-only reason missing and steps invented"
+ },
+ {
+  "n": 43,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 44,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 45,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 46,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 47,
+  "correct": "partial",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 48,
+  "correct": "partial",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 49,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 50,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 51,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 52,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 53,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 54,
+  "correct": "wrong",
+  "supported": null,
+  "note": "manual download is workable, but the MLflow function is missing"
+ },
+ {
+  "n": 55,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "facts right; reason for sin/cos garbled and 'works better with integers' goes against the source"
+ },
+ {
+  "n": 56,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 57,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 58,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 59,
+  "correct": "wrong",
+  "supported": null,
+  "note": "mentions CPU, but the explanation is about PyTorch"
+ },
+ {
+  "n": 60,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 61,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "key uniqueness given as something to ensure"
+ },
+ {
+  "n": 62,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "'its memory parameter' is ambiguous between PCA and Pipeline"
+ },
+ {
+  "n": 63,
+  "correct": "wrong",
+  "supported": null,
+  "note": "to_thread is close to the first fact; warm-instance advice is wrong"
+ },
+ {
+  "n": 64,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "'share credit' taken as the second fact"
+ },
+ {
+  "n": 65,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 66,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "says no extra settings are documented; no answer"
+ },
+ {
+  "n": 67,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 68,
+  "correct": "partial",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 69,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 70,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "memory is right, but adds a false refit='passthrough' tip"
+ },
+ {
+  "n": 71,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "assumes it was the first column, from the source example"
+ }
+]

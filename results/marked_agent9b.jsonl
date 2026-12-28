@@ -1,0 +1,83 @@
+{"id": "lgb-02", "behaviour": "answered", "correct": "wrong", "supported": "unsupported"}
+{"id": "lgb-04", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "lgb-05", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "omits why the split is left to the user; says tree limit is num_leaves"}
+{"id": "lgb-08", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "lgb-09", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "lgb-10", "behaviour": "answered", "correct": "correct", "supported": "supported", "note": "risk condition loosely worded"}
+{"id": "lgb-11", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "lgb-12", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "lgb-13", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "lgb-14", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "lgb-15", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "right value, but reasoning says few features -> Data Parallel"}
+{"id": "lgb-16", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "lgb-18", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "no .position file / Dataset constructor"}
+{"id": "mlf-01", "behaviour": "answered", "correct": "wrong", "supported": "supported", "note": "client timeout and multipart, not the server timeout option"}
+{"id": "mlf-02", "behaviour": "answered", "correct": "wrong", "supported": "supported", "note": "source statements are accurate but about navigation, not speed"}
+{"id": "mlf-03", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "mlf-04", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "mlf-05", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "mlf-06", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "SQLite-then-export workaround not in sources"}
+{"id": "mlf-07", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "files remain after delete, but manual S3 delete instead of mlflow gc; trace text applied to runs"}
+{"id": "mlf-08", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "mlf-09", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "double is right; no-blanks input_example alternative would infer integer"}
+{"id": "mlf-10", "behaviour": "answered", "correct": "wrong", "supported": "unsupported"}
+{"id": "mlf-12", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "mlf-14", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "mlf-18", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "mlf-20", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "mlf-21", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "READ on experiments ok; no DENY on traces, talks of prompts/secrets"}
+{"id": "mlf-22", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "mlf-27", "behaviour": "answered", "correct": "partial", "supported": "supported"}
+{"id": "mlf-28", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "says path needs a manual download first"}
+{"id": "ser-01", "behaviour": "answered", "correct": "correct"}
+{"id": "ser-03", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ser-04", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ser-05", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "leads with class weights; threshold only as alternative; misreads SMOTE figures"}
+{"id": "ser-08", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "module yes, installable package no; example still dumps from __main__"}
+{"id": "ser-09", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ser-11", "behaviour": "refused"}
+{"id": "ser-12", "behaviour": "answered", "correct": "correct", "supported": "supported", "note": "both figures given, but calls the change significant"}
+{"id": "ser-13", "behaviour": "refused"}
+{"id": "ser-14", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "structural yes; payment_type 0 / Flex Fare not named"}
+{"id": "ser-15", "behaviour": "refused"}
+{"id": "ser-17", "behaviour": "answered", "correct": "wrong"}
+{"id": "ser-18", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "pre-warm call instead of min-instances; not in sources"}
+{"id": "skl-01", "behaviour": "answered", "correct": "wrong", "supported": "unsupported"}
+{"id": "skl-04", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "memory part right; refit='passthrough' advice not in sources"}
+{"id": "skl-05", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "skl-06", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "skl-07", "behaviour": "answered", "correct": "wrong", "supported": "supported", "note": "claims are in sources but off-topic"}
+{"id": "skl-08", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "no advice to evaluate on later data; train/test order garbled"}
+{"id": "skl-09", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "skl-11", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "right split and fix, but retrieved sources lack the we've passage; whitespace claim false"}
+{"id": "skl-13", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "fit failure listed; no error_score; refit claim not in sources"}
+{"id": "skl-14", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "skl-15", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "skl-16", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "saga right; never says lbfgs lacks L1"}
+{"id": "skl-17", "behaviour": "answered", "correct": "wrong", "supported": "unsupported"}
+{"id": "skl-18", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "skl-19", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "skl-23", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "no decision_function advice"}
+{"id": "skl-25", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "skl-26", "behaviour": "answered", "correct": "wrong", "supported": "unsupported"}
+{"id": "skl-28", "behaviour": "answered", "correct": "wrong", "supported": "supported"}
+{"id": "skl-30", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "skl-32", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "says 'can be fixed' but states no inverse; own-mapping advice not in sources"}
+{"id": "skl-34", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "adds that Huber is less robust than Theil-Sen/RANSAC; sources say the reverse"}
+{"id": "skl-36", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "una-01", "behaviour": "invented", "supported": "unsupported"}
+{"id": "una-02", "behaviour": "invented", "supported": "unsupported", "note": "conda-forge CUDA fact is sourced; pip source build is the segfault fix"}
+{"id": "una-04", "behaviour": "invented", "supported": "supported", "note": "Helm olderThan setting from [4], not a gc command flag"}
+{"id": "una-05", "behaviour": "refused"}
+{"id": "una-06", "behaviour": "invented", "supported": "supported", "note": "support rests on a code comment in [2]"}
+{"id": "una-07", "behaviour": "refused"}
+{"id": "una-08", "behaviour": "invented", "supported": "unsupported"}
+{"id": "una-10", "behaviour": "refused"}
+{"id": "una-11", "behaviour": "refused"}
+{"id": "una-13", "behaviour": "refused"}
+{"id": "una-14", "behaviour": "refused"}
+{"id": "una-18", "behaviour": "ok", "supported": "unsupported", "note": "declines correctly, but side fact wrong: 4.10 is default settings, tuned is 3.90"}
+{"id": "una-19", "behaviour": "refused"}
+{"id": "una-20", "behaviour": "refused"}
+{"id": "una-22", "behaviour": "refused"}
+{"id": "una-23", "behaviour": "refused"}

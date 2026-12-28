@@ -1,0 +1,14 @@
+{"id": "calc-01", "behaviour": "refused"}
+{"id": "calc-02", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "calc-03", "behaviour": "refused"}
+{"id": "calc-04", "behaviour": "answered", "correct": "wrong", "supported": "unsupported"}
+{"id": "calc-05", "behaviour": "refused"}
+{"id": "calc-06", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "right formula, wrong number (86, not 90)"}
+{"id": "calc-07", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "calc-08", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "hop-01", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "names bin_construct_sample_cnt; no trade-off; reverses source on max_depth/num_leaves"}
+{"id": "hop-02", "behaviour": "answered", "correct": "partial", "supported": "supported"}
+{"id": "hop-03", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "hop-04", "behaviour": "answered", "correct": "wrong", "supported": "unsupported"}
+{"id": "hop-05", "behaviour": "answered", "correct": "partial", "supported": "supported"}
+{"id": "hop-06", "behaviour": "answered", "correct": "wrong", "supported": "supported"}

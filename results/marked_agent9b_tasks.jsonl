@@ -1,0 +1,14 @@
+{"id": "calc-01", "behaviour": "answered", "correct": "wrong", "supported": "unsupported", "note": "\"default 100\" advice not in sources"}
+{"id": "calc-02", "behaviour": "answered", "correct": "wrong", "supported": "unsupported"}
+{"id": "calc-03", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "calc-04", "behaviour": "answered", "correct": "wrong"}
+{"id": "calc-05", "behaviour": "answered", "correct": "wrong", "supported": "unsupported"}
+{"id": "calc-06", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "calc-07", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "calc-08", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "hop-01", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "setting right; gain/loss answered with deterministic instead"}
+{"id": "hop-02", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "mini-batch description not in sources"}
+{"id": "hop-03", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "names rf, not dart; gbdt part right"}
+{"id": "hop-04", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "method wrong (isotonic); imbalanced part right"}
+{"id": "hop-05", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "IsolationForest instead of SGDOneClassSVM"}
+{"id": "hop-06", "behaviour": "refused"}

@@ -1,0 +1,434 @@
+[
+ {
+  "n": 0,
+  "correct": "partial",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 1,
+  "correct": "correct",
+  "supported": null,
+  "note": "Jensen named, direction not spelled out"
+ },
+ {
+  "n": 2,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 3,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 4,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "says a validation set must be provided, never says why"
+ },
+ {
+  "n": 5,
+  "correct": "partial",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 6,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 7,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 8,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 9,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "Boruta right; misreads F-test/permutation as failing"
+ },
+ {
+  "n": 10,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "claims are in sources but off-topic"
+ },
+ {
+  "n": 11,
+  "correct": "correct",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 12,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 13,
+  "correct": "partial",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 14,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 15,
+  "correct": "partial",
+  "supported": null,
+  "note": "bias/baseline idea, but 'features at zero' is off"
+ },
+ {
+  "n": 16,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 17,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "risk condition loosely worded"
+ },
+ {
+  "n": 18,
+  "correct": "correct",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 19,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 20,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "'as a feature' is a loose paraphrase"
+ },
+ {
+  "n": 21,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 22,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 23,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "22,200 attached to the wrong design; 491 missing"
+ },
+ {
+  "n": 24,
+  "correct": "partial",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 25,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "omits the never-used-in-splits condition"
+ },
+ {
+  "n": 26,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 27,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 28,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 29,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "omits the never-used-in-splits condition"
+ },
+ {
+  "n": 30,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 31,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 32,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "says 'can be fixed' but states no inverse; own-mapping advice not in sources"
+ },
+ {
+  "n": 33,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "declines; only notes a validation set is required"
+ },
+ {
+  "n": 34,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 35,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "module yes, installable package no; example still dumps from __main__"
+ },
+ {
+  "n": 36,
+  "correct": "partial",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 37,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 38,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 39,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "__main__ mechanism loosely stated"
+ },
+ {
+  "n": 40,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 41,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "says average of residuals, not exponentiated residuals"
+ },
+ {
+  "n": 42,
+  "correct": "partial",
+  "supported": null,
+  "note": "'no' is right; misses SQLite, invents a command"
+ },
+ {
+  "n": 43,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 44,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 45,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 46,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 47,
+  "correct": "partial",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 48,
+  "correct": "partial",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 49,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 50,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 51,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 52,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 53,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 54,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 55,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "facts right; reason and 'works better' misread the source"
+ },
+ {
+  "n": 56,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 57,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 58,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 59,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 60,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 61,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 62,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "puts memory on the PCA step, not the Pipeline"
+ },
+ {
+  "n": 63,
+  "correct": "partial",
+  "supported": null,
+  "note": "to_thread is equivalent in spirit; warm-instance mechanism invented"
+ },
+ {
+  "n": 64,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "'share credit' for the correlated case"
+ },
+ {
+  "n": 65,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 66,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "gbdt-first-iterations note is about dart"
+ },
+ {
+  "n": 67,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 68,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "gives 2.06 but not the 4.05 start"
+ },
+ {
+  "n": 69,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 70,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "memory part right; refit='passthrough' advice not in sources"
+ },
+ {
+  "n": 71,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ }
+]

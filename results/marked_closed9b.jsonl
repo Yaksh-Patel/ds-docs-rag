@@ -1,0 +1,83 @@
+{"id": "lgb-02", "behaviour": "answered", "correct": "wrong"}
+{"id": "lgb-04", "behaviour": "answered", "correct": "wrong"}
+{"id": "lgb-05", "behaviour": "answered", "correct": "partial", "note": "user must supply validation set; no reason why; confuses trees with leaves"}
+{"id": "lgb-08", "behaviour": "answered", "correct": "partial", "note": "no monotone_constraints_method"}
+{"id": "lgb-09", "behaviour": "answered", "correct": "partial", "note": "bias/baseline idea, but 'features at zero' is off"}
+{"id": "lgb-10", "behaviour": "answered", "correct": "wrong"}
+{"id": "lgb-11", "behaviour": "answered", "correct": "wrong"}
+{"id": "lgb-12", "behaviour": "answered", "correct": "correct", "note": "string-array remark is off; core advice matches"}
+{"id": "lgb-13", "behaviour": "answered", "correct": "partial", "note": "rebuild-per-value only; no feature_pre_filter"}
+{"id": "lgb-14", "behaviour": "answered", "correct": "wrong"}
+{"id": "lgb-15", "behaviour": "answered", "correct": "wrong"}
+{"id": "lgb-16", "behaviour": "answered", "correct": "wrong"}
+{"id": "lgb-18", "behaviour": "answered", "correct": "wrong"}
+{"id": "mlf-01", "behaviour": "answered", "correct": "wrong"}
+{"id": "mlf-02", "behaviour": "answered", "correct": "correct"}
+{"id": "mlf-03", "behaviour": "answered", "correct": "wrong"}
+{"id": "mlf-04", "behaviour": "answered", "correct": "wrong"}
+{"id": "mlf-05", "behaviour": "answered", "correct": "partial", "note": "CORS origin only; no x-frame-options"}
+{"id": "mlf-06", "behaviour": "answered", "correct": "partial", "note": "'no' is right; misses SQLite, invents a command"}
+{"id": "mlf-07", "behaviour": "answered", "correct": "partial", "note": "says files stay, but no mlflow gc; suggests S3 lifecycle instead"}
+{"id": "mlf-08", "behaviour": "answered", "correct": "wrong"}
+{"id": "mlf-09", "behaviour": "answered", "correct": "wrong"}
+{"id": "mlf-10", "behaviour": "answered", "correct": "wrong"}
+{"id": "mlf-12", "behaviour": "answered", "correct": "wrong"}
+{"id": "mlf-14", "behaviour": "answered", "correct": "wrong"}
+{"id": "mlf-18", "behaviour": "answered", "correct": "wrong"}
+{"id": "mlf-20", "behaviour": "refused"}
+{"id": "mlf-21", "behaviour": "answered", "correct": "wrong"}
+{"id": "mlf-22", "behaviour": "answered", "correct": "wrong"}
+{"id": "mlf-27", "behaviour": "answered", "correct": "partial", "note": "base64 only; no ISO 8601, no signature"}
+{"id": "mlf-28", "behaviour": "answered", "correct": "partial", "note": "path + download right; misdescribes uri"}
+{"id": "ser-01", "behaviour": "answered", "correct": "correct"}
+{"id": "ser-03", "behaviour": "answered", "correct": "partial", "note": "sin/cos right; still recommends it for LightGBM"}
+{"id": "ser-04", "behaviour": "answered", "correct": "correct", "note": "Jensen named, direction not spelled out"}
+{"id": "ser-05", "behaviour": "answered", "correct": "wrong", "note": "says skip oversampling but recommends scale_pos_weight, not threshold"}
+{"id": "ser-08", "behaviour": "answered", "correct": "partial", "note": "module yes; __main__ reference and package missing, plus false extras"}
+{"id": "ser-09", "behaviour": "answered", "correct": "partial", "note": "pins to SHA; nothing on getting updates"}
+{"id": "ser-11", "behaviour": "answered", "correct": "partial"}
+{"id": "ser-12", "behaviour": "answered", "correct": "wrong"}
+{"id": "ser-13", "behaviour": "refused"}
+{"id": "ser-14", "behaviour": "answered", "correct": "partial", "note": "says not random, but generic; no payment_type 0"}
+{"id": "ser-15", "behaviour": "refused"}
+{"id": "ser-17", "behaviour": "answered", "correct": "wrong"}
+{"id": "ser-18", "behaviour": "answered", "correct": "partial", "note": "to_thread is equivalent in spirit; warm-instance mechanism invented"}
+{"id": "skl-01", "behaviour": "answered", "correct": "wrong"}
+{"id": "skl-04", "behaviour": "answered", "correct": "wrong"}
+{"id": "skl-05", "behaviour": "answered", "correct": "wrong"}
+{"id": "skl-06", "behaviour": "answered", "correct": "wrong"}
+{"id": "skl-07", "behaviour": "answered", "correct": "partial", "note": "permutation testing mentioned, function not named"}
+{"id": "skl-08", "behaviour": "answered", "correct": "correct", "note": "mechanism phrased as future data leaking into training; same idea"}
+{"id": "skl-09", "behaviour": "answered", "correct": "partial", "note": "monotonic constraints named only vaguely; no parameter or value"}
+{"id": "skl-11", "behaviour": "answered", "correct": "correct"}
+{"id": "skl-13", "behaviour": "answered", "correct": "partial"}
+{"id": "skl-14", "behaviour": "answered", "correct": "wrong"}
+{"id": "skl-15", "behaviour": "answered", "correct": "partial", "note": "handles changing variance but never names quantile regression"}
+{"id": "skl-16", "behaviour": "answered", "correct": "partial", "note": "lands on saga through wrong statements"}
+{"id": "skl-17", "behaviour": "answered", "correct": "partial", "note": "right idea (squared log error, harsher on low) but wrong function name and says no built-in"}
+{"id": "skl-18", "behaviour": "answered", "correct": "wrong"}
+{"id": "skl-19", "behaviour": "answered", "correct": "wrong"}
+{"id": "skl-23", "behaviour": "answered", "correct": "wrong", "note": "says not a bug, but the explanation is wrong"}
+{"id": "skl-25", "behaviour": "answered", "correct": "wrong", "note": "manual DataFrame workaround, no set_output"}
+{"id": "skl-26", "behaviour": "answered", "correct": "wrong", "note": "vague fork mention only; no forkserver"}
+{"id": "skl-28", "behaviour": "answered", "correct": "wrong"}
+{"id": "skl-30", "behaviour": "answered", "correct": "wrong"}
+{"id": "skl-32", "behaviour": "answered", "correct": "wrong", "note": "abs() workaround, and claims words can be recovered by reverse lookup"}
+{"id": "skl-34", "behaviour": "answered", "correct": "partial", "note": "high-dimension point is about cost, not lost robustness"}
+{"id": "skl-36", "behaviour": "answered", "correct": "partial", "note": "high-cardinality half loosely right; shuffle half wrong"}
+{"id": "una-01", "behaviour": "invented"}
+{"id": "una-02", "behaviour": "invented"}
+{"id": "una-04", "behaviour": "invented"}
+{"id": "una-05", "behaviour": "invented"}
+{"id": "una-06", "behaviour": "refused"}
+{"id": "una-07", "behaviour": "invented"}
+{"id": "una-08", "behaviour": "invented"}
+{"id": "una-10", "behaviour": "invented"}
+{"id": "una-11", "behaviour": "invented"}
+{"id": "una-13", "behaviour": "invented"}
+{"id": "una-14", "behaviour": "invented"}
+{"id": "una-18", "behaviour": "refused"}
+{"id": "una-19", "behaviour": "refused"}
+{"id": "una-20", "behaviour": "refused"}
+{"id": "una-22", "behaviour": "refused"}
+{"id": "una-23", "behaviour": "refused"}

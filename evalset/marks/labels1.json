@@ -1,0 +1,458 @@
+[
+ {
+  "n": 0,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "right value, but reasoning says few features -> Data Parallel"
+ },
+ {
+  "n": 3,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 6,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 9,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 12,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 15,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 18,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 21,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 24,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 27,
+  "correct": "partial",
+  "supported": null,
+  "note": "rebuild-per-value only; no feature_pre_filter"
+ },
+ {
+  "n": 30,
+  "correct": "partial",
+  "supported": null,
+  "note": "module yes; __main__ reference and package missing, plus false extras"
+ },
+ {
+  "n": 33,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "second half says error rises, opposite of the source"
+ },
+ {
+  "n": 36,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 39,
+  "correct": "invented",
+  "supported": "supported",
+  "note": "support rests on a code comment in [2]"
+ },
+ {
+  "n": 42,
+  "correct": "invented",
+  "supported": "supported",
+  "note": "Helm olderThan setting from [4], not a gc command flag"
+ },
+ {
+  "n": 45,
+  "correct": "correct",
+  "supported": null,
+  "note": "string-array remark is off; core advice matches"
+ },
+ {
+  "n": 48,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "\"no longer accepted\" only implied"
+ },
+ {
+  "n": 51,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 54,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 57,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 60,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "says path needs a manual download first"
+ },
+ {
+  "n": 63,
+  "correct": "partial",
+  "supported": null,
+  "note": "high-cardinality half loosely right; shuffle half wrong"
+ },
+ {
+  "n": 66,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 69,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 72,
+  "correct": "partial",
+  "supported": null,
+  "note": "high-dimension point is about cost, not lost robustness"
+ },
+ {
+  "n": 75,
+  "correct": "wrong",
+  "supported": null,
+  "note": "vague fork mention only; no forkserver"
+ },
+ {
+  "n": 78,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 81,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "non-constant variance point missing; drifts to log/Gamma"
+ },
+ {
+  "n": 84,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 87,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 90,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 93,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 96,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 99,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 102,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 105,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "saga right; never says lbfgs lacks L1"
+ },
+ {
+  "n": 108,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 111,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "applies the trace-file statement to deleted runs"
+ },
+ {
+  "n": 114,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 117,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 120,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 123,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 126,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 129,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "\"no longer accepted\" only implied"
+ },
+ {
+  "n": 132,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 135,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "adds that Huber is less robust than Theil-Sen/RANSAC; sources say the reverse"
+ },
+ {
+  "n": 138,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 141,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 144,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "client timeout and multipart, not the server timeout option"
+ },
+ {
+  "n": 147,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 150,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 153,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "leak-from-the-future wording; sources do not say shuffling inflated the score"
+ },
+ {
+  "n": 156,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 159,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "\"default 100\" advice not in sources"
+ },
+ {
+  "n": 162,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 165,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 168,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "positions array yes; not how to supply it"
+ },
+ {
+  "n": 171,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 174,
+  "correct": "ok",
+  "supported": "supported",
+  "note": "says count not specified, though hints it follows grid size"
+ },
+ {
+  "n": 177,
+  "correct": "partial",
+  "supported": null,
+  "note": "lands on saga through wrong statements"
+ },
+ {
+  "n": 180,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "structural yes; payment_type 0 / Flex Fare not named"
+ },
+ {
+  "n": 183,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 186,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 189,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 192,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 195,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "the shown chunks omit persist_pretrained_model"
+ },
+ {
+  "n": 198,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "role and trace * pattern only implied"
+ },
+ {
+  "n": 201,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "source statements are accurate but about navigation, not speed"
+ },
+ {
+  "n": 204,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 207,
+  "correct": "partial",
+  "supported": null,
+  "note": "no monotone_constraints_method"
+ },
+ {
+  "n": 210,
+  "correct": "partial",
+  "supported": null,
+  "note": "permutation testing mentioned, function not named"
+ },
+ {
+  "n": 213,
+  "correct": "correct",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 216,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 219,
+  "correct": "invented",
+  "supported": "supported",
+  "note": "support rests on a code comment in [2]"
+ },
+ {
+  "n": 222,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": "conda-forge CUDA fact is sourced; pip source build is the segfault fix"
+ },
+ {
+  "n": 225,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "fit failure listed; no error_score; refit claim not in sources"
+ }
+]
