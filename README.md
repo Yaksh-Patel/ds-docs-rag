@@ -146,6 +146,58 @@ To check, compare `ollama list` with the IDs in step 4. `ollama show qwen3.5:9b`
 
 To remove everything, delete the folder and run `ollama rm qwen3.5:9b qwen3-embedding:0.6b`.
 
+## Update the docs or add a source
+
+All the text the assistant can search is in one file, [`corpus/sections.jsonl`](corpus/sections.jsonl), which comes with the repo. It is a
+saved copy, so changes on the original websites don't show up until you rebuild it. Nothing is trained: rebuilding only reads the text again.
+
+If you don't have uv but `.venv` exists, use `.venv/bin/python` in place of `uv run python`.
+
+### Refresh the saved copy
+
+```sh
+rm -rf raw                          # clear any old download
+sh scripts/fetch_docs.sh            # download the docs into raw/
+uv run python -m docrag.corpus raw  # rebuild corpus/sections.jsonl
+git diff --stat corpus              # see whether anything changed
+uv run python -m docrag.web         # restart the chat page
+```
+
+If the text changed, the next question rebuilds the search index, which takes a few minutes.
+
+This downloads the same scikit-learn, LightGBM and MLflow versions each time, so only the pipeline series can change. For newer versions, first
+edit the version numbers in `scripts/fetch_docs.sh`, `src/docrag/corpus.py` (they set the links) and `src/docrag/page.html` (the text at the top).
+Newer versions are not tested, and a reorganised docs site may need a change to its reader.
+
+### Add a source
+
+Each source has a small reader in `src/docrag/corpus.py` that gives back one section at a time. For a folder of Markdown files:
+
+1. Put the files in `raw/notes/`. If they come from a website or repo, add the download to `scripts/fetch_docs.sh`, because the refresh above
+   clears `raw/`.
+2. Add a reader above `build()`. Each section needs a source name, page name, list of headings, link and text:
+
+   ```python
+   def from_notes(raw: Path):
+       for f in sorted((raw / "notes").glob("*.md")):
+           for path, anchor, body in split_md(f.read_text()):
+               url = f"https://example.com/notes/{f.stem}"  # the page a citation should open
+               yield "notes", f.stem, [f.stem, *path], url, clean_mdx(body)
+   ```
+
+3. Add `from_notes` to the list of readers in `build()`.
+4. Run the last three commands above, starting with `docrag.corpus`. The new source should appear in the printed list.
+5. Ask something only the new source can answer, and check that it is cited.
+
+HTML pages and other formats need their own reader. Sections under 12 words are skipped. Before you publish the rebuilt file, check that
+the source's licence allows it.
+
+### After a change
+
+The results above describe the original four sources only. After any real change, [rerun the tests](#rerun-the-tests), and add questions about
+the new text. The questions refer to section ids, so check those too if a page was renamed or removed. To go back to the original text, run
+`git checkout corpus/sections.jsonl`.
+
 ## Rerun the tests
 
 ```sh
