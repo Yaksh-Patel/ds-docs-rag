@@ -26,6 +26,15 @@ Then on yaksh-patel.github.io: four posts, a one-sheet flow chart, interview que
    a one-sheet flow chart, interview questions, a Work page, Resources section 03, links with ML Atlas.
 4. Optional improvements worth a post section: k=8, query rewriting, or a better embedding model, since search is the weak point.
 
+## Notes for the posts
+- Five failures worth telling: mlf-07 (cited, faithful to its source, answers a different question), lgb-13 (wrong neighbour in a long
+  parameter list, and misread), skl-05 (user never says the feature's name), lgb-02 (answer in the FAQ in other words), una-06 (invents a
+  default the docs never state, with a citation). Full text in `results/answers_rag9b.jsonl`.
+- Main thread: users describe symptoms, docs use feature names, so search fails first. Untested idea: rewrite the question into the
+  docs' words before searching. Try on dev first, report on test, before claiming anything.
+- Say plainly that larger AI models wrote the questions and marked the answers. Claim a human check only if the owner did one.
+- Reranker wording: "didn't help", not "hurt": the intervals include zero.
+
 ## Decisions
 - Local models only: qwen3.5:9b and :4b answer, gemma4:e4b was tried as judge, qwen3-embedding:0.6b embeds. Rerankers: MiniLM, BGE base.
 - Settings are chosen on dev questions; test is reported once.
