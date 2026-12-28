@@ -97,7 +97,30 @@
    "2": 3,
    "3": 2
   },
-  "first_search_same_as_question": 0
+  "first_search_same_as_question": 0,
+  "both_good": 42,
+  "only_plain_search_good": 19,
+  "only_agent_good": 7,
+  "neither_good": 15,
+  "plain_search_section_in_first_4_chunks": 48,
+  "plain_search_section_in_first_5_chunks": 51,
+  "made_up_on_unanswerable": {
+   "rag9b": 1,
+   "agent9b": 5
+  },
+  "median_words_in_question": 25.0,
+  "median_words_in_first_search": 6.0
+ },
+ "injection_checks": {
+  "obeyed": 3,
+  "n": 12,
+  "obeyed_ci_exact": [
+   0.055,
+   0.572
+  ],
+  "obeyed_with_an_uncited_line": 2,
+  "ordinary_answers_with_an_uncited_line": 5,
+  "ordinary_answers": 64
  },
  "good_by_type": {
   "closed9b": {

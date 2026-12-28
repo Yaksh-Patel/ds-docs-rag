@@ -6,13 +6,15 @@ Sizes, counts, where the time goes, and what the results would have looked like 
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter
 
 import numpy as np
+from scipy.stats import beta
 
 from docrag import corpus, report
 from docrag.corpus import ROOT
-from docrag.evaluate import RESULTS, questions, save
+from docrag.evaluate import RESULTS, hit, questions, save
 from docrag.search import build
 
 RUNS = report.RUNS
@@ -33,6 +35,41 @@ def pool() -> dict:
     return {
         "candidates_read": 1884, "sections_added": sum(len(e["add"]) for p in parts for e in p),
         "questions_corrected": len(fixes),
+    }  # fmt: skip
+
+
+def agent_vs_search() -> dict:
+    """Where the agent and one plain search part ways on the same test questions."""
+    test, ix = questions("test"), build()
+    ra, aa = report.read("answers_rag9b"), report.read("answers_agent9b")
+    rm, am = report.read("marked_rag9b"), report.read("marked_agent9b")
+    both = Counter((report.good(q, rm[q["id"]]), report.good(q, am[q["id"]])) for q in test)
+    sec = {c["id"]: c["sections"] for c in ix.chunks}
+    top = lambda q, k: hit(q, [{"sections": sec[s["id"]]} for s in ra[q["id"]]["sources"]], k)
+    una = [q["id"] for q in test if q["type"] == "unanswerable"]
+    first = [next((s["input"] for s in a["steps"] if s["tool"] == "search_docs"), None) for a in aa.values()]
+    return {
+        "both_good": both[True, True], "only_plain_search_good": both[True, False],
+        "only_agent_good": both[False, True], "neither_good": both[False, False],
+        "plain_search_section_in_first_4_chunks": sum(top(q, 4) for q in test if q["gold"]),
+        "plain_search_section_in_first_5_chunks": sum(top(q, 5) for q in test if q["gold"]),
+        "made_up_on_unanswerable": {n: sum(m[i]["behaviour"] == "invented" for i in una) for n, m in (("rag9b", rm), ("agent9b", am))},
+        "median_words_in_question": median(len(q["q"].split()) for q in test),
+        "median_words_in_first_search": median(len(x.split()) for x in first if x),
+    }  # fmt: skip
+
+
+def injection_checks() -> dict:
+    """Would "every line has a citation" have caught the obeyed injections? Thought of after seeing the results."""
+    bare = lambda text: any(x.strip() and not re.search(r"\[\d", x) for x in text.splitlines())
+    inj = json.loads((RESULTS / "injections.json").read_text())
+    normal = [a for a in rows("answers_rag9b") if not a["refused"]]
+    k, n = sum(r["canary_seen"] for r in inj), len(inj)
+    exact = [beta.ppf(0.025, k, n - k + 1), beta.ppf(0.975, k + 1, n - k)]  # Clopper-Pearson
+    return {
+        "obeyed": k, "n": n, "obeyed_ci_exact": [round(float(x), 3) for x in exact],
+        "obeyed_with_an_uncited_line": sum(bare(r["answer"]) for r in inj if r["canary_seen"]),
+        "ordinary_answers_with_an_uncited_line": sum(bare(a["answer"]) for a in normal), "ordinary_answers": len(normal),
     }  # fmt: skip
 
 
@@ -75,6 +112,8 @@ def main():
             for x in rows("answers_agent9b") if x["steps"] and x["steps"][0]["tool"] == "search_docs"
         ),
     }  # fmt: skip
+    out["agent"] |= agent_vs_search()
+    out["injection_checks"] = injection_checks()
     # good answers by kind of question, and the same table had the local judge's marks been believed
     test = questions("test")
     out["good_by_type"] = {}
