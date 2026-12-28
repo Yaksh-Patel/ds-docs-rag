@@ -30,8 +30,8 @@ Then on yaksh-patel.github.io: four posts, a one-sheet flow chart, interview que
 - ML Atlas as an optional source (2026-12-29): `corpus/atlas.jsonl` (reader `docrag.atlas`, from ml-guide commit 5a316c4), its own index, "Docs + ML
   Atlas" on the chat page, `--atlas` in the terminal, `settings.ATLAS = False`. Plan and rule: `evalset/ATLAS_PLAN.md`. Result: `results/atlas.json`.
   39 new questions 7 to 33 good; 83 old ones 56 to 53 (-3.6 points, limit was 3), so it is off by default. Don't turn it on without a new test.
-  A second blind marking gave the published docs-only answers 56 good, not 61: `results/marked_rag9b_again.jsonl`. The published marks are unchanged,
-  and the site doesn't mention this yet. Marking: `scripts/atlas_marks.py`. Browser test: `../.site-checks/chk/ragatlas.mjs`.
+  A second blind marking gave the published docs-only answers 56 good, not 61: `results/marked_rag9b_again.jsonl`. The published marks are unchanged;
+  the Work page and Part 3 say this. Marking: `scripts/atlas_marks.py`. Browser test: `../.site-checks/chk/ragatlas.mjs`.
 
 ## Next
 Nothing is pending. Start only what the owner asks for.
