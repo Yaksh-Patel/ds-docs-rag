@@ -162,6 +162,16 @@
   "answers_saved": 360,
   "answers_marked": 298
  },
+ "answers_rag9b": {
+  "refusals_flagged": 19,
+  "refusal_sentence_alone": 10,
+  "refusal_sentence_first_then_more": 4,
+  "refusal_sentence_later": 5,
+  "longest_prompt_tokens": 3053,
+  "longest_answer_tokens": 197,
+  "ended_on_their_own": 83,
+  "median_seconds_outside_reading_and_writing": 0.13
+ },
  "good_by_type": {
   "closed9b": {
    "compare": [

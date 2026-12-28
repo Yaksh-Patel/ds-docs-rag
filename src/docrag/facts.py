@@ -13,6 +13,7 @@ import numpy as np
 from scipy.stats import beta
 
 from docrag import chunks, corpus, report, search
+from docrag.answer import REFUSAL
 from docrag.corpus import ROOT
 from docrag.evaluate import RESULTS, hit, questions, save
 from docrag.search import build
@@ -98,6 +99,20 @@ def mark_counts() -> dict:
     }  # fmt: skip
 
 
+def answer_shape() -> dict:
+    """What the 83 answers of search + 9B look like, before anyone marks them."""
+    a = rows("answers_rag9b")
+    no = [x["answer"].strip() for x in a if x["refused"]]
+    return {
+        "refusals_flagged": len(no), "refusal_sentence_alone": sum(x == REFUSAL for x in no),
+        "refusal_sentence_first_then_more": sum(x != REFUSAL and x.startswith(REFUSAL) for x in no),
+        "refusal_sentence_later": sum(not x.startswith(REFUSAL) for x in no),
+        "longest_prompt_tokens": max(x["tokens_in"] for x in a), "longest_answer_tokens": max(x["tokens_out"] for x in a),
+        "ended_on_their_own": sum(x["stopped"] == "stop" for x in a),
+        "median_seconds_outside_reading_and_writing": median(x["s_total"] - x["s_prompt"] - x["s_answer"] for x in a),
+    }  # fmt: skip
+
+
 def injection_checks() -> dict:
     """Would "every line has a citation" have caught the obeyed injections? Thought of after seeing the results."""
     bare = lambda text: any(x.strip() and not re.search(r"\[\d", x) for x in text.splitlines())
@@ -155,6 +170,7 @@ def main():
     out["agent"] |= agent_vs_search()
     out["injection_checks"] = injection_checks()
     out["marks"] = mark_counts()
+    out["answers_rag9b"] = answer_shape()
     # good answers by kind of question, and the same table had the local judge's marks been believed
     test = questions("test")
     out["good_by_type"] = {}
