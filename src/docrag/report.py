@@ -50,7 +50,7 @@ def summarise(run: str, qs: list[dict], suffix="") -> dict:
     if told:
         out["supported"] = share(told, lambda q: jud[q["id"]]["supported"] == "supported")
         out["cites_something"] = share(told, lambda q: bool(ans[q["id"]]["cited"]))
-        out["bad_citations"] = sum(len(ans[q["id"]]["bad_citations"]) for q in told)
+    out["answers_citing_a_missing_source"] = sum(bool(ans[q["id"]]["bad_citations"]) for q in qs)
     sec = [ans[q["id"]]["s_total"] for q in qs]
     out["seconds"] = {
         "median": round(float(np.median(sec)), 1),

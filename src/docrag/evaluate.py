@@ -18,7 +18,7 @@ from docrag.corpus import ROOT
 QUESTIONS = ROOT / "evalset" / "questions.jsonl"
 RESULTS = ROOT / "results"
 BUDGETS = (500, 1000, 1500, 2000)
-MAIN = 1000  # words of context, about five full chunks
+MAIN = 1000  # words of context, about four full chunks
 
 
 def questions(split=None) -> list[dict]:

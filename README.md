@@ -23,7 +23,8 @@ an answer key completed by pooling, and a check on the judge itself.
 - **Rewriting the question first gave no clear gain.** Users describe symptoms and the docs use feature names, so I had the 9B model turn
   each question into the docs' words and searched with both. The right section turned up within 1,000 words for 79% of the 67 test
   questions, up from 72%: 9 gained, 4 lost, and an interval of -3 to +18 points. That includes zero, so the search stays as it was and
-  the answers were not rerun with it. The new search had returned 42 sections nobody had read; a blind reader found that none answered.
+  the answers were not rerun with it. For the questions it missed, its top five
+  held 42 sections nobody had read; an AI reader who didn't know the method found that none answered.
 - **The agent did worse than one plain search,** by 14 points (interval 4 to 27). It rewrote the question, lost detail, almost never
   searched twice, and guessed more often when it should have refused. On 14 tasks made for it, it tied at 4 right.
 - **Meaning-based search plus keywords beat keywords alone** by 13 points (3 to 25). How the text was cut made no clear difference,
@@ -64,7 +65,8 @@ uv run python -m docrag.facts
 ## How the test set was made
 
 1. Questions were written from the docs in a user's words, with the sections that answer them ([rules](evalset/BRIEF.md)).
-2. A third (41) were used for choosing settings. The other 83 were only used for the results above.
+2. A third (41) were used for choosing settings. The other 83 were kept for the results above, apart from one early
+   search scoring (see Limits).
 3. The top results of seven search setups were pooled and read by reviewers who couldn't see which method found what. That added 18
    sections to the answer key and corrected 15 questions ([corrections](evalset/corrections.json)).
 4. Answers were marked blind, without the system's name ([rules](evalset/marks/RULES.md)).

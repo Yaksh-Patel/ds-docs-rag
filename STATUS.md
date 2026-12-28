@@ -22,12 +22,22 @@ Then on yaksh-patel.github.io: four posts, a one-sheet flow chart, interview que
   words, interval -3 to +18 points: not clearly better by the rule set beforehand, so search is unchanged and no answers were rerun.
   `docrag.rewrite`, `results/rewrite_*.json`, `evalset/rewrite_check/`. Counts and timings for the posts: `docrag.facts`, `results/facts.json`.
 
+- Site (2026-12-29, repo Yaksh-Patel.github.io): four posts (series key `llm-app`), `/blog/llm-sheet/`, `/blog/llm-questions/` (32 questions),
+  Work page `docs Q&A`, Resources section 03, and one link each from ML Atlas topics 42, 44, 45 and 64. A fresh reviewer checked every number
+  against `results/`; another read it as a newcomer. Page checks clean on phone and desktop.
+
 ## Next
-1. Site work is under way (repo Yaksh-Patel.github.io; brief in `../.site-checks/LLM_BRIEF.md`): four posts, one-sheet, questions, Work page,
-   Resources section 03, ML Atlas links.
-2. The owner is happy to publish but has not checked `evalset/REVIEW.md`: never claim a human check.
-3. If any question or answer changes: edit `evalset/questions.jsonl`, rerun `scripts/apply_marks.py` and `docrag.report`, update the README.
-4. Ideas, none started: more test questions to settle the rewrite result, k=8, a better embedding model.
+Nothing is pending. Start only what the owner asks for.
+1. The owner agreed to publish but has not checked `evalset/REVIEW.md`: never claim a human check. If they do check it, update the README, Part 3 and
+   the Work page, which all say that no person has.
+2. If any question, answer or mark changes: edit `evalset/questions.jsonl`, rerun `scripts/apply_marks.py`, `docrag.report` and `docrag.facts`, then
+   the README, posts, sketches (`tools/gen_sketch_llm*.py` on the site), questions and Work page.
+3. Ideas, none started: more test questions to settle the rewrite result, k=8, a better embedding model, an agent that must search with the
+   user's own words first.
+
+## Next session prompt
+> Read ds-docs-rag/STATUS.md and .site-checks/README.md. The LLM app series is live. Apply my notes on it: (paste notes). Every number must stay in
+> step with ds-docs-rag/results. Check changed pages on phone and desktop, commit and push.
 
 ## Notes for the posts
 - Five failures worth telling: mlf-07 (cited, faithful to its source, answers a different question), lgb-13 (wrong neighbour in a long

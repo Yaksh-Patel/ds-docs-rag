@@ -18,6 +18,7 @@
     "n": 16,
     "handled": 0.375
    },
+   "answers_citing_a_missing_source": 0,
    "seconds": {
     "median": 3.9,
     "p95": 5.8
@@ -45,7 +46,7 @@
    },
    "supported": 0.841,
    "cites_something": 0.968,
-   "bad_citations": 0,
+   "answers_citing_a_missing_source": 0,
    "seconds": {
     "median": 5.3,
     "p95": 6.9
@@ -73,7 +74,7 @@
    },
    "supported": 0.918,
    "cites_something": 0.984,
-   "bad_citations": 0,
+   "answers_citing_a_missing_source": 0,
    "seconds": {
     "median": 9.8,
     "p95": 13.4
@@ -101,7 +102,7 @@
    },
    "supported": 0.694,
    "cites_something": 0.952,
-   "bad_citations": 0,
+   "answers_citing_a_missing_source": 2,
    "seconds": {
     "median": 10.5,
     "p95": 14.1
@@ -129,7 +130,7 @@
    },
    "supported": 0.636,
    "cites_something": 0.909,
-   "bad_citations": 0,
+   "answers_citing_a_missing_source": 0,
    "seconds": {
     "median": 9.7,
     "p95": 14.3
@@ -153,7 +154,7 @@
    },
    "supported": 0.333,
    "cites_something": 0.833,
-   "bad_citations": 0,
+   "answers_citing_a_missing_source": 0,
    "seconds": {
     "median": 10.7,
     "p95": 15.7
