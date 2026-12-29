@@ -43,12 +43,31 @@ Nothing is pending. Start only what the owner asks for.
    the Work page, which all say that no person has.
 2. If any question, answer or mark changes: edit `evalset/questions.jsonl`, rerun `scripts/apply_marks.py`, `docrag.report` and `docrag.facts`, then
    the README, posts, sketches (`tools/gen_sketch_llm*.py` on the site), questions and Work page.
-3. Ideas, none started: search ML Atlas only for questions about ideas (route by question type), more test questions to settle the rewrite result, k=8, a better embedding model, an agent that must search with the
-   user's own words first.
+
+## Backlog
+None of these is started. Build one only when the owner asks.
+
+1. **Encrypted phone access, `--phone --https`** (the owner may want this later). Phone mode is plain http with a key today, so it is for home Wi-Fi
+   only. Support two kinds of certificate, and leave plain `--phone` as it is:
+   - *Trusted, the owner's choice:* made with `mkcert` (`brew install mkcert`) for the Mac's Wi-Fi address. The phone must trust `rootCA.pem` once.
+     iPhone: install the profile, then turn it on in Settings > General > About > Certificate Trust Settings. Android: install it as a CA certificate.
+     After that there is no warning. A new Wi-Fi address or an expired certificate (about two years) needs a new certificate, not a new phone setup.
+   - *Quick, for people who clone the repo:* self-signed, no phone setup. The browser warns and they tap past it. It stops people reading the
+     traffic, but not someone pretending to be the computer.
+   - `rootCA-key.pem` must never leave the Mac or enter the repo: whoever has it can fake any website to that phone. Keep certificates and keys
+     outside the repo, and tell users to remove the certificate from the phone if they stop using this.
+   - Work: wrap the phone server's socket with Python's `ssl`, clear errors for a missing or expired certificate, tests, README steps for iPhone and
+     Android, a try on the owner's phone. About 15 minutes, plus 5 to 10 for the owner's setup.
+   - Alternative, not chosen: Tailscale. Encrypted and works away from home, but needs an account and an app on both devices, and `phone_server`
+     would have to accept its 100.x addresses.
+2. **Mention the ML Atlas option on the site's Work page.** Only the README covers it.
+3. **Search ML Atlas only for questions about ideas,** chosen per question, so the docs questions don't lose anything.
+4. **Better answers:** more test questions to settle the rewrite result, k=8, a better embedding model, an agent that must search with the user's
+   own words first.
 
 ## Next session prompt
-> Read ds-docs-rag/STATUS.md and .site-checks/README.md. The LLM app series is live. Apply my notes on it: (paste notes). Every number must stay in
-> step with ds-docs-rag/results. Check changed pages on phone and desktop, commit and push.
+> Read ds-docs-rag/STATUS.md and .site-checks/README.md first. Everything is pushed and live. Do this from the Backlog: (name the item), or apply
+> these notes: (paste notes). Every number must stay in step with ds-docs-rag/results. Check changed pages on phone and desktop, commit and push.
 
 ## Notes for the posts
 - Five failures worth telling: mlf-07 (cited, faithful to its source, answers a different question), lgb-13 (wrong neighbour in a long
