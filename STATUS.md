@@ -34,7 +34,7 @@ Then on yaksh-patel.github.io: four posts, a one-sheet flow chart, interview que
   the Work page and Part 3 say this. Marking: `scripts/atlas_marks.py`. Browser test: `../.site-checks/chk/ragatlas.mjs`.
 
 - Phone access (2026-12-29): `python -m docrag.web --phone` opens a second server on the Wi-Fi address, where every request needs a random key;
-  the normal page is unchanged. Tested at phone size through the Wi-Fi address on the Mac, not yet on a real phone.
+  the normal page is unchanged. Tested at phone size on the Mac, and the owner confirmed it works on their phone.
   Browser test: `../.site-checks/chk/ragphone.mjs`.
 
 ## Next
