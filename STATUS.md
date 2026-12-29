@@ -26,16 +26,16 @@ Then on yaksh-patel.github.io: four posts, a one-sheet flow chart, interview que
   Work page `docs Q&A`, Resources section 03, and one link each from ML Atlas topics 42, 44, 45 and 64. A fresh reviewer checked every number
   against `results/`; another read it as a newcomer. Page checks clean on phone and desktop.
 - Chat page for the browser (2026-12-29): `python -m docrag.web`, one local server file and `page.html`, no new packages. The README's
-  install steps were followed on a fresh clone. Browser test: `../.site-checks/chk/ragweb.mjs`.
+  install steps were followed on a fresh clone. Browser checks: `sh tests/browser/run.sh`.
 - ML Atlas as an optional source (2026-12-29): `corpus/atlas.jsonl` (reader `docrag.atlas`, from ml-guide commit 5a316c4), its own index, "Docs + ML
   Atlas" on the chat page, `--atlas` in the terminal, `settings.ATLAS = False`. Plan and rule: `evalset/ATLAS_PLAN.md`. Result: `results/atlas.json`.
   39 new questions 7 to 33 good; 83 old ones 56 to 53 (-3.6 points, limit was 3), so it is off by default. Don't turn it on without a new test.
   A second blind marking gave the published docs-only answers 56 good, not 61: `results/marked_rag9b_again.jsonl`. The published marks are unchanged;
-  the Work page and Part 3 say this. Marking: `scripts/atlas_marks.py`. Browser test: `../.site-checks/chk/ragatlas.mjs`.
+  the Work page and Part 3 say this. Marking: `scripts/atlas_marks.py`. Browser check: `tests/browser/atlas.mjs`.
 
 - Phone access (2026-12-29): `python -m docrag.web --phone` opens a second server on the Wi-Fi address, where every request needs a random key;
   the normal page is unchanged. Tested at phone size on the Mac, and the owner confirmed it works on their phone.
-  Browser test: `../.site-checks/chk/ragphone.mjs`.
+  Browser check: `tests/browser/phone.mjs`.
 
 ## Next
 Nothing is pending. Start only what the owner asks for.
@@ -66,7 +66,7 @@ None of these is started. Build one only when the owner asks.
    own words first.
 
 ## Next session prompt
-> Read ds-docs-rag/STATUS.md and .site-checks/README.md first. Everything is pushed and live. Do this from the Backlog: (name the item), or apply
+> Read ds-docs-rag/STATUS.md first, and .site-checks/README.md (private repo) if the site changes. Everything is pushed and live. Do this from the Backlog: (name the item), or apply
 > these notes: (paste notes). Every number must stay in step with ds-docs-rag/results. Check changed pages on phone and desktop, commit and push.
 
 ## Notes for the posts

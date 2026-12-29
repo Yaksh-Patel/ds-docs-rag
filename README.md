@@ -254,6 +254,7 @@ the new text. The questions refer to section ids, so check those too if a page w
 
 ```sh
 uv run pytest                                             # fast, needs no model
+sh tests/browser/run.sh                                   # the chat page in a real Chrome; needs Node and the models
 uv run python -m docrag.evaluate dev                      # search methods; then test
 uv run python -m docrag.runs rag9b rag4b closed9b agent9b # answers, saved as they finish
 uv run python -m docrag.injection
