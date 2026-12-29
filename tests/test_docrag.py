@@ -1,6 +1,7 @@
 """Fast tests: no model, no server, no downloads."""
 
 import json
+import threading
 
 import pytest
 
@@ -173,3 +174,38 @@ def test_atlas_is_added_after_the_docs_and_ids_stay_unique():
     assert both.chunks[: len(docs.chunks)] == docs.chunks
     assert {c["id"].split("/")[0] for c in both.chunks[len(docs.chunks) :]} == {"ml-atlas"}
     assert len({c["id"] for c in both.chunks}) == len(both.chunks)
+
+
+def test_phone_page_needs_the_key(server, monkeypatch):
+    """The phone server is the same handler with a key, so a key is put on the local one here."""
+    import httpx
+
+    from docrag import web
+
+    port = server.rsplit(":", 1)[1]
+    locked = web.ThreadingHTTPServer(("127.0.0.1", 0), web.Handler)
+    locked.key = "right-key"
+    threading.Thread(target=locked.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{locked.server_address[1]}"
+    monkeypatch.setattr(web, "status", lambda: {"running": True})
+    try:
+        assert httpx.get(url + "/?key=right-key").status_code == 200
+        assert httpx.get(url + "/status", headers={"X-Key": "right-key"}).status_code == 200
+        for bad in ("/", "/?key=", "/?key=wrong", "/?key=r%C3%AFght", "/status", "/status?key=wrong"):
+            assert httpx.get(url + bad).status_code == 403
+        assert httpx.post(url + "/ask", json={"q": "hi"}).status_code == 403
+        assert httpx.post(url + "/ask", json={"q": "hi"}, headers={"X-Key": "wrong"}).status_code == 403
+        # the right key doesn't help a site that reaches this server under another name
+        other = {"X-Key": "right-key", "Host": f"evil.example:{port}"}
+        assert httpx.get(url + "/status", headers=other).status_code == 403
+    finally:
+        locked.shutdown()
+        locked.server_close()
+
+
+def test_phone_server_only_opens_on_a_home_network():
+    from docrag import web
+
+    for address in ("0.0.0.0", "127.0.0.1", "8.8.8.8", ""):
+        with pytest.raises(ValueError):
+            web.phone_server(address, 0)

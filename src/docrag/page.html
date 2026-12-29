@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <title>Ask the docs</title>
 <link rel="icon" href="data:,">
 <style>
@@ -62,7 +63,7 @@
     <button id="send">Ask</button>
   </form>
   <div class="opts small muted">
-    <span>Runs on this computer. Each question stands alone.</span>
+    <span id="where-runs">Runs on this computer. Each question stands alone.</span>
     <label>Search <select id="where"><option value="docs">Docs only</option><option value="atlas">Docs + ML Atlas</option></select></label>
     <label>Model <select id="model"><option value="">loading</option></select></label>
   </div>
@@ -70,6 +71,7 @@
 <script>
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const key = new URLSearchParams(location.search).get('key') || '';  // only in the phone link
 let running = null, n = 0;
 
 /* Everything the model or a document wrote goes in as text, never as HTML. */
@@ -101,7 +103,7 @@ function render(box, text, id, count) {
 let picked = false;
 async function status() {
   let s;
-  try { s = await (await fetch('/status')).json(); } catch { return; }
+  try { s = await (await fetch('/status', { headers: { 'X-Key': key } })).json(); } catch { return; }
   if (!picked) { $('where').value = s.atlas ? 'atlas' : 'docs'; picked = true; }
   const keep = $('model').value; $('model').textContent = '';
   for (const m of s.models) { const o = el('option', '', m); o.value = m; $('model').append(o); }
@@ -144,7 +146,7 @@ async function ask(q) {
     }
   };
   try {
-    const r = await fetch('/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, model: $('model').value, atlas: $('where').value === 'atlas' }), signal: running.signal });
+    const r = await fetch('/ask', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Key': key }, body: JSON.stringify({ q, model: $('model').value, atlas: $('where').value === 'atlas' }), signal: running.signal });
     if (!r.ok) throw new Error('refused');
     const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
     for (let rest = ''; ;) {
@@ -171,7 +173,8 @@ $('form').onsubmit = async (e) => {
   $('q').value = ''; grow(); ask(q);
 };
 $('tries').onclick = (e) => { if (e.target.tagName === 'BUTTON' && !running) { $('q').value = e.target.textContent; $('form').requestSubmit(); } };
-status(); $('q').focus();
+if (key) $('where-runs').textContent = 'Runs on your computer. Each question stands alone.';
+status(); if (!key) $('q').focus();
 </script>
 </body>
 </html>

@@ -125,7 +125,7 @@ uv run python -m docrag.web
 ```
 
 This opens http://127.0.0.1:8017. The page shows the answer as it is written, and each citation opens the passage it came from. Only your
-own computer can reach it. Press Ctrl+C in the terminal to stop it.
+own computer can reach it, unless you [open it to your phone](#open-it-on-your-phone). Press Ctrl+C in the terminal to stop it.
 
 ![The chat page: a question, an answer with numbered citations, and the list of sources the search found](docs/chat.png)
 
@@ -145,6 +145,22 @@ The first time, this adds about two minutes to index its text. It needs no extra
 
 The first question builds the search index, which took about four minutes on my laptop. After that, expect about 10 seconds an answer, and longer when the model
 has to load. Each question stands alone: it doesn't remember the one before.
+
+### Open it on your phone
+
+`127.0.0.1` only works on the computer itself. To use the page from a phone on the same Wi-Fi, start it like this:
+
+```sh
+uv run python -m docrag.web --phone
+```
+
+It prints a second link, like `http://192.168.1.20:8017/?key=...`. Open that whole link on your phone. Your computer still does all the
+work, so keep it awake, with this and Ollama running.
+
+- **The key is the lock.** Without it the phone address refuses every request. It changes each time you start the page, so use the newest link,
+  and don't share it: anyone on your network who has it can use the page.
+- **Home Wi-Fi only.** The connection isn't encrypted, so don't use this on office, hotel or other shared networks.
+- **It is off unless you ask for it.** Without `--phone`, only your own computer can reach the page. Press Ctrl+C to stop both.
 
 ### Questions to try
 
@@ -172,6 +188,8 @@ To check, compare `ollama list` with the IDs in step 4. `ollama show qwen3.5:9b`
 | `404 Not Found` for `/api/chat` or `/api/embed` | A model is missing: repeat step 4 |
 | `address already in use` from `ollama serve` | Ollama is already running, so carry on |
 | "Port 8017 is in use" | `uv run python -m docrag.web --port 8018` |
+| The phone can't open the link | Check that both are on the same Wi-Fi (not a guest network) and any VPN is off, and allow Python if macOS asks about incoming connections. If the link shows the wrong address, give yours: `--phone 192.168.1.20` |
+| The phone shows `{}` or a blank page | The key is missing or old: open the newest link in full |
 | Very slow, or the computer struggles | `ollama pull qwen3.5:4b`, then pick it in the page's Model list. For the terminal, set `ANSWER` to it in `src/docrag/llm.py` |
 | `uv: command not found` | Open a new terminal after installing it |
 
