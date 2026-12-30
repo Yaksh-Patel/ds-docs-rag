@@ -8,13 +8,13 @@ Written on 2026-12-31, before any training data was made and before any search o
 
 ## 1. Training data
 
-- **Passages:** 2,021 of the 3,404. A passage is left out if even one word of it comes from a section in the answer key of the new, practice or agent
-  questions. By source: ML Atlas 598, scikit-learn 557, MLflow 514, pipeline posts 319, LightGBM 33.
-- **Questions:** two a passage, one describing a symptom or goal without the feature's name, one more direct. About 4,000 before filtering.
+- **Passages:** 1,902 of the 3,404. A passage is left out if even one word of it comes from a section in the answer key of the new, practice or agent
+  questions, or if it repeats 12 words in a row from one. By source: ML Atlas 572, scikit-learn 500, MLflow 484, pipeline posts 317, LightGBM 29.
+- **Questions:** two a passage, one describing a symptom or goal without the feature's name, one more direct. About 3,800 before filtering.
 - **Writer:** the local `qwen3.5:9b`, not Claude. Claude models wrote the test questions, so training on Claude's questions could teach the model their
   style and flatter the result.
 - **Filtering, by script:** drop questions that refer to the text ("in this section"), near copies of each other, and any that share most of their
-  words with a practice or new question.
+  words with any test question.
 - **Quality check:** a Claude agent reads 100 at random. If more than 15 don't fit their passage, the writing prompt is fixed and all are rewritten.
 - **Tuning set:** the questions from 10% of the pages are kept out of training. They choose the settings, so the practice questions are used only once.
 
@@ -79,6 +79,18 @@ These wait for the test. The list is also in STATUS.md.
 
 ## Limits
 
-- LightGBM has only 33 clean passages, so it gains least from training.
+- LightGBM has only 29 clean passages, so it gains least from training.
 - Test questions come from other sections, but often from the same pages. The result says how well this works on these documents, not on new ones.
 - The training questions are written by a small model and only sampled for quality.
+
+## Details added on 2026-12-31, before any training
+
+- A separate Opus agent checked the passages with its own code: none holds a word from an answer section. It found 120 that repeat an answer section's
+  text, because the docs say some things twice. That led to the 12-word rule above (2,021 passages before it). It also led to comparing
+  training questions with every test question, with word endings removed (half of the meaningful words shared is too close).
+- The question prompt asks for one of five styles, because the first trial wrote nearly every question in the same way.
+- **Settings, the same for all four versions:** LoRA rank 16 on the attention layers, no dropout, batches of 32 with no page twice, at most 512 tokens, AdamW with a 10%
+  warm-up and then a linear fall, temperature 0.05 (the library's default). Code: `docrag.finetune`.
+- **Hard negative:** a random passage from the same page that shares no words with the right one. If the page has none, one from the same source.
+- **Tuning score:** average of 1 / rank for the right passage, counted to rank 10 (MRR@10), in meaning search alone. The questions search the tuning pages and 800 other passages.
+- **Learning by heart:** the 32 pairs are deliberately mismatched, because the plain model could already match correct ones.
