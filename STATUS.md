@@ -51,7 +51,12 @@ Then on yaksh-patel.github.io: four posts, a one-sheet flow chart, interview que
   34 test prompts the rules left alone got different wording the second time, though no mark of obeyed or not changed.
 
 ## Next
-Nothing is pending. The site was updated on 2026-12-30 with the injection defences and the MCP server: Part 4, two more questions there, the one-sheet
+**Agreed order (owner, 2026-12-30):** 1. new test questions, 2. search fixes, 3. fine-tune the search (embedding) model, 4. follow-up questions in the chat
+page, 5. a fair test of the injection classifier. The plan for 1 and 2 is `evalset/SEARCH_PLAN.md`; nothing in it has been started.
+Scope from now on is the docs plus ML Atlas (owner's choice), and the headline numbers move to it. The new questions are checked by one Fable and one
+Opus agent, not by a person.
+
+The site was updated on 2026-12-30 with the injection defences and the MCP server: Part 4, two more questions there, the one-sheet
 (steps 16 and 17), the Work page and Resources 03. Start only what the owner asks for.
 1. The owner agreed to publish but has not checked `evalset/REVIEW.md`: never claim a human check. If they do check it, update the README, Part 3 and
    the Work page, which all say that no person has.
@@ -78,6 +83,8 @@ None of these is started. Build one only when the owner asks.
 3. **Search ML Atlas only for questions about ideas,** chosen per question, so the docs questions don't lose anything.
 4. **Better answers:** more test questions to settle the rewrite result, k=8, a better embedding model, an agent that must search with the user's
    own words first.
+
+5. **Owner's review of the new test questions** (`evalset/questions_new.jsonl`, once written). Until then, say that no person has checked them.
 
 ## Next session prompt
 > Read ds-docs-rag/STATUS.md first, and .site-checks/README.md (private repo) if the site changes. Everything is pushed and live. Do this from the Backlog: (name the item), or apply
