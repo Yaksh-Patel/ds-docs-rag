@@ -58,8 +58,7 @@ one test in the plan. **Part 2 is done up to the choice** (`docrag.fixes`): tool
 test now waits for step 3, so the 180 questions can judge both. **Next: step 3,** plan in `evalset/FINETUNE_PLAN.md`, started 2026-12-31:
 - **Running:** the local 9B model writes the training questions to `data/train_questions_raw.jsonl`. If it stops, `python -m docrag.train_data write` carries on
   (start Ollama first, with `OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_NUM_PARALLEL=2`). When finished: `python -m docrag.train_data filter`.
-- **Not done: the quality check of 100 questions.** The agent doing it was stopped by a safeguard before it reported. No training before this check passes
-  (at most 15 of 100 that don't fit their passage).
+- **Quality check: passed** (2026-12-31), 6 of 100 don't fit, limit 15. Verdicts: `evalset/train_question_check.json`. The base model's weights are downloaded.
 - **Then:** `python -m docrag.finetune memorise`, then `time`, then the four `train` runs. That code has not been run with the model yet.
 
 

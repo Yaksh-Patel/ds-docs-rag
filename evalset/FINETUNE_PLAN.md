@@ -91,6 +91,9 @@ These wait for the test. The list is also in STATUS.md.
 - The question prompt asks for one of five styles, because the first trial wrote nearly every question in the same way.
 - **Settings, the same for all four versions:** LoRA rank 16 on the attention layers, no dropout, batches of 32 with no page twice, at most 512 tokens, AdamW with a 10%
   warm-up and then a linear fall, temperature 0.05 (the library's default). Code: `docrag.finetune`.
-- **Hard negative:** a random passage from the same page that shares no words with the right one. If the page has none, one from the same source.
+- **Hard negative:** a random passage from the same page that doesn't overlap the right one. If the page has none, one from the same source. Passages that repeat
+  12 words in a row from the right one are never used: 13 of the first 403 picks did, because the docs repeat themselves.
 - **Tuning score:** average of 1 / rank for the right passage, counted to rank 10 (MRR@10), in meaning search alone. The questions search the tuning pages and 800 other passages.
 - **Learning by heart:** the 32 pairs are deliberately mismatched, because the plain model could already match correct ones.
+- **Quality check, passed:** 6 of 100 questions don't fit their passage, all borderline (limit 15). Two Claude agents read 50 each. The sample was drawn from the
+  472 questions that were ready then; passages are written in random order. Verdicts: `train_question_check.json`.

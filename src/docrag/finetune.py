@@ -22,7 +22,7 @@ from sentence_transformers.sentence_transformer.losses import CachedMultipleNega
 
 from docrag.evaluate import RESULTS, ROOT
 from docrag.search import TASK
-from docrag.train_data import PAIRS, SEED, passages
+from docrag.train_data import PAIRS, SEED, passages, runs
 
 BASE = "Qwen/Qwen3-Embedding-0.6B"
 OUT = ROOT / "index" / "finetune"
@@ -58,17 +58,20 @@ def number(pid: str) -> int:
 
 
 class Negatives:
-    """A passage from the same page that shares no words with the right one; from the same source if the page has none."""
+    """A passage from the same page that doesn't overlap the right one or repeat 12 words in a row from it; from the
+    same source if the page has none."""
 
     def __init__(self, allowed: list[dict]):
         self.page, self.source = defaultdict(list), defaultdict(list)
         for p in allowed:
             self.page[p["page"]].append(p)
             self.source[p["page"].split("/")[0]].append(p)
+        self.runs = {p["id"]: runs(p["text"]) for p in allowed}
 
     def pick(self, r: dict, rng: random.Random) -> str:
-        far = [p for p in self.page[r["page"]] if abs(number(p["id"]) - number(r["id"])) > 1]
-        far = far or [p for p in self.source[r["page"].split("/")[0]] if p["page"] != r["page"]]
+        new = lambda p: not self.runs[p["id"]] & self.runs[r["id"]]
+        far = [p for p in self.page[r["page"]] if abs(number(p["id"]) - number(r["id"])) > 1 and new(p)]
+        far = far or [p for p in self.source[r["page"].split("/")[0]] if p["page"] != r["page"] and new(p)]
         p = rng.choice(far)
         return f"{p['label']}\n\n{p['text']}"
 
