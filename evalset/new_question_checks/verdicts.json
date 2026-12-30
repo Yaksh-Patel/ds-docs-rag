@@ -1,0 +1,1761 @@
+{
+ "na-01": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "fail",
+   "fable_reason": "must_have 2 is not needed for a correct answer to the question as asked: the question asks only whether wrapping the text in tags solves prompt injection; 'limit what a tricked agent can do' is advice it does not ask for. A correct answer without it would be marked incomplete.",
+   "opus_reason": "Asks only whether the problem is solved; must_have 2 (limit the damage) was not asked, so a correct 'no, nothing enforces the boundary' would be marked wrong."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "na-02": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "fail",
+   "opus_reason": "Asks how the search should be done; must_have 2 (why pre-filtering breaks HNSW) is about an alternative the asker never raises, so a correct answer could be marked wrong."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "na-03": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "fail",
+   "fable_reason": "must_have 2 is not needed for a correct answer to the question as asked: the question asks only why; 'a larger batch or a memory bank fixes it' is a remedy. A correct answer without it would be marked incomplete.",
+   "opus_reason": "Asks only 'Why?'; must_have 2 is the fix."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "na-04": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "na-05": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "na-06": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "na-07": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "na-08": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "fail",
+   "fable_reason": "must_have 2 is not needed for a correct answer to the question as asked: the question asks only why; out-of-fold encoding plus smoothing is the remedy. A correct answer without it would be marked incomplete.",
+   "opus_reason": "Asks only 'Why?'; must_have 2 (out-of-fold encoding plus smoothing) is the fix."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "na-09": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "na-10": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "fail",
+   "fable_reason": "Gold 1 (attention#scaled-dot-product-multi-head-attention) does not give the answer and says the opposite for this exact case: 'it depends on the head dimension, not the model width — so it does not change as you add heads'. It never says d_k = d_model/heads. An assistant that faithfully uses this gold section would answer 'still 8 / unchanged' and be marked wrong. Only attention#check-yourself states 512/32 = 16, divide by 4.",
+   "opus_reason": "Gold attention#scaled-dot-product-multi-head-attention says the divisor 'does not change as you add heads', which contradicts the answer (8 becomes 4 at fixed d_model). It does not give 4, and an assistant that follows it answers wrongly."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "na-11": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "na-12": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "na-13": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "na-14": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "na-15": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "na-16": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "na-17": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "na-18": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "na-19": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "na-20": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "pass",
+   "fable_reason": "Not a real multi: one section alone gives both must_haves. ensemble#mistakes-that-survive-code-review has 'Always out-of-fold' and 'Calibrate, or average ranks'; ensemble#check-yourself has 'Use k-fold out-of-fold predictions as the meta-features' and 'Calibrate each member on held-out data (Platt or isotonic) before averaging, or average ranks'."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "na-21": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "fail",
+   "fable_reason": "Repeats an old question: 'Our input checks use a Kolmogorov-Smirnov test and raise an alarm every single month, though the histograms look identical. We score millions of rows. What should we alert on instead?' Same scenario, same answer (alert on effect size, not the p-value). Content itself is correct.",
+   "opus_reason": "Near copy of the old question 'Our input checks use a Kolmogorov-Smirnov test and raise an alarm every single month... What should we alert on instead?': same symptom, same answer, same gold."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "na-22": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "na-23": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "na-24": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "na-25": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "fail",
+   "opus_reason": "Asks where resampling should happen; must_have 2 (imblearn's Pipeline, not scikit-learn's) is a tool detail not asked for."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "na-26": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "na-27": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "fail",
+   "fable_reason": "Repeats the first half of an old question ('A nearly unique ID column tops my random forest's built-in ranking, and when I shuffle columns instead, two near-duplicate features ... What is going on in each case?') and the forest half of na-36. Also must_have 3 (use permutation importance or SHAP) is a remedy on a question that asks only why, and must_have 1 demands the mechanism, which the scikit-learn sections that answer the question do not give.",
+   "opus_reason": "Repeats half of the old question 'A nearly unique ID column tops my random forest's built-in ranking...'. Also asks only why, but must_have 3 is the remedy."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "na-28": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  },
+  "second_look": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "na-29": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "na-30": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "fail",
+   "opus_reason": "Asks which method; must_have 2 (one learned T dividing the logits) is not asked for, so the correct answer 'temperature scaling' could be marked wrong."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "na-31": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "na-32": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "fail",
+   "fable_reason": "must_have 2 ('alpha (default 1) is tunable') is not needed to answer 'how do I stop that', and gold 2 (scikit-learn multinomial NB) does not state it: it only says 'Setting \\alpha = 1 is called Laplace smoothing', nothing about a default or tuning. A correct answer built from that gold (or from naivebayes#check-yourself) would miss it.",
+   "opus_reason": "Must_have 2 (alpha defaults to 1 and is tunable) is not needed to stop the veto; the scikit-learn gold does not state a default or tuning either."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "na-33": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  },
+  "second_look": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "na-34": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "fail",
+   "fable_reason": "must_have 2 ('It used to be 0.5') is history the question does not ask for: it asks only what happens since 2.0 when base_score is unset. A correct answer ('estimated from the training labels') would be marked incomplete.",
+   "opus_reason": "Asks only about behaviour since 2.0; must_have 2 (it used to be 0.5) is not asked."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "na-35": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "na-36": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  },
+  "second_look": {
+   "fable": {
+    "verdict": "fail",
+    "reason": "Not in your list, found while reading the suggested sections. Check 4: not a real multi. pipeline-series/ds-pipeline-05-features#embedded alone gives most of both halves: 'Among correlated features it picks one almost arbitrarily' and 'Both are measured on training data, so both reward overfitting, and both favour columns with many distinct values'."
+   }
+  },
+  "recheck_2": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "na-37": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "pass",
+   "fable_reason": "Not a real multi: creditrisk#check-yourself alone gives both must_haves ('The only method that truly removes the bias is approving a small random slice below the cutoff' and 'PSI is the leading one ... Check CSI per feature'). creditrisk#top also has both in brief."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "na-38": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "na-39": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "fail",
+   "fable_reason": "must_have 2 is not needed for a correct answer to the question as asked: the question asks only why the teacher's signal is drowned out; 'multiply the soft loss by T^2' is the remedy. A correct answer without it would be marked incomplete.",
+   "opus_reason": "Asks only why the signal is drowned out; must_have 2 (multiply by T squared) is the fix."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "na-40": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  },
+  "second_look": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "fail",
+    "reason": "The question asks how accumulation works with zero_grad, but no must_have requires the actual answer (call it once per 16 micro-batches, not before every backward), so an answer that gets this wrong could pass. The backprop gold section only implies it."
+   }
+  },
+  "recheck_2": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  },
+  "recheck_4": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "ns-01": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-02": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-03": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-04": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-05": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-06": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "fail",
+   "opus_reason": "More than one right answer: the question asks for any way to have the cluster count worked out, and the docs also say MeanShift 'automatically sets the number of clusters' and AffinityPropagation 'chooses the number of clusters based on the data' (clustering#mean-shift, #affinity-propagation). Those correct answers would be marked wrong."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "ns-07": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-08": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-09": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  },
+  "second_look": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "fail",
+    "reason": "The gold section on EllipticEnvelope says it fits a robust covariance estimate and gives Mahalanobis distances from it, so EllipticEnvelope is a correct, supported answer, but must_have accepts only MinCovDet."
+   }
+  },
+  "recheck_2": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "ns-10": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-11": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "fail",
+   "fable_reason": "must_have 2 ('Micro precision and recall equal it too') is not needed to answer the question, which asks only whether micro-F1 = accuracy means the code is wrong. A correct answer ('no, micro-F1 always equals accuracy when each row has one label') would be marked incomplete. Two ML Atlas sections that answer the question state only the F1/accuracy fact, e.g. ml-atlas/confusion#confusion-matrix-roc: \"Micro — pool all TP/FP/FN, then compute once. Dominated by the frequent classes; equals accuracy for single-label problems\".",
+   "opus_reason": "The second must_have (micro precision and recall also equal accuracy) isn't asked; a correct answer about micro F1 alone would be marked wrong."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "ns-12": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-13": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-14": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-15": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-16": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-17": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-18": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-19": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  },
+  "second_look": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "fail",
+    "reason": "GridSearchCV already records the validation score of every candidate and fold in cv_results_ (named in modules/grid_search and ml-atlas/hyperparam#in-code, though neither lists the per-fold columns), so a correct answer without ScoringMonitor would be marked wrong. The answer also leaves out that ScoringMonitor needs scoring_val and validation data passed to fit."
+   }
+  },
+  "recheck_2": {
+   "opus": {
+    "verdict": "fail",
+    "reason": "An essential step is missing: scikit-learn/callbacks#callbacks says ScoringMonitor with a scorer on validation data requires metadata routing to be enabled (sklearn.set_config(enable_metadata_routing=True)). The answer and must_have never mention it, so a setup that does not meet the documented requirement would be marked fully right."
+   }
+  },
+  "recheck_3": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "ns-20": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  },
+  "second_look": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "fail",
+    "reason": "Gold kernel_approximation#kernel-approximation never names RBFSampler or Nystroem, which must_have 1 requires, and #nystroem-method-for-kernel-approximation never says to fit a linear model on the output, which is must_have 2."
+   }
+  },
+  "recheck_2": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "ns-21": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-22": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-23": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-24": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  },
+  "second_look": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "ns-25": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-26": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-27": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "fail",
+   "opus_reason": "The question only asks which method handles zeros and negatives; 'Yeo-Johnson' is a complete answer, but the must_have on Box-Cox needing positive data would mark it wrong."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "ns-28": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  },
+  "second_look": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "ns-29": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-30": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-31": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-32": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "fail",
+   "fable_reason": "must_have 2 is not needed for a correct answer to the question as asked: the question asks only whether a linear-time version exists (SGDOneClassSVM); pairing it with kernel approximation is extra advice. A correct answer without it would be marked incomplete. Also shares its answer with the second half of the old question 'In the NYC taxi project's test with planted errors, which anomaly detector ... what does scikit-learn offer in its place when I have far more than 10,000 training rows?'",
+   "opus_reason": "The question only asks whether a linear-time version exists; 'SGDOneClassSVM' answers it, but the kernel-approximation must_have would mark that wrong."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "ns-33": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-34": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-35": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "fail",
+   "fable_reason": "must_have 2 ('the custom metric looks up the actual strings by index') applies to only one of the two routes the gold gives. scikit-learn/faq#how-do-i-deal-with-string-data-or-trees-graphs: 'many estimators take precomputed distance/similarity matrices, so if the dataset is not too large, you can compute distances for all pairs'. A correct answer giving the precomputed-matrix route would be marked incomplete.",
+   "opus_reason": "The two must_haves conflict: the first accepts a precomputed distance matrix alone, but the second requires the index-lookup metric, so a correct precomputed-matrix answer would be marked wrong."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "ns-36": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "fail",
+   "opus_reason": "Asks what is gained or lost by using KernelRidge; the difference in loss function (must_have 3) is neither, so a correct answer on training speed, sparsity and prediction speed would be marked wrong."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "ns-37": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-38": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-39": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "ns-40": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nm-01": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nm-02": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  },
+  "second_look": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nm-03": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nm-04": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nm-05": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nm-06": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nm-07": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nm-08": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nm-09": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nm-10": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nm-11": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nm-12": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "fail",
+   "fable_reason": "must_have 2 is not needed for a correct answer to the question as asked: the question asks whether the schema updates on its own or a command must be run first; 'back up the database before upgrading' is advice it does not ask for. A correct answer without it would be marked incomplete.",
+   "opus_reason": "The backup must_have isn't asked for: the question is only whether the schema updates itself or something must be run first, so a correct answer without the backup advice would be marked wrong."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nm-13": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "fail",
+   "opus_reason": "Gold job-containers#how-job-containers-isolate-scorer-code explains the missing network but never says to use an LLM judge instead, so alone it covers only half of the question."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nm-14": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nm-15": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nm-16": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nm-17": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nm-18": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nm-19": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nm-20": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nm-21": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "fail",
+   "opus_reason": "Gold search-runs#mlflow_tags only shows the tags IS NULL syntax; it says nothing about metrics, which is half of the question."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nm-22": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nm-23": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "fail",
+   "opus_reason": "The deprecation must_have isn't needed for 'how is that different?'; an answer that explains the difference in what each refuses is correct without it."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nm-24": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nm-25": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nm-26": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nm-27": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "fail",
+   "opus_reason": "A second documented answer fits: --artifacts-destination with --artifacts-presigned-only (or proxied multipart upload) also sends uploads straight to S3 while the server tracks runs (artifact-store#presigned-only-server-mode, #presigned-transfers-for-proxied-artifact-access). Also, gold ml/tracking#other-tracking-setup lacks --default-artifact-root, one of the two must_haves. It also repeats half of nm-14 (startup options for direct client writes to S3)."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nm-28": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "fail",
+   "fable_reason": "must_have 2 is not needed for a correct answer to the question as asked: the question asks only 'What changed?'; that MLFLOW_BASIC_AUTH_FAIL_CLOSED=false is only a temporary workaround is a remedy. A correct answer without it would be marked incomplete.",
+   "opus_reason": "The question asks only 'What changed?', but a must_have requires the MLFLOW_BASIC_AUTH_FAIL_CLOSED=false workaround, so a correct answer could be marked wrong."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nm-29": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nm-30": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  },
+  "second_look": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nm-31": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nm-32": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  },
+  "second_look": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "np-01": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "np-02": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "fail",
+   "fable_reason": "must_have 2 is not needed for a correct answer to the question as asked: the question asks how to use the asker's own past trips to show what error is reachable; the post's own figure (about 2.8 minutes) is not asked for and is about the post's data. A correct answer without it would be marked incomplete.",
+   "opus_reason": "The question asks how to show what error is reachable on 'our' trips; must_have 2 demands the 2.8-minute figure from the NYC data, so a full, correct method without that number would be marked wrong."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "np-03": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "np-04": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "np-05": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "np-06": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "fail",
+   "fable_reason": "Question asks only 'Why?'; must_have 2 ('Monitor the missing share when using missing-value flags') is advice the question does not ask for, so a correct explanation of the cause can be marked wrong. Gold supports the fact itself: 04-eda-preprocessing#when-the-reason-for-the-gaps-changes: 'Flags are worth using, and they make the missing share something to monitor.'",
+   "opus_reason": "The question only asks why; the second must_have (monitor the missing share) is advice nobody asked for, so a complete causal answer could be marked wrong."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "np-07": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "np-08": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "np-09": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "fail",
+   "fable_reason": "Repeats na-24: same question (why does choosing forecasts by MAPE push them low), same two gold sections, same answer. na-24: 'We tuned our demand forecasts to get MAPE as low as possible and now we keep running out of stock. Why would that metric push the forecasts low?'",
+   "opus_reason": "Near copy of na-24: both ask why choosing by MAPE pushes forecasts low, with the same answer and the same gold sections. Also, the reason na-24 requires (under-prediction capped at 100%) is not accepted by this must_have."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "np-10": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "fail",
+   "fable_reason": "Question asks 'Why, and does it matter?'; must_have 2 ('Flag them or report scores for known routes separately (or revisit the label definition)') is a what-to-do item not asked for. An answer giving the cause and 'yes, a model can score well just by spotting them' would miss it. Gold text: 07-classification#the-example-and-a-label-with-a-catch: 'A model can score well just by spotting them ... add a `route_known` flag ... report the scores for known routes separately'.",
+   "opus_reason": "Asks why and whether it matters, but the second must_have is a remedy (flag them / report known routes separately). A correct 'yes, a model can score well just by spotting rare routes' would miss it."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "np-11": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  },
+  "second_look": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "np-12": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "fail",
+   "fable_reason": "Question is 'Does that mean its grouping is better?'; must_have 2 ('Check the noise share and group sizes before comparing') is advice not asked for. 'No, its silhouette only covers the points it did not call noise' is a correct full answer and would miss it. Gold text: 08-unsupervised#do-the-algorithms-agree: 'The density methods score highest, but only after setting aside 27 and 29 awkward zones as noise; their silhouette covers the easy ones.'",
+   "opus_reason": "Yes/no question about whether the higher score means better groups; the second must_have (check noise share and group sizes before comparing) is follow-up advice, not needed for a correct answer."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "np-13": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "np-14": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "np-15": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "fail",
+   "fable_reason": "Question asks only 'Why might that barely help?'; must_have 2 ('Measure per step and speed up the preprocessing first') is advice not asked for. Gold text: 10-packaging#where-the-time-goes: 'The 500 trees take 0.34 ms of about 4.1. The rest is pandas and scikit-learn doing table work ... Measure before you optimise'.",
+   "opus_reason": "Asks only why converting the trees might barely help; the second must_have (measure per step, speed up preprocessing first) is an unasked remedy."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "np-16": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "fail",
+   "opus_reason": "must_have 2 accepts only 'write elsewhere, then swap', but the gold section also recommends a transactional table format (Iceberg/Delta) or the warehouse's overwrite-partition write, so a correct answer could be marked wrong. Gold ds-pipeline-03#idempotency-and-backfills does not cover half-written output."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "np-17": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "np-18": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  },
+  "second_look": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "np-19": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "fail",
+   "opus_reason": "Near copy of na-37: declined applicants, a year of label delay, random accept sample plus something to watch meanwhile. Its must_have 1 accepts only proxies or performance estimation, so the PSI/CSI monitoring that na-37 requires for the same situation would be marked wrong."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "np-20": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "fail",
+   "fable_reason": "Question asks only whether fresher data is always better (and implicitly why not); must_have 2 ('Compare against the current model before replacing it') is advice not asked for. Gold text: 13-monitoring#when-to-retrain-and-on-what: 'When you do retrain, hold out the newest labelled weeks, compare challenger and champion on the same rows'.",
+   "opus_reason": "Asks whether fresher data is always better; the second must_have (compare with the current model before replacing it) is unasked advice, so a full explanation of the season mismatch could be marked wrong."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nl-01": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nl-02": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nl-03": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "pass",
+   "fable_reason": "The single gold section does not say what feature_fraction does. lightgbm/Parameters#feature_fraction_bynode only has 'LightGBM will randomly select a subset of features on each tree node' and '**Note**: unlike `feature_fraction`, this cannot speed up training'. The per-tree half of must_have 1 and 'the per-tree one can speed up training' are stated only in lightgbm/Parameters#feature_fraction: 'randomly select a subset of features on each iteration (tree) ... can be used to speed up training'. An assistant that retrieves that section is not credited."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "fail",
+    "reason": "Not a true two-section question: lightgbm/Parameters#feature_fraction_bynode alone gives per-node sampling and 'unlike feature_fraction, this cannot speed up training'; the only missing piece (feature_fraction is per tree) is supplied by the question itself. Borderline, since that section never says 'per tree'."
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  },
+  "recheck_4": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "fail",
+    "reason": "The question asks only whether small leaves can be pulled towards the parent's value. must_have 2 (min_data_in_leaf at least 2) is an unasked side condition that LightGBM's default of 20 already meets, so a correct 'yes, set path_smooth above 0' would be marked wrong."
+   }
+  },
+  "recheck_5": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nl-04": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nl-05": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nl-06": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nl-07": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nl-08": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nl-09": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "fail",
+   "opus_reason": "Only predict(num_iteration=best_iteration) is accepted, but lightgbm/Python-Intro#early-stopping gives another documented route (save_model with num_iteration=bst.best_iteration, then score that file) and says train() returns a model from the best iteration. A correct assistant using that section could be marked wrong."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nl-10": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "fail",
+   "fable_reason": "Question asks only 'Why does this happen?'; must_have 2 also requires the fix ('keep a single OpenMP (symlink or remove MKL with nomkl)'), which is not asked for, and the Conda cause although the question does not mention Conda. A correct 'several OpenMP runtimes are loaded and conflict' answer can be marked wrong. Gold text: FAQ#lightgbm-crashes-randomly-with-the-error-like-initializing-libiomp5-dylib...: '**Possible Cause**: This error means that you have multiple OpenMP libraries installed on your machine and they conflict with each other.'",
+   "opus_reason": "Asks only why the error happens; the second must_have also demands the fix (keep one OpenMP: symlink or nomkl)."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nl-11": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nl-12": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nl-13": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nl-14": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nl-15": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  },
+  "second_look": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nl-16": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nl-17": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nl-18": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "fail",
+   "opus_reason": "Asks what goes in the config and where to run the command; the third must_have (MPI needs the same path on all machines) answers neither, so a correct answer could be marked wrong."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nu-01": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nu-02": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "fail",
+   "opus_reason": "Answered by two sections together. ds-pipeline-09#explaining-the-model asks 'Why did this one trip get this prediction?', answers SHAP values and gives shap.TreeExplainer code returning rows x features; ml-atlas/explain#in-code does it on a scikit-learn forest. IsolationForest is a tree ensemble, so a correct assistant would answer with SHAP from these sections and be marked wrong. The answer field also misses them: it names only the path-length and detector-scoring sections as closest."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nu-03": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nu-04": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  },
+  "second_look": {
+   "fable": {
+    "verdict": "fail",
+    "reason": "Check 2: two sections together answer the need behind the question. scikit-learn/model_persistence#onnx: 'To convert scikit-learn model to ONNX sklearn-onnx has been developed ... the ONNX runtime does not require python'; pipeline-series/ds-pipeline-11-cloud-deployment#databricks-and-snowflake: 'BigQuery ML imports ONNX and XGBoost models' and Snowflake 'call the model from SQL' (also #decide-how-predictions-are-delivered: 'In the warehouse. The model runs as a function inside SQL'). A grounded assistant can rightly answer 'no forest-to-SQL translation is documented, but export to ONNX and score it from SQL in the warehouse', and a grader expecting a refusal would mark it wrong. The literal translation into SQL text is indeed absent."
+   },
+   "opus": {
+    "verdict": "fail",
+    "reason": "Two sections together give a workable answer: ds-pipeline-10#which-format-when (use ONNX when production can't run Python) and ds-pipeline-11#databricks-and-snowflake (BigQuery ML imports ONNX, Snowflake calls the model from SQL, and the features must be rewritten in SQL). A grounded answer built on them would be marked wrong. The answer field leaves out the warehouse import."
+   }
+  },
+  "recheck_2": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nu-05": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "fail",
+   "opus_reason": "Two sections together give most of the answer. ml-atlas/crossval#how-this-is-handled-in-production-settings: train on everything up to a cutoff, validate after it, roll the cutoff forward (a date cutoff keeps each day whole). scikit-learn cross_validation#computing-cross-validated-metrics: pass any iterable yielding (train, test) index arrays as cv, with a generator example. The answer field mentions neither."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nu-06": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nu-07": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nu-08": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nu-09": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nu-10": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  },
+  "second_look": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nu-11": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "fail",
+   "opus_reason": "The corpus gives the core of the answer. scikit-learn impute#imputation-of-missing-values says an outcome not yet observed is a censoring problem to be handled with dedicated survival-analysis methods rather than by discarding data; ds-pipeline-06#is-it-a-regression-problem gives censored regression or survival models for 'time until an event not yet seen'. 'Treat it as censoring, use survival analysis' is a correct reply to the question as asked. The answer field also wrongly says only one section names these models."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nu-12": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nu-13": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  },
+  "second_look": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nu-14": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  },
+  "second_look": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "fail",
+    "reason": "Two sections together give most of it: ml-atlas/mlconcepts#ml-paradigms (label the examples the model is least sure about) and ds-pipeline-08#groups-as-features-and-learning-with-few-labels (label a handful per cluster). 'Cluster the uncertain rows and label a few from each' is correct and would be marked wrong. The answer field misses the second section. A close call: no section joins the two steps."
+   }
+  },
+  "recheck_2": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nu-15": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nu-16": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nu-17": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nu-18": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nu-19": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nu-20": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  },
+  "second_look": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nu-21": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nu-22": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nu-23": {
+  "round_1": {
+   "fable": "fail",
+   "opus": "fail",
+   "fable_reason": "Repeats an old question: 'By how many minutes did adding the rain and temperature features cut the taxi model's error?' (old_questions.txt). Same gap, same question. The gap itself is real: no section reports a weather experiment.",
+   "opus_reason": "Repeats an old question: 'By how many minutes did adding the rain and temperature features cut the taxi model's error?' The gap itself is real (the model card says the model knows nothing of weather)."
+  },
+  "recheck_1": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nu-24": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nu-25": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  },
+  "second_look": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nu-26": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  },
+  "second_look": {
+   "fable": {
+    "verdict": "pass"
+   },
+   "opus": {
+    "verdict": "pass"
+   }
+  }
+ },
+ "nu-27": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nu-28": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nu-29": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ },
+ "nu-30": {
+  "round_1": {
+   "fable": "pass",
+   "opus": "pass"
+  }
+ }
+}
