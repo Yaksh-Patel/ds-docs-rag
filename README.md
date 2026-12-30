@@ -162,6 +162,65 @@ work, so keep it awake, with this and Ollama running.
 - **Home Wi-Fi only.** The connection isn't encrypted, so don't use this on office, hotel or other shared networks.
 - **It is off unless you ask for it.** Without `--phone`, only your own computer can reach the page. Press Ctrl+C to stop both.
 
+### Use it from an AI app (MCP)
+
+Claude Code, Gemini CLI and Codex CLI can search these docs while you work in them. MCP is a standard way to give an AI app extra tools. This
+adds two, and both only read: `search_docs` finds the best five passages, and `read_section` gives the full text of one section. The app's own
+model writes the answer. The chat page and the terminal command work as before.
+
+**Before you connect it:**
+
+- **This way is not fully local.** The search runs on your computer, but your question and the passages go to the company behind the AI app.
+- **The scores above don't apply,** because a different model writes the answer.
+- **Protection against planted instructions is partial.** Paragraphs that look like orders to an AI are removed by simple rules, and the app is
+  told how many. The rules can miss some and can remove ordinary text. This has not been tested with these apps.
+
+**1. Set it up once.** You need steps 1 to 3 [above](#run-it-on-your-computer) and only the 0.6 GB search model, not the 7.6 GB one. From the
+`ds-docs-rag` folder:
+
+```sh
+ollama pull qwen3-embedding:0.6b
+uv sync --extra mcp
+.venv/bin/python -m docrag.mcp_server --build
+```
+
+The last line builds the search index, which takes about four minutes, too long for some apps to wait. It is quick if you have already used the
+chat page. Add `--atlas` to include [ML Atlas](#adding-ml-atlas). Run it again if you update the docs.
+
+**2. Connect your app.** Replace `/path/to/ds-docs-rag` with the full path to your copy (`pwd` prints it). On Windows, Python is at
+`.venv\Scripts\python.exe`. These set-ups follow each app's documentation on 2026-12-30, but I have not tested them in the apps.
+
+[Claude Code](https://code.claude.com/docs/en/mcp), for all your projects:
+
+```sh
+claude mcp add --transport stdio --scope user ds-docs -- /path/to/ds-docs-rag/.venv/bin/python -m docrag.mcp_server
+```
+
+[Gemini CLI](https://geminicli.com/docs/tools/mcp-server/): add this to `~/.gemini/settings.json`. If the file already has `mcpServers`, add
+only the `ds-docs` part inside it.
+
+```json
+{
+  "mcpServers": {
+    "ds-docs": {
+      "command": "/path/to/ds-docs-rag/.venv/bin/python",
+      "args": ["-m", "docrag.mcp_server"]
+    }
+  }
+}
+```
+
+[Codex CLI](https://learn.chatgpt.com/docs/extend/mcp?set=cli):
+
+```sh
+codex mcp add ds-docs -- /path/to/ds-docs-rag/.venv/bin/python -m docrag.mcp_server
+```
+
+**3. Ask.** Keep Ollama running and start a new session in the app. `/mcp` should list `ds-docs`. Then try: "Use ds-docs to find out how to
+stop LightGBM from overfitting on a small dataset, and cite the links."
+
+To disconnect it, run `claude mcp remove ds-docs --scope user`, or delete the `ds-docs` part from `~/.gemini/settings.json` or `~/.codex/config.toml`.
+
 ### Questions to try
 
 - A symptom, without the feature's name: "My model file won't load on the server after I upgraded scikit-learn." Search is weakest here.
@@ -191,6 +250,7 @@ To check, compare `ollama list` with the IDs in step 4. `ollama show qwen3.5:9b`
 | The phone can't open the link | Check that both are on the same Wi-Fi (not a guest network) and any VPN is off, and allow Python if macOS asks about incoming connections. If the link shows the wrong address, give yours: `--phone 192.168.1.20` |
 | The phone shows `{}` or a blank page | The key is missing or old: open the newest link in full |
 | Very slow, or the computer struggles | `ollama pull qwen3.5:4b`, then pick it in the page's Model list. For the terminal, set `ANSWER` to it in `src/docrag/llm.py` |
+| An AI app says the search index isn't built | `.venv/bin/python -m docrag.mcp_server --build`, with `--atlas` for ML Atlas |
 | `uv: command not found` | Open a new terminal after installing it |
 
 To remove everything, delete the folder and run `ollama rm qwen3.5:9b qwen3-embedding:0.6b`.
