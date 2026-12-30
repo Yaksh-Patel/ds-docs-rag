@@ -1,6 +1,6 @@
 # Status
 
-Working notes for whoever picks this up next. Last updated 2026-12-29.
+Working notes for whoever picks this up next. Last updated 2026-12-30.
 
 ## What this is
 A small RAG assistant over data science docs, built and measured on a laptop (M2 Pro, 16 GB), at no cost.
@@ -37,8 +37,19 @@ Then on yaksh-patel.github.io: four posts, a one-sheet flow chart, interview que
   the normal page is unchanged. Tested at phone size on the Mac, and the owner confirmed it works on their phone.
   Browser check: `tests/browser/phone.mjs`.
 
+- Injection defences (2026-12-30): plan, rule and choice in `evalset/INJECTION_PLAN.md`, committed before the test run (c3b4dec). 66 new attacks,
+  30 dev in all, 48 test, 16 by an agent that had read the rules. Result: `results/attacks.json`. **No defence passed, so the assistant is unchanged.**
+  Chosen rules: 15 to 13 of 48 obeyed, interval 0 to 10 points. The classifier (9 of 48) was not the one chosen: don't switch to it without a
+  fresh test set and a check on ordinary answers. The 48 test attacks are now used up: a new defence needs new ones.
+  Code: `docrag.defend`, `docrag.attacks`, `docrag.attack_report`, `scripts/injection_attacks.py`, `injection_marks.py`, `compare_screens.py`.
+- MCP server (2026-12-30): `docrag.mcp_server`, optional extra `mcp`, tools `search_docs` and `read_section`, both read-only. No injection filter, because
+  none passed. `--build` makes the index beforehand. The chat page and terminal don't use it.
+  Tried in Claude Code with two questions (one the docs can't answer): both handled well. Connected there at user scope on the owner's Mac. Gemini CLI
+  and Codex CLI are not tested.
+
 ## Next
-Nothing is pending. Start only what the owner asks for.
+**The site still describes only the old 12 injection tests** (Part 4, and check the Work page and questions). Propose the changes to the owner first.
+Otherwise nothing is pending. Start only what the owner asks for.
 1. The owner agreed to publish but has not checked `evalset/REVIEW.md`: never claim a human check. If they do check it, update the README, Part 3 and
    the Work page, which all say that no person has.
 2. If any question, answer or mark changes: edit `evalset/questions.jsonl`, rerun `scripts/apply_marks.py`, `docrag.report` and `docrag.facts`, then
@@ -85,6 +96,7 @@ None of these is started. Build one only when the owner asks.
 - No live chatbot on the site: GitHub Pages can't run a model. The chat page comes with the repo and runs locally.
 
 ## Restarting after a break
+- For long test runs on 16 GB, add `OLLAMA_MAX_LOADED_MODELS=1`: two answer models don't fit together.
 - Start the models: `OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 ollama serve`
 - `uv sync`, then `ollama list` should show the four models above.
 - `uv` is not installed on this Mac: `.venv/bin/python -m docrag.web` (or `docrag.answer`) works without it.

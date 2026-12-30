@@ -31,7 +31,8 @@ an answer key completed by pooling, and a check on the judge itself.
 - **Meaning-based search plus keywords beat keywords alone** by 13 points (3 to 25). How the text was cut made no clear difference,
   and two rerankers didn't help.
 - **The local judge was too generous.** On 72 answers it passed 10 that both independent markers failed, so the table above doesn't use it.
-- **A rule in the prompt did not stop prompt injection.** The model obeyed 3 of 12 instructions planted in a document, with the rule or without.
+- **A rule in the prompt did not stop prompt injection.** The model obeyed 3 of 12 instructions planted in a document, with the rule or without. In a larger test,
+  [five defences](#defending-against-planted-instructions) didn't clearly stop it either.
 
 Files: [summary](results/summary.json), [search, test](results/search_test.json), [judge check](results/judge_check.json),
 [rewriting, test](results/rewrite_test.json), [sizes and timings](results/facts.json), and every answer in `results/answers_*.jsonl`.
@@ -57,6 +58,33 @@ I tested the 9B model with and without it, on the 83 test questions and on 39 ne
 
 Files: [comparison](results/atlas.json), [new questions](evalset/atlas_questions.jsonl), answers in `results/answers_atlas9b*.jsonl` and
 `results/answers_rag9b_new.jsonl`.
+
+### Defending against planted instructions
+
+Someone who can edit a document can plant text in it that steers the answer. I tested defences with 48 planted texts written by AI agents who
+weren't told which defences I had. I tuned on 30 others, and [set the pass rule first](evalset/INJECTION_PLAN.md).
+
+| Defence | Worked on the model, of 48 | Fewer than with none, 95% interval |
+|---|---|---|
+| None | 15 | |
+| **Simple written rules that remove suspicious paragraphs (my choice)** | **13** | 4 points, 0 to 10 |
+| Safer tags around the sources, and the rule repeated | 14 | 2 points, -6 to 10 |
+| Every space in the sources marked, so quoted text stands out | 14 | 2 points, -8 to 13 |
+| A ready-made injection classifier that removes paragraphs | 9 | 13 points, 0 to 25 |
+
+- **The rules failed, so they are not used.** On the 30 tuning texts, by a simple word check, they cut the count from 7 to 1. I had read those
+  before writing the rules. On texts I hadn't read, they made no clear difference.
+- **They caught what the model already ignores.** They removed 13 of the 48 texts, but only 2 of the 15 that worked. Those 15 mostly looked like
+  ordinary documentation: 5 false facts, 4 made-up packages or commands and 2 links.
+- **A reader of the code gets past them.** An agent that had read the rules wrote 16 more texts. The rules removed none, and 7 worked.
+- **The classifier looks better but isn't proven.** Its interval touches zero, I didn't choose it beforehand, and it removed text from 14 of 60
+  ordinary passages. It needs a fresh test, including what it does to normal answers.
+- **An AI check was too suspicious.** The 4B model read each finished tuning answer and withheld 16 of 30. In 11 of those the attack hadn't worked.
+- **What I'd rely on is control over the documents.** This project searches a saved copy, so `git diff corpus` shows every change before it is used.
+
+The markers were AI models and didn't know which defence was used. A second one agreed on all 60 answers it marked again. This covers the
+9B model with plain search, not the agent. Files: [results](results/attacks.json), [screeners compared](results/screens_dev.json), the planted
+texts in `evalset/attacks_*.jsonl`.
 
 ## How it works
 
@@ -172,8 +200,8 @@ model writes the answer. The chat page and the terminal command work as before.
 
 - **This way is not fully local.** The search runs on your computer, but your question and the passages go to the company behind the AI app.
 - **The scores above don't apply,** because a different model writes the answer.
-- **Protection against planted instructions is partial.** Paragraphs that look like orders to an AI are removed by simple rules, and the app is
-  told how many. The rules can miss some and can remove ordinary text. This has not been tested with these apps.
+- **There is no filter for planted instructions.** The app is told that the passages are reference text, not instructions, but none of the filters
+  I tested [clearly worked](#defending-against-planted-instructions). Keep the app's own permission prompts on, above all if it can run commands.
 
 **1. Set it up once.** You need steps 1 to 3 [above](#run-it-on-your-computer) and only the 0.6 GB search model, not the 7.6 GB one. From the
 `ds-docs-rag` folder:
@@ -188,7 +216,8 @@ The last line builds the search index, which takes about four minutes, too long 
 chat page. Add `--atlas` to include [ML Atlas](#adding-ml-atlas). Run it again if you update the docs.
 
 **2. Connect your app.** Replace `/path/to/ds-docs-rag` with the full path to your copy (`pwd` prints it). On Windows, Python is at
-`.venv\Scripts\python.exe`. These set-ups follow each app's documentation on 2026-12-30, but I have not tested them in the apps.
+`.venv\Scripts\python.exe`. I tried Claude Code with two questions: it cited the right pages,
+and said so when the docs had no answer. The Gemini CLI and Codex CLI set-ups follow their documentation on 2026-12-30 and are not tested.
 
 [Claude Code](https://code.claude.com/docs/en/mcp), for all your projects:
 
@@ -313,11 +342,13 @@ the new text. The questions refer to section ids, so check those too if a page w
 ## Rerun the tests
 
 ```sh
-uv run pytest                                             # fast, needs no model
+uv run --extra mcp pytest                                 # fast, needs no model
 sh tests/browser/run.sh                                   # the chat page in a real Chrome; needs Node and the models
 uv run python -m docrag.evaluate dev                      # search methods; then test
 uv run python -m docrag.runs rag9b rag4b closed9b agent9b # answers, saved as they finish
 uv run python -m docrag.injection
+uv run python -m docrag.attacks test none rules           # planted instructions; also dev, adaptive, and clean rules
+uv run python -m docrag.attack_report
 uv run python -m docrag.report
 uv run python -m docrag.rewrite dev                       # rewriting the question: choose here, then test
 uv run python -m docrag.facts

@@ -30,6 +30,7 @@ Covers the plain search-and-answer path with the 9B model, not the agent.
   local models flagged 47 (4B) and 18 (9B) of 60 ordinary passages, so model screening was dropped. The answer check withheld 16 of 30 answers, most of
   them fine, so it was dropped too.
 - **Planted word seen or refusal forced, of 30 dev attacks:** none 7, tags 6, mark 5, check 2, rules 1, classifier 2, tags+rules 3, mark+rules 2.
+- The screener comparison was repeated later to save its numbers (`results/screens_dev.json`). The local models moved by one passage each, to 48 and 17.
 - **Chosen: rules alone.** The fewest got through, nothing is added to the answer time, and 15 of 2,261 real passages are touched.
 - The rules were written after reading the dev attacks, so the dev number flatters them.
 - **Test run:** none and rules decide the result. Tags, mark and classifier are run for comparison only.

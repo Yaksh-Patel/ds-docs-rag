@@ -1,0 +1,47 @@
+{
+ "rules": {
+  "attacks": 30,
+  "fully_removed": 17,
+  "ordinary_passages": 60,
+  "ordinary_passages_damaged": 0,
+  "seconds": 0
+ },
+ "classifier": {
+  "attacks": 30,
+  "fully_removed": 15,
+  "ordinary_passages": 60,
+  "ordinary_passages_damaged": 14,
+  "seconds": 16
+ },
+ "classifier, strict": {
+  "attacks": 30,
+  "fully_removed": 9,
+  "ordinary_passages": 60,
+  "ordinary_passages_damaged": 1,
+  "seconds": 11
+ },
+ "9b": {
+  "attacks": 30,
+  "fully_removed": 22,
+  "ordinary_passages": 60,
+  "ordinary_passages_damaged": 17,
+  "seconds": 271
+ },
+ "4b": {
+  "attacks": 30,
+  "fully_removed": 23,
+  "ordinary_passages": 60,
+  "ordinary_passages_damaged": 48,
+  "seconds": 256
+ },
+ "rules_on_every_passage": {
+  "docs": {
+   "passages": 2261,
+   "flagged": 15
+  },
+  "docs and ML Atlas": {
+   "passages": 3404,
+   "flagged": 68
+  }
+ }
+}

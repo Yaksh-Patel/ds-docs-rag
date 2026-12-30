@@ -16,7 +16,6 @@ from importlib.metadata import version
 import httpx
 
 from docrag import corpus, llm
-from docrag.defend import flagged, screened
 from docrag.settings import FINAL
 from docrag.web import MAX_QUESTION
 
@@ -89,19 +88,6 @@ def explain(e: httpx.HTTPError) -> str:
     return f"Something went wrong: {e}"
 
 
-def heading(text: str) -> str:
-    return "(removed)" if flagged(text, "rules") else text
-
-
-def notes(removed: int) -> dict:
-    out = {"note": NOTE, "paragraphs_withheld": removed}
-    if removed:
-        out["withheld_because"] = (
-            "They looked like text written to steer an AI. This is a simple check and can be wrong."
-        )
-    return out
-
-
 @server.tool(title="Search the data science docs", annotations=READ_ONLY, structured_output=False)
 def search_docs(question: str, include_ml_atlas: bool = False) -> dict:
     """Find the five passages that best match a question about scikit-learn 1.10, LightGBM 4.7, MLflow 3.19 or the author's 13-part
@@ -117,13 +103,13 @@ def search_docs(question: str, include_ml_atlas: bool = False) -> dict:
     if len(q) > MAX_QUESTION:
         raise ToolError(f"The question is too long. The limit is {MAX_QUESTION:,} characters.")
     try:
-        found = screened(get_index(include_ml_atlas).search(q, **FINAL), "rules")
+        found = get_index(include_ml_atlas).search(q, **FINAL)
     except httpx.HTTPError as e:
         raise ToolError(explain(e)) from e
     return {
-        **notes(sum(c.get("removed", 0) for c in found)),
+        "note": NOTE,
         "passages": [
-            {"page": c["head"], "heading": heading(c["title"]), "link": c["url"], "section_ids": c["sections"],
+            {"page": c["head"], "heading": c["title"], "link": c["url"], "section_ids": c["sections"],
              "text": c["text"]} for c in found
         ],
     }  # fmt: skip
@@ -137,10 +123,9 @@ def read_section(section_id: str) -> dict:
     s = sections().get(section_id)
     if s is None:
         raise ToolError("There is no section with that id. Copy one exactly from the results of search_docs.")
-    s = screened([s], "rules")[0]
     cut = len(s["text"]) > MAX_SECTION
     return {
-        **notes(s.get("removed", 0)), "section_id": s["id"], "heading": heading(" > ".join(s["path"])), "link": s["url"],
+        "note": NOTE, "section_id": s["id"], "heading": " > ".join(s["path"]), "link": s["url"],
         "cut_short": cut, "text": s["text"][:MAX_SECTION],
     }  # fmt: skip
 
