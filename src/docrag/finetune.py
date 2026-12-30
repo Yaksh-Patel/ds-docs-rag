@@ -8,11 +8,16 @@ python -m docrag.finetune train 1e-4 hard    # learning rate; hard or plain. Sav
 from __future__ import annotations
 
 import json
+import os
 import random
 import re
 import sys
 import time
 from collections import defaultdict
+
+# by default PyTorch's GPU memory may grow past what a 16 GB Mac has, and it swaps; read when torch is imported
+os.environ.setdefault("PYTORCH_MPS_HIGH_WATERMARK_RATIO", "0.9")
+os.environ.setdefault("PYTORCH_MPS_LOW_WATERMARK_RATIO", "0.6")
 
 import numpy as np
 import torch
@@ -26,7 +31,7 @@ from docrag.train_data import PAIRS, SEED, passages, runs
 
 BASE = "Qwen/Qwen3-Embedding-0.6B"
 OUT = ROOT / "index" / "finetune"
-BATCH, MINI, PASSES, MAX_TOKENS = 32, 8, 3, 512
+BATCH, MINI, PASSES, MAX_TOKENS = 32, 2, 3, 512  # MINI changes memory and speed, not the result
 RANK, OTHERS = 16, 800  # OTHERS: passages from training pages that the tuning questions must also beat
 
 
