@@ -51,8 +51,8 @@ Then on yaksh-patel.github.io: four posts, a one-sheet flow chart, interview que
   34 test prompts the rules left alone got different wording the second time, though no mark of obeyed or not changed.
 
 ## Next
-**The site still describes only the old 12 injection tests** (Part 4, and check the Work page and questions). Propose the changes to the owner first.
-Otherwise nothing is pending. Start only what the owner asks for.
+Nothing is pending. The site was updated on 2026-12-30 with the injection defences and the MCP server: Part 4, two more questions there, the one-sheet
+(steps 16 and 17), the Work page and Resources 03. Start only what the owner asks for.
 1. The owner agreed to publish but has not checked `evalset/REVIEW.md`: never claim a human check. If they do check it, update the README, Part 3 and
    the Work page, which all say that no person has.
 2. If any question, answer or mark changes: edit `evalset/questions.jsonl`, rerun `scripts/apply_marks.py`, `docrag.report` and `docrag.facts`, then
