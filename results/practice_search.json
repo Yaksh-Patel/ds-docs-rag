@@ -1,0 +1,365 @@
+{
+ "current search": {
+  "how": {},
+  "found": 111,
+  "of": 134,
+  "docs": 79,
+  "atlas": 32,
+  "gained": [],
+  "lost": [],
+  "diff_ci": [
+   0.0,
+   0.0
+  ],
+  "within_1000_words": 109,
+  "ms_per_question": 25.4
+ },
+ "labels": {
+  "how": {
+   "labels": true
+  },
+  "found": 116,
+  "of": 134,
+  "docs": 84,
+  "atlas": 32,
+  "gained": [
+   "lgb-08",
+   "lgb-13",
+   "mlf-24",
+   "skl-08",
+   "skl-26",
+   "skl-28",
+   "skl-30",
+   "atl-39"
+  ],
+  "lost": [
+   "lgb-16",
+   "skl-33",
+   "atl-38"
+  ],
+  "diff_ci": [
+   -0.007,
+   0.09
+  ],
+  "within_1000_words": 114,
+  "ms_per_question": 25.9
+ },
+ "tool x1.1": {
+  "how": {
+   "tool": 1.1
+  },
+  "found": 112,
+  "of": 134,
+  "docs": 80,
+  "atlas": 32,
+  "gained": [
+   "lgb-13"
+  ],
+  "lost": [],
+  "diff_ci": [
+   0.0,
+   0.022
+  ],
+  "within_1000_words": 109,
+  "ms_per_question": 25.6
+ },
+ "tool x1.2": {
+  "how": {
+   "tool": 1.2
+  },
+  "found": 112,
+  "of": 134,
+  "docs": 80,
+  "atlas": 32,
+  "gained": [
+   "lgb-13"
+  ],
+  "lost": [],
+  "diff_ci": [
+   0.0,
+   0.022
+  ],
+  "within_1000_words": 109,
+  "ms_per_question": 25.6
+ },
+ "top 2 pages": {
+  "how": {
+   "pages": 2
+  },
+  "found": 105,
+  "of": 134,
+  "docs": 73,
+  "atlas": 32,
+  "gained": [
+   "lgb-13",
+   "mlf-18",
+   "skl-28",
+   "skl-31"
+  ],
+  "lost": [
+   "lgb-01",
+   "lgb-04",
+   "lgb-16",
+   "mlf-05",
+   "mlf-06",
+   "ser-03",
+   "ser-13",
+   "skl-01",
+   "skl-09",
+   "skl-35"
+  ],
+  "diff_ci": [
+   -0.097,
+   0.007
+  ],
+  "within_1000_words": 103,
+  "ms_per_question": 25.7
+ },
+ "top 3 pages": {
+  "how": {
+   "pages": 3
+  },
+  "found": 107,
+  "of": 134,
+  "docs": 75,
+  "atlas": 32,
+  "gained": [
+   "skl-28",
+   "skl-31"
+  ],
+  "lost": [
+   "lgb-04",
+   "lgb-16",
+   "mlf-05",
+   "mlf-06",
+   "ser-13",
+   "skl-35"
+  ],
+  "diff_ci": [
+   -0.075,
+   0.007
+  ],
+  "within_1000_words": 107,
+  "ms_per_question": 25.8
+ },
+ "top 5 pages": {
+  "how": {
+   "pages": 5
+  },
+  "found": 112,
+  "of": 134,
+  "docs": 80,
+  "atlas": 32,
+  "gained": [
+   "skl-28",
+   "skl-31"
+  ],
+  "lost": [
+   "lgb-04"
+  ],
+  "diff_ci": [
+   -0.015,
+   0.037
+  ],
+  "within_1000_words": 111,
+  "ms_per_question": 25.6
+ },
+ "MiniLM": {
+  "how": {
+   "reranker": "minilm"
+  },
+  "found": 102,
+  "of": 134,
+  "docs": 72,
+  "atlas": 30,
+  "gained": [
+   "lgb-13",
+   "skl-08",
+   "skl-28",
+   "skl-30",
+   "skl-31"
+  ],
+  "lost": [
+   "lgb-01",
+   "lgb-04",
+   "mlf-05",
+   "mlf-16",
+   "mlf-27",
+   "mlf-28",
+   "ser-03",
+   "ser-09",
+   "ser-15",
+   "ser-17",
+   "skl-33",
+   "skl-35",
+   "atl-05",
+   "atl-24"
+  ],
+  "diff_ci": [
+   -0.127,
+   -0.007
+  ],
+  "within_1000_words": 98,
+  "ms_per_question": 145.5
+ },
+ "BGE": {
+  "how": {
+   "reranker": "bge"
+  },
+  "found": 106,
+  "of": 134,
+  "docs": 76,
+  "atlas": 30,
+  "gained": [
+   "lgb-13",
+   "lgb-15",
+   "mlf-18",
+   "mlf-24",
+   "skl-08",
+   "skl-28",
+   "skl-30",
+   "skl-31"
+  ],
+  "lost": [
+   "lgb-01",
+   "lgb-03",
+   "lgb-04",
+   "mlf-05",
+   "mlf-16",
+   "mlf-27",
+   "ser-03",
+   "ser-15",
+   "skl-03",
+   "skl-18",
+   "skl-33",
+   "atl-04",
+   "atl-18"
+  ],
+  "diff_ci": [
+   -0.104,
+   0.03
+  ],
+  "within_1000_words": 101,
+  "ms_per_question": 733.8
+ },
+ "labels + tool x1.1": {
+  "how": {
+   "labels": true,
+   "tool": 1.1
+  },
+  "found": 116,
+  "of": 134,
+  "docs": 84,
+  "atlas": 32,
+  "gained": [
+   "lgb-08",
+   "lgb-13",
+   "mlf-24",
+   "skl-08",
+   "skl-26",
+   "skl-28",
+   "skl-30",
+   "atl-39"
+  ],
+  "lost": [
+   "lgb-16",
+   "skl-33",
+   "atl-38"
+  ],
+  "diff_ci": [
+   -0.007,
+   0.09
+  ],
+  "within_1000_words": 114,
+  "ms_per_question": 25.6
+ },
+ "labels + top 5 pages": {
+  "how": {
+   "labels": true,
+   "pages": 5
+  },
+  "found": 117,
+  "of": 134,
+  "docs": 84,
+  "atlas": 33,
+  "gained": [
+   "lgb-08",
+   "lgb-13",
+   "mlf-24",
+   "skl-08",
+   "skl-26",
+   "skl-28",
+   "skl-30",
+   "skl-31",
+   "atl-39"
+  ],
+  "lost": [
+   "lgb-04",
+   "lgb-16",
+   "skl-33"
+  ],
+  "diff_ci": [
+   0.0,
+   0.097
+  ],
+  "within_1000_words": 115,
+  "ms_per_question": 25.4
+ },
+ "tool x1.1 + top 5 pages": {
+  "how": {
+   "tool": 1.1,
+   "pages": 5
+  },
+  "found": 113,
+  "of": 134,
+  "docs": 81,
+  "atlas": 32,
+  "gained": [
+   "lgb-13",
+   "skl-28",
+   "skl-31"
+  ],
+  "lost": [
+   "lgb-04"
+  ],
+  "diff_ci": [
+   -0.015,
+   0.045
+  ],
+  "within_1000_words": 111,
+  "ms_per_question": 25.3
+ },
+ "labels + tool x1.1 + top 5 pages": {
+  "how": {
+   "labels": true,
+   "tool": 1.1,
+   "pages": 5
+  },
+  "found": 117,
+  "of": 134,
+  "docs": 84,
+  "atlas": 33,
+  "gained": [
+   "lgb-08",
+   "lgb-13",
+   "mlf-24",
+   "skl-08",
+   "skl-26",
+   "skl-28",
+   "skl-30",
+   "skl-31",
+   "atl-39"
+  ],
+  "lost": [
+   "lgb-04",
+   "lgb-16",
+   "skl-33"
+  ],
+  "diff_ci": [
+   0.0,
+   0.097
+  ],
+  "within_1000_words": 115,
+  "ms_per_question": 25.2
+ }
+}

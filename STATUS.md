@@ -54,7 +54,8 @@ Then on yaksh-patel.github.io: four posts, a one-sheet flow chart, interview que
 **Agreed order (owner, 2026-12-30):** 1. new test questions, 2. search fixes, 3. fine-tune the search (embedding) model, 4. follow-up questions in the chat
 page, 5. a fair test of the injection classifier. The plan for 1 and 2 is `evalset/SEARCH_PLAN.md`. **1 is done:** 180 questions, locked
 in `evalset/questions_new.jsonl` (checks: `evalset/new_question_checks/`). Don't run any search on them, or read them while working on search, before the
-one test in the plan. Next is Part 2, on the 134 old questions.
+one test in the plan. **Part 2 is done up to the choice** (`docrag.fixes`): tool, page and section names on each passage, 116 of 134 against 111. Next is
+the one test on the new questions, when the owner says so.
 After the one test, refresh `corpus/atlas.jsonl`: the owner fixed the attention divisor sentence in ML Atlas (2026-12-30). Not before, because it would
 change what search finds in the middle of the comparison.
 Scope from now on is the docs plus ML Atlas (owner's choice), and the headline numbers move to it. The new questions are checked by one Fable and one

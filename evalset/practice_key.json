@@ -1,0 +1,112 @@
+{
+ "atl-02": [
+  "pipeline-series/ds-pipeline-04-eda-preprocessing#cross-validation-variants"
+ ],
+ "ser-14": [
+  "pipeline-series/ds-pipeline-08-unsupervised#profile-and-name-the-groups"
+ ],
+ "ser-17": [
+  {
+   "sid": "ml-atlas/coding#cleaning-a-messy-table-in-an-order-that-works",
+   "replaces": "pipeline-series/ds-pipeline-03-raw-data#joins-that-go-wrong"
+  }
+ ],
+ "skl-15": [
+  "ml-atlas/linlog#what-to-do-about-uneven-error-variance",
+  "pipeline-series/ds-pipeline-06-regression#is-it-a-regression-problem"
+ ],
+ "skl-36": [
+  {
+   "sid": "ml-atlas/dtree#check-yourself",
+   "replaces": "scikit-learn/modules/permutation_importance#relation-to-impurity-based-importance-in-trees"
+  },
+  {
+   "sid": "ml-atlas/dtree#why-importances-favour-high-cardinality-features",
+   "replaces": "scikit-learn/modules/permutation_importance#relation-to-impurity-based-importance-in-trees"
+  },
+  {
+   "sid": "ml-atlas/explain#check-yourself",
+   "replaces": "scikit-learn/modules/permutation_importance#misleading-values-on-strongly-correlated-features"
+  },
+  {
+   "sid": "ml-atlas/explain#check-yourself",
+   "replaces": "scikit-learn/modules/permutation_importance#relation-to-impurity-based-importance-in-trees"
+  },
+  {
+   "sid": "ml-atlas/explain#feature-importance-three-kinds-and-a-trap-in-the-safe-one",
+   "replaces": "scikit-learn/modules/permutation_importance#misleading-values-on-strongly-correlated-features"
+  },
+  {
+   "sid": "ml-atlas/explain#feature-importance-three-kinds-and-a-trap-in-the-safe-one",
+   "replaces": "scikit-learn/modules/permutation_importance#relation-to-impurity-based-importance-in-trees"
+  }
+ ],
+ "ser-07": [
+  "ml-atlas/crossval#check-yourself",
+  "ml-atlas/crossval#nested-cv-the-honest-number-after-tuning",
+  "ml-atlas/hyperparam#mistakes-that-survive-code-review",
+  "ml-atlas/hyperparam#the-number-you-report-is-not-the-number-you-found"
+ ],
+ "skl-09": [
+  "ml-atlas/xgb#monotone-constraints-the-feature-that-passed-model-risk-review"
+ ],
+ "skl-24": [
+  "ml-atlas/dtree#check-yourself",
+  "ml-atlas/dtree#controlling-complexity-stop-early-or-grow-and-cut-back"
+ ],
+ "atl-30": [
+  "pipeline-series/ds-pipeline-07-classification#metrics-that-judge-the-ranking",
+  "scikit-learn/modules/model_evaluation#precision-recall-and-f-measures"
+ ],
+ "skl-28": [
+  "ml-atlas/compare#check-yourself",
+  "pipeline-series/ds-pipeline-02-framing-and-setup#four-feasibility-checks"
+ ],
+ "skl-08": [
+  "ml-atlas/crossval#which-splitter-and-why-the-default-is-often-wrong",
+  "pipeline-series/ds-pipeline-06-regression#is-the-winner-really-better"
+ ],
+ "ser-10": [
+  "ml-atlas/mlops#check-yourself",
+  "ml-atlas/mlops#in-code",
+  "ml-atlas/mlops#worked-a-drift-alarm-that-fires-before-any-label-arrives"
+ ],
+ "ser-05": [
+  "ml-atlas/imbalanced#handling-imbalanced-datasets",
+  "ml-atlas/imbalanced#in-code"
+ ],
+ "lgb-07": [
+  "ml-atlas/boosting#mistakes-that-survive-code-review",
+  "ml-atlas/imbalanced#check-yourself",
+  "ml-atlas/imbalanced#in-code",
+  "ml-atlas/imbalanced#top"
+ ],
+ "atl-16": [
+  "ml-atlas/crossval#in-code",
+  "ml-atlas/featureeng#check-yourself",
+  "ml-atlas/featureeng#feature-selection-and-the-leak-hiding-in-it",
+  "ml-atlas/featureeng#mistakes-that-survive-code-review",
+  "pipeline-series/ds-pipeline-05-features#selecting-outside-cross-validation"
+ ],
+ "skl-06": [
+  "ml-atlas/crossval#check-yourself",
+  "ml-atlas/crossval#which-splitter-and-why-the-default-is-often-wrong"
+ ],
+ "atl-38": [
+  "pipeline-series/ds-pipeline-05-features#lags-and-rolling-windows"
+ ],
+ "atl-03": [
+  {
+   "sid": "ml-atlas/imbalanced#check-yourself",
+   "replaces": "ml-atlas/imbalanced#the-threshold-is-derivable-not-searchable"
+  },
+  {
+   "sid": "ml-atlas/imbalanced#in-code",
+   "replaces": "ml-atlas/imbalanced#the-threshold-is-derivable-not-searchable"
+  },
+  {
+   "sid": "ml-atlas/imbalanced#top",
+   "replaces": "ml-atlas/imbalanced#the-threshold-is-derivable-not-searchable"
+  }
+ ]
+}

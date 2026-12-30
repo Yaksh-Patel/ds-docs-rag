@@ -83,3 +83,14 @@ Otherwise the search stays as it is. The result is published either way.
 - The best practice score is partly luck, so expect a smaller gain on the new questions.
 - Once scored, these questions are used up for judging search. Fine-tuning the search model comes next, with its own plan. Unless Part 2
   stopped early, it needs another new test set. Either way, the sections its test questions come from must stay out of its training data.
+
+## Choice, made on the practice questions before any search on the new ones (2026-12-31)
+
+- **Answer key:** 44 additions across 18 practice questions, each accepted by both Opus 5.6 and Fable 5.2 (`evalset/practice_key.json`). Opus read 1,221
+  unlisted sections after the single fixes. Fable read what Opus accepted, mixed with rejected ones. Both read the 28 more that the combinations found, and accepted none.
+- **Found in the top five, of 134:** current search 111, labels 116, named tool 112 (both strengths), top 5 pages 112, top 3 pages 107, top 2 pages 105, BGE 106,
+  MiniLM 102. Together: labels + named tool 116, labels + top 5 pages 117, named tool + top 5 pages 113, all three 117.
+- **Chosen: labels alone.** It is within 2 questions of the best and the simplest. It gains 8 and loses 3, a net 5, which only just meets
+  the minimum. The 95% interval of the gain is -1 to +9 points.
+- **Expect an unclear result.** If the true gain is the 3.7 points seen here, 150 questions would show it clearly only about a third of the time.
+- Results: `results/practice_search.json`, `results/practice_found.json`.
