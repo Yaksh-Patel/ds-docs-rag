@@ -38,6 +38,10 @@ the same passages, so none wins by sending more text.
 | Page first | Pages are ranked by their best three passages, then the five passages come from the top pages | top 2, 3 or 5 pages |
 | Reranker | A second model re-sorts the top 30 | MiniLM, BGE |
 
+- **Details, set before anything was scored** (`docrag.fixes`): the steps run in the table's order. A question that names several tools favours
+  them all. If the top pages hold fewer than five passages, the next best from other pages fill in. The reranker reads the 30 best passages left
+  after the earlier steps, with their labels if labels are on. Additions to the practice answer key are kept apart, in
+  `evalset/practice_key.json`, so the published scores don't change.
 - **Order:** each fix alone, then the best setting of each fix that gained, in pairs and all together. No other settings are added after seeing results.
 - **Not tried:** adding the passages on either side. In the docs-only results it would have fixed 1 of the 16 misses.
 - **Main score:** the right section is in the five passages sent. Found within 1,000 words, the earlier main score, is reported beside it.
