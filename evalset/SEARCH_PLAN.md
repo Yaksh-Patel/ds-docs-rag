@@ -54,6 +54,10 @@ the same passages, so none wins by sending more text.
 
 ## The one test
 
+**Changed on 2026-12-31, before any search on the new questions:** the test waits for the fine-tuned search model, so that one set of questions can judge
+both. It now compares up to three versions under a stricter rule: see [FINETUNE_PLAN.md](FINETUNE_PLAN.md). The original version is kept below.
+The headline numbers move with it.
+
 1. Write the choice at the end of this file and commit it.
 2. Run the baseline and the choice on the 150 new answerable questions. Complete the answer key blind, as above, then score once.
 3. Answer all 180 with the 9B model under both searches. Mark blind, mixed together. If the passages are the same, reuse the answer.
@@ -94,3 +98,6 @@ Otherwise the search stays as it is. The result is published either way.
   the minimum. The 95% interval of the gain is -1 to +9 points.
 - **Expect an unclear result.** If the true gain is the 3.7 points seen here, 150 questions would show it clearly only about a third of the time.
 - Results: `results/practice_search.json`, `results/practice_found.json`.
+
+**Then changed, by the owner's decision:** with a gain this small the test would probably be unclear and would use up the questions. It waits for the
+fine-tuned model ([FINETUNE_PLAN.md](FINETUNE_PLAN.md)). No search had been run on the new questions.

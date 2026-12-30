@@ -1,0 +1,84 @@
+# Fine-tuning the search model
+
+Written on 2026-12-31, before any training data was made and before any search on the 180 new questions. Follows [SEARCH_PLAN.md](SEARCH_PLAN.md).
+
+- **Goal:** teach the search model (`qwen3-embedding:0.6b`, Apache 2.0) that questions about symptoms belong with passages that use feature names.
+- **Starting point:** on the 134 practice questions, the current search finds 111 and names on passages finds 116.
+- **Cost:** none. Everything runs on the laptop (M2 Pro, 16 GB).
+
+## 1. Training data
+
+- **Passages:** 2,021 of the 3,404. A passage is left out if even one word of it comes from a section in the answer key of the new, practice or agent
+  questions. By source: ML Atlas 598, scikit-learn 557, MLflow 514, pipeline posts 319, LightGBM 33.
+- **Questions:** two a passage, one describing a symptom or goal without the feature's name, one more direct. About 4,000 before filtering.
+- **Writer:** the local `qwen3.5:9b`, not Claude. Claude models wrote the test questions, so training on Claude's questions could teach the model their
+  style and flatter the result.
+- **Filtering, by script:** drop questions that refer to the text ("in this section"), near copies of each other, and any that share most of their
+  words with a practice or new question.
+- **Quality check:** a Claude agent reads 100 at random. If more than 15 don't fit their passage, the writing prompt is fixed and all are rewritten.
+- **Tuning set:** the questions from 10% of the pages are kept out of training. They choose the settings, so the practice questions are used only once.
+
+## 2. Training
+
+- **Method:** LoRA, which trains a small add-on instead of the whole model, with `sentence-transformers`. Its authors
+  [report](https://www.sbert.net/examples/sentence_transformer/training/peft/README.html) only a small loss of quality against full training.
+- **Loss:** each question should score its own passage above the others in the batch (`CachedMultipleNegativesRankingLoss`, which fits larger batches in
+  memory by working more slowly). Qwen's [guide](https://github.com/QwenLM/Qwen3-Embedding/blob/main/docs/training/SWIFT.md) recommends the same kind of loss.
+- **Format:** as in the live search: the same instruction before each question, and names on each passage.
+- **Avoiding wrong lessons:** two passages from one page are never in the same batch, because both may be correct.
+- **Four versions, no more:** learning rate 2e-5 or 1e-4, each with and without one hard negative (a passage from the same page that doesn't overlap the
+  right one). Up to three passes; the best pass on the tuning set is kept. Qwen's example uses 6e-6, but for training the whole model.
+- **Timing trial first:** a few minutes, to measure memory and speed. If one version would take over 3 hours, the batch or the data is cut before the real runs.
+- **Sanity check:** the code must first be able to learn 32 pairs by heart. If it can't, something is broken.
+
+## 3. Choice, on the practice questions
+
+- The best version on the tuning set is scored once on the 134, with names on passages, in the same search as now (keywords and meaning combined).
+- New sections it finds are read blind by Opus and Fable, and added only if both agree, as before.
+- **It goes to the final test only if it finds at least 121 of 134,** 5 more than names alone. Otherwise the final test has two versions, not three.
+- It is scored as it would be used: merged, compressed like the current model, and run in Ollama. If Ollama can't load it, it runs in `sentence-transformers`,
+  and the plain model is run the same way as a check.
+
+## 4. The one test, on the 180 new questions
+
+This replaces "The one test" in SEARCH_PLAN.md. All versions run at the same time, on questions no search has seen.
+
+| Version | What it is |
+|---|---|
+| A | The current search |
+| B | Names on passages |
+| C | Names on passages and the fine-tuned model |
+
+1. Write the final choice of C here and commit it.
+2. Search the 150 answerable questions with all versions. Complete the answer key blind, then score once.
+3. Answer all 180 with the 9B model under each version. Mark blind, mixed together, reusing answers where the passages are the same.
+
+**Stricter rule, because two versions are compared with A.** More comparisons mean more chances to win by luck. So B and C each qualify only if:
+
+- the **97.5%** interval of the gain over A is above zero (95% if C has dropped out and only B is left);
+- good answers over all 180 fall by no more than 3 points;
+- it adds no more than one second to a question.
+
+**If both qualify,** C is used only if it finds at least 5 more of the 150 than B, since it means an extra model to download. If neither does, A stays.
+Every result is published.
+
+**What this test can see:** by simulation, a true gain of 10 points would show clearly 73% of the time under the stricter rule (82% under the old one),
+8 points 60%, and 4 points 27%.
+
+## 5. After the test, in this order
+
+These wait for the test. The list is also in STATUS.md.
+
+1. **New headline numbers** on the 180 questions, over the docs and ML Atlas and by source, with the search that is kept. Includes the 4B model, the 9B model
+   without documents, and the agent (about an hour of answers).
+2. **Defaults:** the chat page, terminal and MCP server search both sources, with the chosen version.
+3. **Refresh `corpus/atlas.jsonl`,** which still has the attention divisor sentence the owner has since fixed. The headline numbers come first, so they
+   describe the text that was tested.
+4. **README and site,** with the older docs-only results labelled as such.
+5. **If C wins,** ask the owner where to publish the model: people who clone the repo need to download it.
+
+## Limits
+
+- LightGBM has only 33 clean passages, so it gains least from training.
+- Test questions come from other sections, but often from the same pages. The result says how well this works on these documents, not on new ones.
+- The training questions are written by a small model and only sampled for quality.
