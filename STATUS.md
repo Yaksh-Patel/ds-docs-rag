@@ -56,10 +56,11 @@ page, 5. a fair test of the injection classifier. The plan for 1 and 2 is `evals
 in `evalset/questions_new.jsonl` (checks: `evalset/new_question_checks/`). Don't run any search on them, or read them while working on search, before the
 one test in the plan. **Part 2 is done up to the choice** (`docrag.fixes`): tool, page and section names on each passage, 116 of 134 against 111. The one
 test now waits for step 3, so the 180 questions can judge both. **Next: step 3,** plan in `evalset/FINETUNE_PLAN.md`, started 2026-12-31:
-- **Running:** the local 9B model writes the training questions to `data/train_questions_raw.jsonl`. If it stops, `python -m docrag.train_data write` carries on
-  (start Ollama first, with `OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_NUM_PARALLEL=2`). When finished: `python -m docrag.train_data filter`.
+- **Training questions: written** (2,021 passages; the 119 that the 12-word rule excludes are dropped by the filter). 3,709 kept: 3,347 train, 362 tuning.
 - **Quality check: passed** (2026-12-31), 6 of 100 don't fit, limit 15. Verdicts: `evalset/train_question_check.json`. The base model's weights are downloaded.
-- **Then:** `python -m docrag.finetune memorise`, then `time`, then the four `train` runs. That code has not been run with the model yet.
+- **Learning test passed** (32 of 32 in 20 steps). **Speed:** 88 min a version plain, 159 min hard, 8.7 GB. Stop Ollama before training.
+- **Training, started 2026-12-31 02:29,** `python -m docrag.finetune train LR plain|hard`, results in `results/finetune_*.json`. Tuning score (MRR@10), 0.611 untrained:
+  - 2e-5 plain: 0.730 (pass 3)
 
 
 **Don't forget, once step 3 has a model (owner asked, 2026-12-31):**
