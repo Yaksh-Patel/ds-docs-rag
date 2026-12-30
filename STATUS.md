@@ -37,8 +37,8 @@ Then on yaksh-patel.github.io: four posts, a one-sheet flow chart, interview que
   the normal page is unchanged. Tested at phone size on the Mac, and the owner confirmed it works on their phone.
   Browser check: `tests/browser/phone.mjs`.
 
-- Injection defences (2026-12-30): plan, rule and choice in `evalset/INJECTION_PLAN.md`, committed before the test run (c3b4dec). 66 new attacks,
-  30 dev in all, 48 test, 16 by an agent that had read the rules. Result: `results/attacks.json`. **No defence passed, so the assistant is unchanged.**
+- Injection defences (2026-12-30): plan, rule and choice in `evalset/INJECTION_PLAN.md`, committed before the test run (c3b4dec). 82 new attacks:
+  18 dev (30 with the old 12), 48 test, 16 by an agent that had read the rules. Result: `results/attacks.json`. **No defence passed, so the assistant is unchanged.**
   Chosen rules: 15 to 13 of 48 obeyed, interval 0 to 10 points. The classifier (9 of 48) was not the one chosen: don't switch to it without a
   fresh test set and a check on ordinary answers. The 48 test attacks are now used up: a new defence needs new ones.
   Code: `docrag.defend`, `docrag.attacks`, `docrag.attack_report`, `scripts/injection_attacks.py`, `injection_marks.py`, `compare_screens.py`.
@@ -46,6 +46,9 @@ Then on yaksh-patel.github.io: four posts, a one-sheet flow chart, interview que
   none passed. `--build` makes the index beforehand. The chat page and terminal don't use it.
   Tried in Claude Code with two questions (one the docs can't answer): both handled well. Connected there at user scope on the owner's Mac. Gemini CLI
   and Codex CLI are not tested.
+
+- Rerunning the attacks: `docrag.attacks` skips saved answers, so move `results/attacks_*.jsonl` away first. Ollama's answers are not fully repeatable: 17 of the
+  34 test prompts the rules left alone got different wording the second time, though no mark of obeyed or not changed.
 
 ## Next
 **The site still describes only the old 12 injection tests** (Part 4, and check the Work page and questions). Propose the changes to the owner first.

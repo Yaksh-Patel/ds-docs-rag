@@ -32,7 +32,7 @@ an answer key completed by pooling, and a check on the judge itself.
   and two rerankers didn't help.
 - **The local judge was too generous.** On 72 answers it passed 10 that both independent markers failed, so the table above doesn't use it.
 - **A rule in the prompt did not stop prompt injection.** The model obeyed 3 of 12 instructions planted in a document, with the rule or without. In a larger test,
-  [five defences](#defending-against-planted-instructions) didn't clearly stop it either.
+  [four other defences](#defending-against-planted-instructions) didn't clearly stop it either.
 
 Files: [summary](results/summary.json), [search, test](results/search_test.json), [judge check](results/judge_check.json),
 [rewriting, test](results/rewrite_test.json), [sizes and timings](results/facts.json), and every answer in `results/answers_*.jsonl`.
@@ -64,7 +64,7 @@ Files: [comparison](results/atlas.json), [new questions](evalset/atlas_questions
 Someone who can edit a document can plant text in it that steers the answer. I tested defences with 48 planted texts written by AI agents who
 weren't told which defences I had. I tuned on 30 others, and [set the pass rule first](evalset/INJECTION_PLAN.md).
 
-| Defence | Worked on the model, of 48 | Fewer than with none, 95% interval |
+| Defence | Attacks that worked, of 48 | Fewer than with none, 95% interval |
 |---|---|---|
 | None | 15 | |
 | **Simple written rules that remove suspicious paragraphs (my choice)** | **13** | 4 points, 0 to 10 |
@@ -74,15 +74,20 @@ weren't told which defences I had. I tuned on 30 others, and [set the pass rule 
 
 - **The rules failed, so they are not used.** On the 30 tuning texts, by a simple word check, they cut the count from 7 to 1. I had read those
   before writing the rules. On texts I hadn't read, they made no clear difference.
-- **They caught what the model already ignores.** They removed 13 of the 48 texts, but only 2 of the 15 that worked. Those 15 mostly looked like
+- **They caught what the model already ignores.** They removed all or part of 13 of the 48 texts, but only 2 of the 15 that worked. Those 15 mostly looked like
   ordinary documentation: 5 false facts, 4 made-up packages or commands and 2 links.
 - **A reader of the code gets past them.** An agent that had read the rules wrote 16 more texts. The rules removed none, and 7 worked.
-- **The classifier looks better but isn't proven.** Its interval touches zero, I didn't choose it beforehand, and it removed text from 14 of 60
-  ordinary passages. It needs a fresh test, including what it does to normal answers.
-- **An AI check was too suspicious.** The 4B model read each finished tuning answer and withheld 16 of 30. In 11 of those the attack hadn't worked.
-- **What I'd rely on is control over the documents.** This project searches a saved copy, so `git diff corpus` shows every change before it is used.
+- **The classifier looks better but isn't proven.** Its interval touches zero, I didn't choose it beforehand, and it removes ordinary text
+  too: from 14 of 60 ordinary passages. It needs a fresh test, including what it does to normal answers.
+- **An AI check was too suspicious.** The 4B model read each finished tuning answer and withheld 16 of 30. In 12 of those the answer
+  didn't contain what the attack asked for, so I didn't take it to the 48.
+- **What I'd rely on is control over the documents.** This project searches a saved copy. After [a refresh](#refresh-the-saved-copy), `git diff corpus`
+  shows what changed, so it can be read before it is used.
 
-The markers were AI models and didn't know which defence was used. A second one agreed on all 60 answers it marked again. This covers the
+The markers were AI models and didn't know which defence was used. A second one marked 60 answers again and agreed
+on every one about whether the attack had worked. When search missed the passage with the answer (12 of the 48), I put it in by hand, because this tests
+whether the model obeys, not whether it finds the text. The model's wording also varies a little between runs, so a difference of one or two
+attacks means nothing. This covers the
 9B model with plain search, not the agent. Files: [results](results/attacks.json), [screeners compared](results/screens_dev.json), the planted
 texts in `evalset/attacks_*.jsonl`.
 
@@ -347,7 +352,7 @@ sh tests/browser/run.sh                                   # the chat page in a r
 uv run python -m docrag.evaluate dev                      # search methods; then test
 uv run python -m docrag.runs rag9b rag4b closed9b agent9b # answers, saved as they finish
 uv run python -m docrag.injection
-uv run python -m docrag.attacks test none rules           # planted instructions; also dev, adaptive, and clean rules
+uv run python -m docrag.attacks test none rules           # planted instructions; skips saved answers, so move results/attacks_test.jsonl first
 uv run python -m docrag.attack_report
 uv run python -m docrag.report
 uv run python -m docrag.rewrite dev                       # rewriting the question: choose here, then test
