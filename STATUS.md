@@ -61,6 +61,7 @@ test now waits for step 3, so the 180 questions can judge both. **Next: step 3,*
 - **Learning test passed** (32 of 32 in 20 steps). **Speed:** 88 min a version plain, 159 min hard, 8.7 GB. Stop Ollama before training.
 - **Training, started 2026-12-31 02:29,** `python -m docrag.finetune train LR plain|hard`, results in `results/finetune_*.json`. Tuning score (MRR@10), 0.611 untrained:
   - 2e-5 plain: 0.730 (pass 3)
+  - 1e-4 plain: 0.759 (pass 3)
 
 
 **Don't forget, once step 3 has a model (owner asked, 2026-12-31):**
