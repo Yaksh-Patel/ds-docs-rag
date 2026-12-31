@@ -63,7 +63,7 @@ test now waits for step 3, so the 180 questions can judge both. **Next: step 3,*
   - 2e-5 plain: 0.730 (pass 3)
   - 1e-4 plain: 0.759 (pass 3)
   - 1e-4 hard: **0.782** (pass 3), best so far. Every version was still rising at pass 3, but the plan allows three passes.
-  - 2e-5 hard: **not run,** it would have started after the owner's 6:30 am limit. `caffeinate -i .venv/bin/python -m docrag.finetune train 2e-5 hard`, about 2 h 50 min.
+  - 2e-5 hard: 0.747 (pass 2)
 - **Then part 3 of the plan:** the best version, scored once on the 134 practice questions; at least 121 to reach the final test. Not started: no trained model has
   searched the practice or new questions.
 - **Plain-language pages are owed** once everything is finished: see "Closing the project" below.
