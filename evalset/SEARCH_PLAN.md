@@ -9,6 +9,31 @@ Written on 2026-12-30, before any new question was written or any of these fixes
   ML Atlas. With the docs alone it was 51 of 67, and in 8 of the 16 misses it had the right page but the wrong part of it.
 - **Why new questions:** the 83 test questions have been scored many times and their misses read closely, so they can't judge a new fix fairly.
 
+## Which questions are which
+
+Added on 2026-12-31, after the tests, to make the numbers easier to follow. The rules in this plan are unchanged. "The 83 test questions" are the first test, docs only. The "practice set", or "old answerable questions", is the 134 practice
+questions: its "100 about the docs" are 33 setting-up questions and 67 from the first test. **Counts of text, not questions:** 3,118 sections and 3,404 passages.
+In brackets: questions with an answer in the sources + questions without one. In plain words: [The whole project](../docs/project.md).
+
+| Group | How many | Used for |
+|---|---|---|
+| **New questions** | 180 (150 + 30) | the main result, once |
+| Practice questions | 134, all from the next three rows: the ones with an answer (33 + 67 + 34) | deciding whether a search change reaches the 180 |
+| The first test, docs only | 83 (67 + 16) | the earlier scores, kept apart |
+| Setting-up questions for the first test | 41 (33 + 8) | choosing the settings |
+| Questions about ML Atlas | 39 (34 + 5) | deciding whether to add ML Atlas |
+| Agent tasks | 14 (14 + 0) | comparing the agent with one plain search |
+| Planted texts, not questions | 48, and 30 for tuning, and 16 by a writer who had read the defence | testing the defences |
+| Training questions | 3,347, and 362 for tuning | fine-tuning the search model |
+
+**Who wrote them.** The local 9B model wrote the training questions. Claude wrote the other questions, and AI agents wrote the planted texts.
+
+**Where the 134 practice questions come from:** 33 setting-up questions + 67 from the first test + 34 about ML Atlas = 134. They are the
+ones in those three groups that have an answer. The other 29 have none, so there is no right section for a search to find.
+
+**What overlaps and what doesn't.** The 134 are the one group made of other groups' questions. The planted texts also borrow questions: 82 of the 94
+sit in passages that answer a setting-up or first-test question. The 180 new questions and the training questions are in no other group.
+
 ## Part 1: new test questions
 
 - **How many:** 180, of which 150 can be answered and 30 can't. By simulation, if a fix finds 10 points more, 60 questions would show it

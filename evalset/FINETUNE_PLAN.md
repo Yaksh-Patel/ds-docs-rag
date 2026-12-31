@@ -6,6 +6,31 @@ Written on 2026-12-31, before any training data was made and before any search o
 - **Starting point:** on the 134 practice questions, the current search finds 111 and names on passages finds 116.
 - **Cost:** none. Everything runs on the laptop (M2 Pro, 16 GB).
 
+## Which questions are which
+
+Added on 2026-12-31, after the tests, to make the numbers easier to follow. The rules in this plan are unchanged. "Tuning set" below is the 362 tuning questions, and "agent questions" are the agent tasks.
+**Counts of passages, not questions:** 3,404 (all), 2,021 (given to the 9B model, two questions each) and 1,902 (left after the 12-word rule).
+In brackets: questions with an answer in the sources + questions without one. In plain words: [Fine-tuning the search model](../docs/fine-tuning.md).
+
+| Group | How many | Used for |
+|---|---|---|
+| **New questions** | 180 (150 + 30) | the main result, once |
+| Practice questions | 134, all from the next three rows: the ones with an answer (33 + 67 + 34) | deciding whether a search change reaches the 180 |
+| The first test, docs only | 83 (67 + 16) | the earlier scores, kept apart |
+| Setting-up questions for the first test | 41 (33 + 8) | choosing the settings |
+| Questions about ML Atlas | 39 (34 + 5) | deciding whether to add ML Atlas |
+| Agent tasks | 14 (14 + 0) | comparing the agent with one plain search |
+| Planted texts, not questions | 48, and 30 for tuning, and 16 by a writer who had read the defence | testing the defences |
+| Training questions | 3,347, and 362 for tuning | fine-tuning the search model |
+
+**Who wrote them.** The local 9B model wrote the training questions. Claude wrote the other questions, and AI agents wrote the planted texts.
+
+**Where the 134 practice questions come from:** 33 setting-up questions + 67 from the first test + 34 about ML Atlas = 134. They are the
+ones in those three groups that have an answer. The other 29 have none, so there is no right section for a search to find.
+
+**What overlaps and what doesn't.** The 134 are the one group made of other groups' questions. The planted texts also borrow questions: 82 of the 94
+sit in passages that answer a setting-up or first-test question. The 180 new questions and the training questions are in no other group.
+
 ## 1. Training data
 
 - **Passages:** 1,902 of the 3,404. A passage is left out if even one word of it comes from a section in the answer key of the new, practice or agent

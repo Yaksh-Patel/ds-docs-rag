@@ -10,7 +10,7 @@ Then on yaksh-patel.github.io: four posts, a one-sheet flow chart, interview que
 - Corpus: 2,359 sections, about 390,000 words (scikit-learn 1.10, LightGBM 4.7, MLflow 3.19 docs, 13 pipeline posts).
   `corpus/sections.jsonl`, built by `docrag.corpus`. Section ids are fixed: the test questions refer to them.
 - 124 questions in `evalset/questions.jsonl` (41 dev, 83 test; 24 have no answer in the docs). Answer key completed by pooling
-  every method's results (1,884 candidates read by reviewers who couldn't see the method; 18 added, 15 questions corrected).
+  the results of seven search setups (three more were scored later; 1,884 candidates read by reviewers who couldn't see the method; 18 added, 15 questions corrected).
   Plus 14 agent tasks and 12 injection tests.
 - Search compared: `results/search_dev.json`, `results/search_test.json`. Chosen on dev: fixed 220-word chunks, hybrid, no reranker, k=5.
 
@@ -62,7 +62,7 @@ test now waits for step 3, so the 180 questions can judge both. **Next: step 3,*
 - **Training, started 2026-12-31 02:29,** `python -m docrag.finetune train LR plain|hard`, results in `results/finetune_*.json`. Tuning score (MRR@10), 0.611 untrained:
   - 2e-5 plain: 0.730 (pass 3)
   - 1e-4 plain: 0.759 (pass 3)
-  - 1e-4 hard: **0.782** (pass 3), best so far. Every version was still rising at pass 3, but the plan allows three passes.
+  - 1e-4 hard: **0.782** (pass 3), best so far. Three of the four were still rising at pass 3 (2e-5 hard was level: 0.7471, then 0.7466), but the plan allows three passes.
   - 2e-5 hard: 0.747 (pass 2)
 - **Part 3 done: the fine-tuned model is out.** 1e-4 hard found 113 of 134 practice questions; it needed 121, and names on passages alone finds 116. It is not
   faulty: by meaning alone it ranks the right section first for 85 questions against 69. Details at the end of FINETUNE_PLAN.md.
@@ -76,10 +76,9 @@ test now waits for step 3, so the 180 questions can judge both. **Next: step 3,*
 - **README and site results updated (2026-12-31).** Headline: 139 of 180. The 83-question scores stay, labelled "the first test, docs only". Never compare the two tests: questions and
   sources both changed. Site: Work page, a section in each of the four posts, three interview answers, one line in Resources 03. The posts' drawings and walk-throughs still use the first test.
 - **README redesign done (2026-12-31),** step 6 of "Closing the project": pictures in `docs/img/`, charts from `scripts/readme_charts.py`, details in `docs/`. The chat page has a new design too.
-  Steps 1 to 5 are still owed: the plain-language pages, the full group table, the site clarity pass and the
-  fresh-reader check. Part 3 has a short group table already.
+  Steps 1, 2 and 3 are done too: `docs/fine-tuning.md`, `docs/project.md` and the full group table, checked by a fresh reader and a number checker (step 5 for the repo).
+  Step 4, the site, is still open. Part 3 has a short group table already.
 - `docrag-embed` in Ollama (639 MB) is the packaged model. Not needed by anything.
-- **Plain-language pages are owed** once everything is finished: see "Closing the project" below.
 - **Only on this Mac, not in git:** the trained models (`index/finetune/`, about 28 MB each), by choice: none is used, so none is published (owner, 2026-12-31). The raw
   training questions are in the repo, and the filter rebuilds the rest from them. Times for every step: FINETUNE_PLAN.md, "How long everything took".
 
@@ -132,7 +131,7 @@ The table the owner found clear (question groups for the fine-tuning):
 | – can be answered from the docs | 150 | | testing the search |
 | – no answer in the docs | 30 | | with the 150, testing the full answers |
 
-Path: 3,347 to learn, 362 to pick the winner, 134 to see if it is good enough, 180 for the final verdict. No question is in two groups. Like studying from one
+Path: 3,347 to learn, 362 to pick the winner, 134 to see if it is good enough, 180 for the final verdict. No question is in two of these groups (the 134 were used in earlier tests). Like studying from one
 set of questions, then sitting a mock exam and a final exam with different ones. 2,021 is the number of passages given to the 9B model, two questions each.
 
 ## Backlog

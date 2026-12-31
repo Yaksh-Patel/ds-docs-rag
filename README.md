@@ -9,6 +9,8 @@
   <a href="#run-it-on-your-computer"><b>Run it</b></a> ·
   <a href="docs/results.md">All results</a> ·
   <a href="docs/testing.md">How it was tested</a> ·
+  <a href="docs/project.md">The whole project</a> ·
+  <a href="docs/fine-tuning.md">Fine-tuning</a> ·
   <a href="https://yaksh-patel.github.io/projects/ds-docs-rag/">Write-up</a>
 </p>
 
@@ -33,6 +35,9 @@ from those passages only. It cites them, and is told to say so when the docs don
 
 **The point of the project is the measuring:** 180 new test questions, used once after a first test on 83, an answer key
 completed by pooling (reading what every search method found), and a check on the judge itself.
+
+**New to this?** [The whole project](docs/project.md) tells it from start to finish in plain words.
+[Fine-tuning the search model](docs/fine-tuning.md) does the same for the training.
 
 **What it searches:** the scikit-learn 1.10, LightGBM 4.7 and MLflow 3.19 documentation, my
 [13-part data science pipeline series](https://yaksh-patel.github.io/blog/pipeline-sheet/), and
@@ -86,8 +91,9 @@ The full table, with the 150 and the 30 apart and the time per answer, is in [Al
 - **The agent is 11 points behind one plain search** (interval 3 to 18). It invented an answer more often when the
   sources had none.
 - **Two attempts to improve the search did not earn a place.** One added names to each passage. The other fine-tuned
-  the search model, which took about 11 hours on the laptop. [Trying to improve the search](docs/results.md#trying-to-improve-the-search).
-- **None of four defences clearly stopped planted instructions.**
+  the search model, which took about 11 hours on the laptop, about 9 of them training, and
+  was stopped by the practice questions, so it never ran on these 180. [Trying to improve the search](docs/results.md#trying-to-improve-the-search).
+- **None of four defences clearly stopped planted instructions.** These are orders that someone hides in a document to steer the answer.
   [Defending against planted instructions](docs/results.md#defending-against-planted-instructions).
 
 > [!IMPORTANT]
@@ -207,19 +213,23 @@ In brackets: questions with an answer in the sources + questions without one.
 | Group | How many | Used for |
 |---|---|---|
 | **New questions** | 180 (150 + 30) | the result above, once |
-| Practice questions | 134, all from the three groups below that have an answer | deciding whether a search change reaches the 180 |
+| Practice questions | 134, all from the next three rows: the ones with an answer (33 + 67 + 34) | deciding whether a search change reaches the 180 |
 | The first test, docs only | 83 (67 + 16) | the earlier scores, kept apart |
 | Setting-up questions for the first test | 41 (33 + 8) | choosing the settings |
 | Questions about ML Atlas | 39 (34 + 5) | deciding whether to add ML Atlas |
-| Planted texts | 48, and 30 for tuning | testing the defences |
+| Agent tasks | 14 (14 + 0) | comparing the agent with one plain search |
+| Planted texts, not questions | 48, and 30 for tuning, and 16 by a writer who had read the defence | testing the defences |
 | Training questions | 3,347, and 362 for tuning | fine-tuning the search model |
 
+How the groups overlap, and who wrote them: [The whole project](docs/project.md#3-the-questions).
 How each group was written and checked: [How it was tested](docs/testing.md#how-the-test-sets-were-made).
 
 ## Read more
 
 | Page | What is in it |
 |---|---|
+| [The whole project](docs/project.md) | Start here: the problem, the questions, every test and what came of it, in plain words |
+| [Fine-tuning the search model](docs/fine-tuning.md) | What was trained and why, the four versions, why the result isn't used, and how long it took |
 | [All results](docs/results.md) | Every table: the 180 new questions, the search attempts and fine-tuning, the first test, adding ML Atlas, planted instructions |
 | [Run it: the full guide](docs/install.md) | Each step, the phone, questions to try, model versions, problems and fixes |
 | [Use it from an AI app](docs/mcp.md) | Claude Code, Gemini CLI, Codex CLI |

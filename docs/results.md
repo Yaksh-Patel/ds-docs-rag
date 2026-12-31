@@ -11,16 +11,18 @@ On this page: [the 180 new questions](#results) · [trying to improve the search
 [planted instructions](#defending-against-planted-instructions)
 
 **Which questions are which.** The practice questions are earlier ones used again. The 180 new questions and the training questions are in no other group.
+How the groups overlap, and who wrote them: [the whole project](project.md#3-the-questions).
 In brackets: questions with an answer in the sources + questions without one.
 
 | Group | How many | Used for |
 |---|---|---|
 | **New questions** | 180 (150 + 30) | the main result, once |
-| Practice questions | 134, all from the three groups below that have an answer | deciding whether a search change reaches the 180 |
+| Practice questions | 134, all from the next three rows: the ones with an answer (33 + 67 + 34) | deciding whether a search change reaches the 180 |
 | The first test, docs only | 83 (67 + 16) | the earlier scores, kept apart |
 | Setting-up questions for the first test | 41 (33 + 8) | choosing the settings |
 | Questions about ML Atlas | 39 (34 + 5) | deciding whether to add ML Atlas |
-| Planted texts | 48, and 30 for tuning | testing the defences |
+| Agent tasks | 14 (14 + 0) | comparing the agent with one plain search |
+| Planted texts, not questions | 48, and 30 for tuning, and 16 by a writer who had read the defence | testing the defences |
 | Training questions | 3,347, and 362 for tuning | fine-tuning the search model |
 
 ## Results
@@ -80,7 +82,7 @@ Two more attempts, with ML Atlas included. Both had to pass 134 practice questio
   interval above zero, so the search stays as it was.
 - **The fine-tuning worked, but didn't help here.** By meaning alone, the trained model put the right section first for 85 of the 134 questions, up from 69. In the top five, mixed with the
   keyword results, that gain disappeared.
-- **It took about 11 hours on the laptop:** about 1.5 to write the training questions with the 9B model, 9 to train four versions, and under half an hour to test and package.
+- **It took about 11 hours on the laptop:** about 1.5 to write the training questions with the 9B model, 9 to train four versions, and under half an hour to test and package. The story in plain words: [Fine-tuning the search model](fine-tuning.md).
 
 | Version trained, on 3,347 questions | Time | Score on 362 tuning questions (untrained: 0.611) |
 |---|---|---|
