@@ -77,7 +77,7 @@ test now waits for step 3, so the 180 questions can judge both. **Next: step 3,*
   sources both changed. Site: Work page, a section in each of the four posts, three interview answers, one line in Resources 03. The posts' drawings and walk-throughs still use the first test.
 - **README redesign done (2026-12-31),** step 6 of "Closing the project": pictures in `docs/img/`, charts from `scripts/readme_charts.py`, details in `docs/`. The chat page has a new design too.
   Steps 1, 2 and 3 are done too: `docs/fine-tuning.md`, `docs/project.md` and the full group table, checked by a fresh reader and a number checker (step 5 for the repo).
-  Step 4, the site, is still open. Part 3 has a short group table already.
+  Step 4, the site, is done and live (2026-12-31, site commit 45a5f5c): Work page, four posts, one-sheet, questions and Resources 03. All six steps are finished.
 - `docrag-embed` in Ollama (639 MB) is the packaged model. Not needed by anything.
 - **Only on this Mac, not in git:** the trained models (`index/finetune/`, about 28 MB each), by choice: none is used, so none is published (owner, 2026-12-31). The raw
   training questions are in the repo, and the filter rebuilds the rest from them. Times for every step: FINETUNE_PLAN.md, "How long everything took".
