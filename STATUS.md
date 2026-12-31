@@ -75,8 +75,9 @@ test now waits for step 3, so the 180 questions can judge both. **Next: step 3,*
   divisor sentence changed. `scripts/fetch_docs.sh` still needs all the docs; for ML Atlas alone, call `corpus.build(raw, [from_atlas])`.
 - **README and site results updated (2026-12-31).** Headline: 139 of 180. The 83-question scores stay, labelled "the first test, docs only". Never compare the two tests: questions and
   sources both changed. Site: Work page, a section in each of the four posts, three interview answers, one line in Resources 03. The posts' drawings and walk-throughs still use the first test.
-- **Next (owner, 2026-12-31): the README redesign,** step 6 of "Closing the project". Steps 1 to 5 are still owed: the plain-language pages, the full group table, the site clarity pass and the
-  fresh-reader check. Part 3 has a short group table already. `docs/chat.png` is out of date (no Search choice, old intro).
+- **README redesign done (2026-12-31),** step 6 of "Closing the project": pictures in `docs/img/`, charts from `scripts/readme_charts.py`, details in `docs/`. The chat page has a new design too.
+  Steps 1 to 5 are still owed: the plain-language pages, the full group table, the site clarity pass and the
+  fresh-reader check. Part 3 has a short group table already.
 - `docrag-embed` in Ollama (639 MB) is the packaged model. Not needed by anything.
 - **Plain-language pages are owed** once everything is finished: see "Closing the project" below.
 - **Only on this Mac, not in git:** the trained models (`index/finetune/`, about 28 MB each), by choice: none is used, so none is published (owner, 2026-12-31). The raw
