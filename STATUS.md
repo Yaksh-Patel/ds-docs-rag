@@ -66,8 +66,7 @@ test now waits for step 3, so the 180 questions can judge both. **Next: step 3,*
   - 2e-5 hard: **not run,** it would have started after the owner's 6:30 am limit. `caffeinate -i .venv/bin/python -m docrag.finetune train 2e-5 hard`, about 2 h 50 min.
 - **Then part 3 of the plan:** the best version, scored once on the 134 practice questions; at least 121 to reach the final test. Not started: no trained model has
   searched the practice or new questions.
-- **Owed (owner asked, 2026-12-31):** a plain-language page, `docs/fine-tuning.md`, that anyone can follow: what was trained and why, which questions were used for what,
-  all four versions with their scores, what went wrong, and the result, also if the fine-tuned model loses. Write it after the practice score, finish it after the final test.
+- **Plain-language pages are owed** once everything is finished: see "Closing the project" below.
 - **Only on this Mac, not in git:** the trained models (`index/finetune/`, about 30 MB each) and the training questions (`data/`).
 
 
@@ -86,6 +85,36 @@ The site was updated on 2026-12-30 with the injection defences and the MCP serve
    the Work page, which all say that no person has.
 2. If any question, answer or mark changes: edit `evalset/questions.jsonl`, rerun `scripts/apply_marks.py`, `docrag.report` and `docrag.facts`, then
    the README, posts, sketches (`tools/gen_sketch_llm*.py` on the site), questions and Work page.
+
+## Closing the project: make it easy to follow
+Agreed with the owner on 2026-12-31. Start when all training and the final test are finished and the project is ready to close, not before.
+**The problem:** readers meet many numbers and can't tell which is which or where each comes from. **Keep the technical writing;** add to it and make it clearer.
+
+1. **`docs/fine-tuning.md`, in plain language:** what was trained and why, which questions were used for what, all four versions with their scores, what went wrong,
+   and the result, also if the fine-tuned model loses.
+2. **`docs/project.md`, the same for the whole project,** start to finish: the problem, the docs, the questions, search, answers and marking, ML Atlas, injection
+   tests, MCP server, search fixes, fine-tuning, what worked and what didn't. Link both pages from the top of the README.
+3. **The table of question groups (below), wherever the numbers appear:** README, both pages, FINETUNE_PLAN.md and SEARCH_PLAN.md. Extend it with the earlier groups: the
+   first 124 (41 dev, 83 test, 24 of them with no answer), the 39 ML Atlas ones, the 14 agent tasks and the injection attacks. Show how the 134 come from the first two.
+   Say when a number counts passages or sections, not questions.
+4. **The personal site (Yaksh-Patel.github.io), everywhere the project appears:** Work page, the four posts, the one-sheet, the interview questions and Resources 03.
+   Add the table where the detail calls for it. Give every number its unit, its group and what it is compared with, and use one name for each group everywhere.
+5. **Checks:** a fresh reader who hasn't seen the project says where they got lost; another agent checks every number against `results/`. Then phone and desktop.
+
+The table the owner found clear (question groups for the fine-tuning):
+
+| Group | How many | Written by | Used for |
+|---|---|---|---|
+| **1. Training questions** | 3,709 | the local 9B model | |
+| – to learn from | 3,347 | | training all four versions |
+| – tuning, kept out of training | 362 | | picking the best of the four |
+| **2. Practice questions** | 134 | Claude, earlier in the project | deciding if the best one reaches the final test (needs 121) |
+| **3. New questions** | 180 | Claude, on 30 December | the final test, once |
+| – can be answered from the docs | 150 | | testing the search |
+| – no answer in the docs | 30 | | with the 150, testing the full answers |
+
+Path: 3,347 to learn, 362 to pick the winner, 134 to see if it is good enough, 180 for the final verdict. No question is in two groups. Like studying from one
+set of questions, then sitting a mock exam and a final exam with different ones. 2,021 is the number of passages given to the 9B model, two questions each.
 
 ## Backlog
 None of these is started. Build one only when the owner asks.
