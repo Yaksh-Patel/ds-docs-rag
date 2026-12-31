@@ -157,7 +157,7 @@ goes wrong.
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/img/how-it-works-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/img/how-it-works-light.svg">
-    <img src="docs/img/how-it-works-light.svg" width="640" alt="Three steps. One, done once: the docs, the series and ML Atlas are cut into 3,404 short passages. Two, for every question: a keyword search and a meaning search both run, and the best five passages are kept. Three, for every question: qwen3.5:9b gets the question, the five passages and the rules, and writes an answer with its sources.">
+    <img src="docs/img/how-it-works-light.svg" width="640" alt="Three steps. One, done once: the docs, the series and ML Atlas are cut into 3,404 short passages, and qwen3-embedding:0.6b turns each into numbers. Two, for every question: a keyword search and a meaning search, which uses qwen3-embedding:0.6b again, both run, and the best five passages are kept. Three, for every question: qwen3.5:9b gets the question, the five passages and the rules, and writes an answer with its sources.">
   </picture>
 </p>
 

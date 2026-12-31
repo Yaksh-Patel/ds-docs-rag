@@ -18,7 +18,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
-from docrag import chunks, corpus
+from docrag import chunks, corpus, llm
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "img"
@@ -250,24 +250,27 @@ def how_it_works(d: Drawing) -> int:
         d.text(52, y + 28, name, MEDIUM, 650)
         d.text(WIDTH, y + 27, when, SMALL, fill="muted", anchor="end")
 
-    def box(x, y, w, *lines, main=False):
-        h = 22 + 30 * len(lines)
+    def box(x, y, w, *lines, main=False, tall=0):
+        h = 22 + 30 * max(len(lines), tall)
+        first = y + 33 + 15 * max(tall - len(lines), 0)
         d.rect(x - w / 2, y, w, h, "soft" if main else "none", "accent" if main else "grey", r=10)
         for i, line in enumerate(lines):
-            d.text(x, y + 33 + 30 * i, line, SMALL, 650 if main else 400, anchor="middle")
+            d.text(x, first + 30 * i, line, SMALL, 650 if main else 400, anchor="middle")
         return y + h
 
     step(2, 1, "Prepare the docs", "once")
     y = box(mid, 58, 420, "The docs, the series and ML Atlas")
     d.arrow(mid, y + 4, mid, y + 34)
     y = box(mid, y + 38, 420, f"{passages:,} short passages", main=True)
+    d.arrow(mid, y + 4, mid, y + 34)
+    y = box(mid, y + 38, 420, llm.EMBED, "turns each into numbers")
 
     step(y + 40, 2, "Search", "every question")
     y = box(mid, y + 96, 420, "Your question")
     for x in (left, right):
         d.arrow(mid, y + 4, x, y + 40)
-    low = box(left, y + 44, 290, "Keyword search")
-    box(right, y + 44, 290, "Meaning search")
+    low = box(left, y + 44, 290, "Keyword search", tall=2)
+    box(right, y + 44, 290, "Meaning search", llm.EMBED)
     for x in (left, right):
         d.arrow(x, low + 4, mid, low + 40)
     y = box(mid, low + 44, 420, "The best five passages", main=True)
