@@ -190,4 +190,6 @@ Good answers on the 180 new questions, all marked in the same blind round. "Diff
 - **The agent** loses mainly on the 30 questions with no answer in the docs, where it invents one more often. It searched 1.02 times a question on average, so
   it hardly used its freedom to search again. It also gets four passages a search, not five, so this compares two set-ups, not searching alone.
 - **Marking:** 664 answers by eight Opus agents, blind; the other 56 plainly refused and are scored by rule. No person has checked the questions or the marks.
+- **Text used:** ML Atlas as it was before one sentence in its attention topic was corrected, later the same day. To repeat the scoring exactly, use `corpus/atlas.jsonl`
+  from the commit that added these results.
 - Results: `results/headline.json`, `answers_new_*.jsonl`, `marked_new_*.jsonl`, `marked_final_A_again.jsonl`; marks: `evalset/headline_marks/`.

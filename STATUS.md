@@ -28,8 +28,8 @@ Then on yaksh-patel.github.io: four posts, a one-sheet flow chart, interview que
 - Chat page for the browser (2026-12-29): `python -m docrag.web`, one local server file and `page.html`, no new packages. The README's
   install steps were followed on a fresh clone. Browser checks: `sh tests/browser/run.sh`.
 - ML Atlas as an optional source (2026-12-29): `corpus/atlas.jsonl` (reader `docrag.atlas`, from ml-guide commit 5a316c4), its own index, "Docs + ML
-  Atlas" on the chat page, `--atlas` in the terminal, `settings.ATLAS = False`. Plan and rule: `evalset/ATLAS_PLAN.md`. Result: `results/atlas.json`.
-  39 new questions 7 to 33 good; 83 old ones 56 to 53 (-3.6 points, limit was 3), so it is off by default. Don't turn it on without a new test.
+  Atlas" on the chat page, `--atlas` in the terminal. Plan and rule: `evalset/ATLAS_PLAN.md`. Result: `results/atlas.json`.
+  39 new questions 7 to 33 good; 83 old ones 56 to 53 (-3.6 points, limit was 3), so it was off by default until 2026-12-31, when the owner chose to turn it on (see Next).
   A second blind marking gave the published docs-only answers 56 good, not 61: `results/marked_rag9b_again.jsonl`. The published marks are unchanged;
   the Work page and Part 3 say this. Marking: `scripts/atlas_marks.py`. Browser check: `tests/browser/atlas.mjs`.
 
@@ -70,7 +70,10 @@ test now waits for step 3, so the 180 questions can judge both. **Next: step 3,*
   139 of 180 against 135. Table at the end of FINETUNE_PLAN.md, numbers in `results/final.json`. The 180 questions are used up for judging search.
 - **The three comparisons are done (2026-12-31),** all marked in one blind round: 9B with the search 136 of 180, 4B 123, agent 116, 9B without documents 23. The headline
   score stays 139 (first marking). Table at the end of FINETUNE_PLAN.md, numbers in `results/headline.json`.
-- **Next: the rest of FINETUNE_PLAN.md, part 5:** the defaults (docs and ML Atlas together), the atlas refresh, the README and the site. Ask the owner before starting.
+- **Defaults and atlas refresh done (2026-12-31):** the chat page, terminal and MCP server search the docs and ML Atlas together (`settings.ATLAS = True`), by the owner's choice; the
+  README says it isn't a test result. "Docs only", `--no-atlas` and `include_ml_atlas=false` leave it out. `corpus/atlas.jsonl` is from ml-guide commit 6f42650: only the attention
+  divisor sentence changed. `scripts/fetch_docs.sh` still needs all the docs; for ML Atlas alone, call `corpus.build(raw, [from_atlas])`.
+- **Next: the README and site numbers** (FINETUNE_PLAN.md, part 5, item 4). The site still says ML Atlas is off by default, wherever it says so. Ask the owner before starting.
 - `docrag-embed` in Ollama (639 MB) is the packaged model. Not needed by anything.
 - **Plain-language pages are owed** once everything is finished: see "Closing the project" below.
 - **Only on this Mac, not in git:** the trained models (`index/finetune/`, about 28 MB each), by choice: none is used, so none is published (owner, 2026-12-31). The raw
@@ -79,10 +82,8 @@ test now waits for step 3, so the 180 questions can judge both. **Next: step 3,*
 
 **Don't forget, once step 3 has a model (owner asked, 2026-12-31):**
 - The final test now has two versions (the fine-tuned model dropped out), so it uses the **95% rule**, as the plan says.
-- The **new headline numbers** are done. Still owed: the defaults, the README and the site. Order: FINETUNE_PLAN.md, part 5.
+- The **new headline numbers** are done. The defaults are done too. Still owed: the README and the site. Order: FINETUNE_PLAN.md, part 5.
 
-After the one test, refresh `corpus/atlas.jsonl`: the owner fixed the attention divisor sentence in ML Atlas (2026-12-30). Not before, because it would
-change what search finds in the middle of the comparison.
 Scope from now on is the docs plus ML Atlas (owner's choice), and the headline numbers move to it. The new questions are checked by one Fable and one
 Opus agent, not by a person.
 

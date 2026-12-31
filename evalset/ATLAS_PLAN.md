@@ -14,3 +14,8 @@ Written on 2026-12-29, before any question was asked with ML Atlas in the search
 Changes before the new questions were answered: atl-15, atl-22 and atl-27 were dropped because they
 repeated atl-01, atl-08 and atl-13, which leaves 39 new questions. A reader checked
 the 16 unanswerable test questions against ML Atlas and found that it answers none of them (atlas_recheck.json), so the old key is unchanged.
+
+## Later change of the default (2026-12-31)
+
+ML Atlas is now searched by default. **This is the owner's choice, not a result of the test above,** which it missed by 0.6 points (3.6 lost, limit 3). The project's scope is
+now the docs and ML Atlas together, and the newer scores on 180 questions (FINETUNE_PLAN.md) were measured that way.

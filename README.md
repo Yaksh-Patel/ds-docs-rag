@@ -6,7 +6,7 @@ an answer key completed by pooling, and a check on the judge itself.
 
 **Docs:** the scikit-learn 1.10, LightGBM 4.7 and MLflow 3.19 documentation, plus my
 [13-part data science pipeline series](https://yaksh-patel.github.io/blog/pipeline-sheet/). 2,359 sections, about 390,000 words.
-[ML Atlas](https://yaksh-patel.github.io/ml-guide/), my guide to the ideas behind machine learning, can be [added as a fifth source](#adding-ml-atlas).
+[ML Atlas](https://yaksh-patel.github.io/ml-guide/), my guide to the ideas behind machine learning, is [searched with them](#adding-ml-atlas). The scores just below are for the docs without it.
 
 ## Results
 
@@ -39,7 +39,7 @@ Files: [summary](results/summary.json), [search, test](results/search_test.json)
 
 ### Adding ML Atlas
 
-ML Atlas is a separate, optional source: 64 topics, 759 sections, about 200,000 words. The scores above are for the docs without it.
+ML Atlas is a separate source that you can leave out: 64 topics, 759 sections, about 200,000 words. The scores above are for the docs without it.
 I tested the 9B model with and without it, on the 83 test questions and on 39 new ones written from ML Atlas.
 
 | Questions | Docs only, good | Docs + ML Atlas, good | Difference, 95% interval |
@@ -47,9 +47,10 @@ I tested the 9B model with and without it, on the 83 test questions and on 39 ne
 | 39 new, about ideas ML Atlas covers | 7 (18%) | **33 (85%)** | +67 points, 51 to 79 |
 | The 83 test questions, about the docs | **56 (67%)** | 53 (64%) | -4 points, -10 to +2 |
 
-- **It is off by default.** I had [set the rule first](evalset/ATLAS_PLAN.md): on only if it clearly helped the new questions and cost no more
+- **It missed the rule I had [set first](evalset/ATLAS_PLAN.md):** on by default only if it clearly helped the new questions and cost no more
   than 3 points on the old ones. It cost 3.6. The interval includes zero, so this may be chance.
-- **Turn it on for questions about ideas,** such as why a method behaves as it does. Leave it off for settings and library features.
+- **It is on by default anyway, since 2026-12-31. That is my choice, not a test result:** I want one assistant for both the tools and the ideas
+  behind them, and accept that small possible loss. For settings and library features you can still choose "Docs only".
 - **The new questions favour it,** because they were written from it and the docs often don't cover them. They show that its text is found and
   used, not that it is better than the docs.
 - **Marks vary.** 48 of the docs-only answers were marked again here, blind and by the same markers as the new ones. Five that were good in the
@@ -168,15 +169,13 @@ Or in the terminal:
 uv run python -m docrag.answer "How do I stop LightGBM from overfitting on a small dataset?"
 ```
 
-To search [ML Atlas](#adding-ml-atlas) as well, choose "Docs + ML Atlas" under the question box, or add `--atlas` in the terminal:
+Both search the docs and [ML Atlas](#adding-ml-atlas). To leave ML Atlas out, choose "Docs only" under the question box, or add `--no-atlas` in the terminal:
 
 ```sh
-uv run python -m docrag.answer --atlas "Why does a decision tree change so much when a few rows are removed?"
+uv run python -m docrag.answer --no-atlas "What is the default of num_leaves in LightGBM?"
 ```
 
-The first time, this adds about two minutes to index its text. It needs no extra model.
-
-The first question builds the search index, which took about four minutes on my laptop. After that, expect about 10 seconds an answer, and longer when the model
+The first question builds the search index, which took about six minutes on my laptop: four for the docs and two for ML Atlas. After that, expect about 10 seconds an answer, and longer when the model
 has to load. Each question stands alone: it doesn't remember the one before.
 
 ### Open it on your phone
@@ -217,8 +216,8 @@ uv sync --extra mcp
 .venv/bin/python -m docrag.mcp_server --build
 ```
 
-The last line builds the search index, which takes about four minutes, too long for some apps to wait. It is quick if you have already used the
-chat page. Add `--atlas` to include [ML Atlas](#adding-ml-atlas). Run it again if you update the docs.
+The last line builds the search index, which takes about six minutes, too long for some apps to wait. It is quick if you have already used the
+chat page. It includes [ML Atlas](#adding-ml-atlas), and the app can leave that out of a search. Run it again if you update the docs.
 
 **2. Connect your app.** Replace `/path/to/ds-docs-rag` with the full path to your copy (`pwd` prints it). On Windows, Python is at
 `.venv\Scripts\python.exe`. I tried Claude Code with two questions: it cited the right pages,
@@ -284,7 +283,7 @@ To check, compare `ollama list` with the IDs in step 4. `ollama show qwen3.5:9b`
 | The phone can't open the link | Check that both are on the same Wi-Fi (not a guest network) and any VPN is off, and allow Python if macOS asks about incoming connections. If the link shows the wrong address, give yours: `--phone 192.168.1.20` |
 | The phone shows `{}` or a blank page | The key is missing or old: open the newest link in full |
 | Very slow, or the computer struggles | `ollama pull qwen3.5:4b`, then pick it in the page's Model list. For the terminal, set `ANSWER` to it in `src/docrag/llm.py` |
-| An AI app says the search index isn't built | `.venv/bin/python -m docrag.mcp_server --build`, with `--atlas` for ML Atlas |
+| An AI app says the search index isn't built | `.venv/bin/python -m docrag.mcp_server --build` |
 | `uv: command not found` | Open a new terminal after installing it |
 
 To remove everything, delete the folder and run `ollama rm qwen3.5:9b qwen3-embedding:0.6b`.
@@ -340,7 +339,8 @@ the source's licence allows it.
 
 ### After a change
 
-The main results describe the original four sources, and [the ML Atlas comparison](#adding-ml-atlas) its text on 2026-12-29. After any real change, [rerun the tests](#rerun-the-tests), and add questions about
+The main results describe the original four sources, and [the ML Atlas comparison](#adding-ml-atlas) its text on 2026-12-29 (one sentence
+in its attention topic was corrected on 2026-12-31). After any real change, [rerun the tests](#rerun-the-tests), and add questions about
 the new text. The questions refer to section ids, so check those too if a page was renamed or removed. To go back to the original text, run
 `git checkout corpus`.
 

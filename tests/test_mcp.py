@@ -64,6 +64,19 @@ def test_search_refuses_empty_and_very_long_questions(found, q):
     assert failed and "question is" in text and not found
 
 
+def test_ml_atlas_is_searched_unless_left_out(monkeypatch):
+    class Says:
+        def __init__(self, title):
+            self.title = title
+
+        def search(self, q, **how):
+            return [CHUNK | {"title": self.title}]
+
+    monkeypatch.setattr(mcp_server, "_index", {True: Says("both"), False: Says("docs")})
+    assert call("search_docs", question="hi")[1]["passages"][0]["heading"] == "both"
+    assert call("search_docs", question="hi", include_ml_atlas=False)[1]["passages"][0]["heading"] == "docs"
+
+
 def test_read_section():
     failed, r = call("read_section", section_id=GOOD)
     s = next(s for s in corpus.load() if s["id"] == GOOD)
@@ -92,8 +105,8 @@ def test_a_missing_index_is_reported_not_built(monkeypatch, tmp_path):
     monkeypatch.setattr(search, "INDEX", tmp_path)
     monkeypatch.setattr(search.llm, "embed", lambda *_: pytest.fail("must not embed"))
     failed, text = call("search_docs", question="hi")
-    assert failed and "--build" in text and "--atlas" not in text
-    assert "--build --atlas" in call("search_docs", question="hi", include_ml_atlas=True)[1]
+    assert failed and "--build" in text
+    assert "--build" in call("search_docs", question="hi", include_ml_atlas=False)[1]
 
 
 def test_saved_looks_for_the_file_that_search_writes(monkeypatch, tmp_path):
@@ -112,7 +125,7 @@ def test_ollama_errors_are_short_and_say_what_to_do(monkeypatch):
         url = f"http://127.0.0.1:{s.getsockname()[1]}"
     ix = search.Index([CHUNK] * 60, "t")
     ix.vectors = np.ones((60, 2))
-    monkeypatch.setattr(mcp_server, "_index", {False: ix})
+    monkeypatch.setattr(mcp_server, "_index", {True: ix})
     monkeypatch.setattr(mcp_server.llm, "_client", httpx.Client(base_url=url))
     failed, text = call("search_docs", question="num_leaves")
     assert failed and "Ollama isn't running. Start it with: ollama serve" in text

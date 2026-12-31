@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SECTIONS = ROOT / "corpus" / "sections.jsonl"
-ATLAS = ROOT / "corpus" / "atlas.jsonl"  # optional: searched only when asked for
+ATLAS = ROOT / "corpus" / "atlas.jsonl"  # searched with the docs unless settings.ATLAS is off
 SKL, LGB, MLF = "1.10.0", "4.7.0", "3.19.0"
 MIN_WORDS = 12
 
