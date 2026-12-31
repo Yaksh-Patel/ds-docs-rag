@@ -101,6 +101,12 @@ Agreed with the owner on 2026-12-31. Start when all training and the final test 
    Add the table where the detail calls for it. Give every number its unit, its group and what it is compared with, and use one name for each group everywhere.
 5. **Checks:** a fresh reader who hasn't seen the project says where they got lost; another agent checks every number against `results/`. Then phone and desktop.
 
+6. **Last of all, a README that looks good** (owner, 2026-12-31), in the way popular repos do. Their examples, for the idea only, not to copy: XGBoost, and "freefall" by
+   walidboulanouar (new; find and read it first). Think of a clear header, a picture or short recording of the chat page, the main result as a chart, a quick start near the
+   top, and easy scanning. **Remove no content from the repo:** if the README should be short, move the detail to a page in `docs/` and link to it. Check it on
+   GitHub in light and dark mode, and on a phone.
+   Then remind the owner that they want the same for their other repos (listed in Claude's memory, `readme-refresh-all-repos`).
+
 The table the owner found clear (question groups for the fine-tuning):
 
 | Group | How many | Written by | Used for |
