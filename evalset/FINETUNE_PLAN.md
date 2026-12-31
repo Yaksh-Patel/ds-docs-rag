@@ -97,3 +97,6 @@ These wait for the test. The list is also in STATUS.md.
 - **Learning by heart:** the 32 pairs are deliberately mismatched, because the plain model could already match correct ones.
 - **Quality check, passed:** 6 of 100 questions don't fit their passage, all borderline (limit 15). Two Claude agents read 50 each. The sample was drawn from the
   472 questions that were ready then; passages are written in random order. Verdicts: `train_question_check.json`.
+- **How the chosen version is packaged** (`docrag.tuned`, written before the choice): a copy of the file Ollama uses for the current model, with only the 112 trained tables
+  replaced, compressed in the same way (Q8_0). Swapping in the untrained tables must give the current file back byte for byte. It is then checked on the tuning
+  questions, before the practice questions are searched.
