@@ -112,3 +112,14 @@ These wait for the test. The list is also in STATUS.md.
   against 111. But most of that gain is in order within the top five, which this score doesn't count, and mixing in the keyword results loses the rest.
 - **The final test has two versions, A and B,** so B needs the 95% interval, as section 4 says.
 - Results: `results/finetune_*.json`, `results/practice_tuned.json`, `results/practice_search.json`.
+
+## Final choice, written before any search on the 180 new questions (2026-12-31)
+
+- **C has dropped out.** The test compares A, the current search, with B, names on passages. Nothing else is tried on these questions.
+- **B replaces A only if all three hold:** the 95% interval of the gain in questions found (of 150, right section in the five passages) is above zero; good answers over
+  all 180 fall by no more than 3 points; it adds no more than one second to a question.
+- **Answer key:** where either version misses, unlisted sections in either one's five passages are read blind by one Opus and one Fable agent, and added only if both accept.
+  The locked question file isn't changed: additions go in `new_key.json`. **Then it is scored once.**
+- **Answers:** the 9B model, with the current prompt. Identical passages in the same order reuse the answer. **Marking:** Opus agents, blind, the rules in
+  `marks/RULES.md`, with both answers to a question marked by the same agent.
+- Code: `docrag.final`, tried out beforehand on the practice questions only (111 and 116, as before).
