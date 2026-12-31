@@ -4,75 +4,310 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f4f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1012" media="(prefers-color-scheme: dark)">
 <title>Ask the docs</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23007566'/%3E%3Cpath d='M12 9H9v14h3M20 9h3v14h-3' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23fff'/%3E%3C/svg%3E">
 <style>
-  :root { color-scheme: light dark; --bg: #f7f9fa; --card: #fff; --text: #12181b; --muted: #566268; --line: #d9e0e3; --accent: #00786a; --on: #fff; --soft: #e3f2ef; --warn: #8a4b00; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #0d1214; --card: #151c1f; --text: #e8edef; --muted: #9aa7ad; --line: #2a3438; --accent: #35d0ba; --on: #06211d; --soft: #12302c; --warn: #f0b45c; } }
+  :root {
+    color-scheme: light dark;
+    --bg: #f4f6f3; --card: #fff; --sunk: #eef1ee; --text: #131a1c; --muted: #526066; --line: #d8dfdb; --strong: #b9c4bf;
+    --accent: #007566; --on: #fff; --soft: #dcf0ec; --warn: #824600; --warn-soft: #fbefd9; --bad: #a12a20; --bad-soft: #fbe8e5;
+    --shadow: 0 1px 2px rgb(16 32 30 / .05), 0 8px 24px -12px rgb(16 32 30 / .16);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --foot-h: 150px;
+    --i-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M6 11l6-6 6 6'/%3E%3C/svg%3E");
+    --i-go: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");
+    --i-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+    --i-warn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4 2.8 20h18.4L12 4zM12 10v4.5M12 17.3v.2'/%3E%3C/svg%3E");
+    --i-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7.5V13M12 16.3v.2'/%3E%3C/svg%3E");
+    --i-stop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='6' y='6' width='12' height='12' rx='2.5'/%3E%3C/svg%3E");
+    --i-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    --i-out: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 5h5v5M19 5l-8 8M11 6H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-4'/%3E%3C/svg%3E");
+    --i-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='11' height='11' rx='2.5'/%3E%3Cpath d='M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15'/%3E%3C/svg%3E");
+    --i-again: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12a7.5 7.5 0 1 1 2.3 5.4M4 19v-4.5h4.5'/%3E%3C/svg%3E");
+    --i-none: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4.3-4.3M8.500 11h5'/%3E%3C/svg%3E");
+  }
+  @media (prefers-color-scheme: dark) { :root {
+    --bg: #0b1012; --card: #141b1e; --sunk: #0f1517; --text: #e8edef; --muted: #9eabb0; --line: #263136; --strong: #3a474d;
+    --accent: #3fd6c0; --on: #04211d; --soft: #12322d; --warn: #f0b45c; --warn-soft: #2a2010; --bad: #ff9d90; --bad-soft: #321a1a;
+    --shadow: 0 1px 0 rgb(255 255 255 / .03) inset, 0 12px 28px -16px rgb(0 0 0 / .7);
+  } }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, sans-serif; display: flex; flex-direction: column; min-height: 100dvh; }
+  html { scroll-padding: 16px 0 calc(var(--foot-h) + 12px); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; display: flex; flex-direction: column; min-height: 100dvh; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: 420px; z-index: -1; pointer-events: none;
+    background: radial-gradient(70% 100% at 50% -30%, color-mix(in srgb, var(--accent) 17%, transparent), transparent 75%); }
   main, .bar { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 18px; }
-  main { flex: 1; padding-top: 30px; padding-bottom: 24px; }
-  h1 { font-size: 24px; margin: 0 0 6px; }
-  .muted, .stage { color: var(--muted); }
-  .small { font-size: 14px; }
+  main { flex: 1; display: flex; flex-direction: column; padding-top: 34px; padding-bottom: 20px; }
+  body:not(.started) main { justify-content: center; padding-bottom: 5vh; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   button, select, textarea { font: inherit; color: inherit; }
-  button { cursor: pointer; }
+  button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .tries { display: grid; gap: 8px; margin: 18px 0; }
-  .tries button { text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  code { font-family: var(--mono); font-size: .88em; overflow-wrap: anywhere; }
+  :not(pre) > code { background: var(--sunk); border: 1px solid var(--line); border-radius: 6px; padding: .08em .36em; }
+  pre { background: var(--sunk); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 14px; line-height: 1.55; margin: 12px 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 14px; }
+
+  /* one shape for every drawn icon: the picture is a mask, the colour is the text colour */
+  .tries button::after, #send::after, .note::before, .caveat::before, .setup > p:first-child::before, .src summary::after, .src-body a::after,
+  .btn::before, .meta::before, .flag::before, .steps .done::before, .pick::after {
+    content: ""; flex: none; width: 1.15em; height: 1.15em; background-color: currentColor;
+    -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+
+  /* the top of the page */
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .brand svg { flex: none; width: 46px; height: 46px; border-radius: 13px; box-shadow: var(--shadow); }
+  h1 { font: 600 38px/1.1 var(--serif); letter-spacing: -.01em; margin: 0; }
+  .lede { margin: 0 0 12px; color: var(--muted); }
+  .covers { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; }
+  .covers li { display: inline-flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: 5px 13px 5px 11px; font-size: 14px; font-weight: 550; }
+  .covers li::before, .sh::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--lib, var(--muted)); }
+  .covers a { color: inherit; display: inline-block; padding: 6px 0; margin: -6px 0; }
+  .sh::before { margin-top: .42em; }
+  .covers .off { color: var(--muted); border-style: dashed; background: none; }
+  .covers .off a { text-decoration: line-through; }
+  .covers .off::before { background: none; box-shadow: inset 0 0 0 1.5px var(--muted); }
+  .covers i { font-style: normal; font-weight: 400; }
+  [data-lib="scikit-learn"] { --lib: #e8872b; } [data-lib="lightgbm"] { --lib: #4fa83d; } [data-lib="mlflow"] { --lib: #2f8fdd; }
+  [data-lib="pipeline-series"] { --lib: #a56ee8; } [data-lib="ml-atlas"] { --lib: #12a594; }
+  .caveat { display: flex; gap: 10px; margin: 0; padding: 11px 14px; border-radius: 12px; background: var(--warn-soft); color: var(--warn); font-size: 14.5px; line-height: 1.5; --i: var(--i-warn); }
+  .caveat::before { margin-top: .15em; }
+  .caveat span { color: var(--text); }
+
+  .tries-h { margin: 26px 0 10px; font-size: 13px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .tries { display: grid; gap: 10px; }
+  .tries button { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 52px; text-align: left; line-height: 1.4; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; box-shadow: var(--shadow); --i: var(--i-go); transition: border-color .15s, transform .15s, box-shadow .15s; }
+  .tries button::after { color: var(--accent); transition: transform .2s; }
   .tries button:hover { border-color: var(--accent); }
-  .setup { border: 1px solid var(--warn); border-radius: 10px; padding: 12px 16px; margin: 18px 0; }
-  pre { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-size: 14px; }
-  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em; overflow-wrap: anywhere; }
-  .q { font-weight: 600; margin: 30px 0 10px; overflow-wrap: anywhere; }
-  .a { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px 18px 14px; overflow-wrap: anywhere; }
-  .a ul { padding-left: 20px; }
-  .cite { color: var(--accent); text-decoration: none; font-size: .85em; font-weight: 600; }
-  .note { color: var(--warn); font-size: 14px; }
-  .src { border-top: 1px solid var(--line); padding: 8px 0; font-size: 14px; }
-  .src summary { cursor: pointer; }
-  .src.used summary { font-weight: 600; }
-  .src pre { white-space: pre-wrap; max-height: 260px; overflow-y: auto; }
-  .src a, main > p a { color: var(--accent); }
-  .tag { background: var(--soft); color: var(--accent); border-radius: 99px; padding: 1px 8px; font-size: 12px; margin-left: 6px; font-weight: 600; }
-  footer { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 12px 0 14px; }
-  form { display: flex; gap: 10px; align-items: flex-end; }
-  textarea { flex: 1; min-width: 0; resize: none; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; max-height: 180px; }
-  #send { background: var(--accent); color: var(--on); border: 0; border-radius: 10px; padding: 11px 18px; font-weight: 600; }
-  .opts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; margin-top: 8px; }
-  select { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; }
+  .tries button:hover::after { transform: translateX(4px); }
+  .tries button:active { transform: scale(.985); }
+
+  .setup { border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--line)); background: var(--warn-soft); border-radius: 14px; padding: 14px 16px; margin: 18px 0 0; }
+  .setup > p:first-child { display: flex; gap: 10px; align-items: center; margin: 0; font-weight: 600; color: var(--warn); --i: var(--i-alert); }
+  .setup pre { background: var(--card); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .setup .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .setup .row span { font-size: 14px; color: var(--muted); }
+
+  .btn { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 6px 13px; border-radius: 10px; border: 1px solid var(--strong); background: var(--card); font-size: 14px; font-weight: 600; white-space: nowrap; transition: border-color .15s, transform .1s; }
+  .btn:hover { border-color: var(--accent); }
+  .btn:active { transform: scale(.96); }
+  .btn.copy { --i: var(--i-copy); } .btn.again { --i: var(--i-again); } .btn.check { --i: var(--i-again); } .btn.yes { --i: var(--i-check); color: var(--accent); }
+
+  /* a question and its answer */
+  .turn { padding-top: 6px; scroll-margin-top: 14px; }
+  .turn:last-child { min-height: calc(100dvh - var(--foot-h) - 20px); }
+  .turn + .turn { margin-top: 44px; }
+  #log:not(:empty) { margin-top: 34px; }
+  .q { font: 600 23px/1.3 var(--serif); margin: 0 0 14px; padding-left: 14px; border-left: 3px solid var(--accent); overflow-wrap: anywhere; }
+  .a { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; overflow-wrap: anywhere; box-shadow: var(--shadow); }
+  .body:empty { display: none; }
+  .body > :first-child { margin-top: 0; }
+  .body p { margin: 12px 0; }
+  .body ul { margin: 12px 0; padding-left: 22px; }
+  .body li { margin: 6px 0; padding-left: 2px; }
+  .body li::marker { color: var(--accent); }
+  .code { position: relative; }
+  .code .btn { position: absolute; top: 7px; right: 7px; min-height: 32px; padding: 3px 9px; font-size: 13px; }
+  .code pre { padding-top: 44px; }
+  .live .body > p:last-child::after, .live .body > ul:last-child > li:last-child::after { content: ""; display: inline-block; width: 8px; height: 1.05em; margin-left: 3px; vertical-align: -.18em; border-radius: 2px; background: var(--accent); }
+  .cite { position: relative; margin: 0 1px; padding: 3px 7px; border-radius: 7px; background: var(--soft); color: var(--accent); font-size: 13px; font-weight: 700; text-decoration: none; vertical-align: .06em; font-variant-numeric: tabular-nums; transition: background-color .15s, color .15s; }
+  .cite::after { content: ""; position: absolute; inset: -9px -6px; }
+  .cite:hover, .cite:focus-visible { background: var(--accent); color: var(--on); }
+  .flag { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 4px; padding: 3px 11px 3px 9px; border-radius: 99px; background: var(--sunk); border: 1px solid var(--line); color: var(--muted); font-size: 13.5px; font-weight: 600; --i: var(--i-none); }
+  .body .flag { margin: 0 0 2px; }
+
+  .note { display: flex; gap: 9px; margin: 14px 0 0; padding: 10px 13px; border-radius: 11px; background: var(--warn-soft); color: var(--warn); font-size: 14.5px; line-height: 1.5; --i: var(--i-warn); }
+  .note::before { margin-top: .16em; }
+  .note.bad { background: var(--bad-soft); color: var(--bad); --i: var(--i-alert); }
+  .note.quiet { background: var(--sunk); color: var(--muted); --i: var(--i-stop); }
+
+  .prog { margin-top: 2px; }
+  .body:not(:empty) + .prog { margin-top: 14px; }
+  .steps { list-style: none; display: flex; align-items: center; gap: 10px; margin: 0 0 10px; padding: 0; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .steps li { display: flex; align-items: center; gap: 8px; }
+  .steps li::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--strong); }
+  .steps li:not(:last-child) { flex: 1; }
+  .steps li:not(:last-child)::after { content: ""; flex: 1; min-width: 12px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent) 50%, var(--strong) 50%) 100% 0 / 200% 100%; transition: background-position .5s ease; }
+  .steps .on { color: var(--text); }
+  .steps .on::before { box-shadow: inset 0 0 0 5px var(--accent); }
+  .steps .done { color: var(--accent); --i: var(--i-check); }
+  .steps li.done::before { box-shadow: none; border-radius: 0; width: 18px; height: 18px; }
+  .steps .done::after { background-position: 0 0 !important; }
+  .line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .stage { flex: 1 1 200px; margin: 0; color: var(--muted); font-size: 14.5px; }
+  .line .note { margin: 0; flex: 1 1 200px; }
+  .timer { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .meta { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; --i: var(--i-check); }
+  .meta::before { color: var(--accent); }
+  .wait { display: grid; gap: 10px; margin: 16px 0 4px; }
+  .wait i { height: 12px; border-radius: 6px; background: var(--line); }
+  .wait i:nth-child(1) { width: 92%; } .wait i:nth-child(2) { width: 76%; } .wait i:nth-child(3) { width: 48%; }
+
+  /* what the search found */
+  .srcs-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 18px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .srcs-h p { margin: 0; }
+  .srcs-h span { font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 14px; }
+  .src { border: 1px solid var(--line); border-radius: 12px; margin-top: 8px; font-size: 14.5px; background: var(--card); transition: border-color .2s, box-shadow .2s, background-color .2s; }
+  .src summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 4px 12px; min-height: 54px; padding: 8px 12px; cursor: pointer; list-style: none; border-radius: 11px; --i: var(--i-down); }
+  .src summary::-webkit-details-marker { display: none; }
+  .src summary::after { grid-column: 4; grid-row: 1 / span 2; color: var(--muted); transition: transform .2s; }
+  .src summary > :nth-child(1) { grid-row: 1 / span 2; } .src summary > :nth-child(2) { grid-column: 2; grid-row: 1 / span 2; }
+  .src[open] summary::after { transform: rotate(180deg); }
+  .num { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: var(--sunk); box-shadow: inset 0 0 0 1px var(--strong); color: var(--muted); font-weight: 700; font-size: 13.5px; font-variant-numeric: tabular-nums; transition: background-color .3s, color .3s; }
+  .st { display: block; font-weight: 550; line-height: 1.45; }
+  .st code { font-weight: 400; }
+  .sh { display: flex; align-items: flex-start; gap: 7px; color: var(--muted); font-size: 13px; line-height: 1.4; margin-top: 2px; overflow-wrap: anywhere; }
+  .src.used .num { background: var(--accent); color: var(--on); box-shadow: none; }
+  .src.used .st { font-weight: 650; }
+  .tag { grid-column: 3; grid-row: 1 / span 2; background: var(--soft); color: var(--accent); border-radius: 99px; padding: 2px 9px; font-size: 12px; font-weight: 700; }
+  .src:hover, .src.peek, .src[open] { border-color: var(--strong); }
+  .src.peek { border-color: var(--accent); background: color-mix(in srgb, var(--soft) 45%, var(--card)); }
+  .src-body { padding: 0 12px 12px; }
+  .src-body p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 0 8px; }
+  .src-body a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; font-weight: 600; --i: var(--i-out); }
+  .src-body a::after { width: 1em; height: 1em; }
+  .src pre { margin: 0; white-space: pre-wrap; max-height: 280px; overflow-y: auto; font: 14px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; }
+
+  /* the question box */
+  footer { position: sticky; bottom: 0; z-index: 2; padding: 22px 0 12px; background: linear-gradient(to bottom, transparent, var(--bg) 22px); }
+  form { display: flex; gap: 8px; align-items: flex-end; background: var(--card); border: 1px solid var(--strong); border-radius: 18px; padding: 7px 7px 7px 6px; box-shadow: var(--shadow); transition: border-color .15s, box-shadow .15s; }
+  textarea { flex: 1; min-width: 0; resize: none; background: none; border: 0; border-radius: 12px; padding: 9px 10px; max-height: 180px; line-height: 1.5; }
+  textarea::placeholder { color: var(--muted); opacity: 1; }
+  @supports selector(:has(a)) {
+    textarea:focus-visible { outline: none; }
+    form:has(textarea:focus-visible) { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent), var(--shadow); }
+  }
+  #send { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 84px; height: 44px; padding: 0 16px 0 18px; border: 0; border-radius: 13px; background: var(--accent); color: var(--on); font-weight: 650; --i: var(--i-arrow); transition: background-color .2s, color .2s, transform .1s, opacity .2s; }
+  #send:active { transform: scale(.95); }
+  #send.empty { opacity: .6; }
+  #send.busy { background: var(--text); color: var(--bg); --i: var(--i-stop); }
+  .opts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 9px; font-size: 14px; color: var(--muted); }
+  .pick { position: relative; display: inline-flex; align-items: center; --i: var(--i-down); }
+  .pick > span { position: absolute; left: 12px; pointer-events: none; }
+  .pick::after { position: absolute; right: 9px; width: 14px; height: 14px; pointer-events: none; }
+  select { -webkit-appearance: none; appearance: none; min-height: 38px; background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: 4px 30px 4px var(--pad, 12px); font-size: 14px; font-weight: 600; color: var(--text); cursor: pointer; max-width: 100%; text-overflow: ellipsis; transition: border-color .15s; }
+  select:hover { border-color: var(--accent); }
+  #where { --pad: 64px; } #model { --pad: 60px; }
+  #where-runs { margin-left: auto; font-size: 13.5px; }
+
+  @media (max-width: 560px) {
+    main { padding-top: 22px; }
+    h1 { font-size: 31px; }
+    .brand svg { width: 40px; height: 40px; border-radius: 11px; }
+    .q { font-size: 21px; }
+    .a { padding: 16px 15px; border-radius: 14px; }
+    .turn + .turn { margin-top: 36px; }
+    footer { padding-bottom: 10px; }
+    .pick { flex: 1 1 0; min-width: 0; }
+    .pick > span { clip-path: inset(50%); }
+    #where, #model { width: 100%; --pad: 14px; }
+    .covers { gap: 6px; } .covers li { font-size: 13.5px; padding: 4px 11px 4px 9px; }
+    .covers li:not(.off) i { display: none; }
+    .src summary > :nth-child(2) { grid-row: 1; } .tag { grid-column: 2; grid-row: 2; justify-self: start; }
+    .src summary { padding: 10px 10px 10px 12px; }
+    #where-runs { flex: 1 0 100%; margin: 0; text-align: center; font-size: 13px; }
+  }
+  @media (pointer: coarse) {
+    select { font-size: 16px; min-height: 42px; }
+    .btn { min-height: 42px; } .code .btn { min-height: 38px; }
+    .src-body a { min-height: 42px; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+    @keyframes pop { 50% { transform: scale(1.25); } }
+    @keyframes pulse { from { outline-color: color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 0; } to { outline-color: transparent; outline-offset: 7px; } }
+    @keyframes sheen { to { background-position: -200% 0; } }
+    @keyframes blink { 50% { opacity: .15; } }
+    @keyframes flash { from { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 55%, transparent); background: var(--soft); } }
+    @keyframes nudge { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+    .brand, .lede, .covers li, .caveat, .tries-h, .tries button { animation: rise .5s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--n, 0) * 55ms); }
+    .lede { --n: 1; } .covers li { --n: 2; } .covers li:nth-child(2) { --n: 3; } .covers li:nth-child(3) { --n: 4; } .covers li:nth-child(4) { --n: 5; } .covers li:nth-child(5) { --n: 6; }
+    .caveat { --n: 6; } .tries-h { --n: 7; } .tries button { --n: 8; } .tries button:nth-child(2) { --n: 9; } .tries button:nth-child(3) { --n: 10; }
+    .tries button:hover { transform: translateY(-2px); }
+    .turn, .setup:not([hidden]) { animation: rise .45s cubic-bezier(.2, .7, .2, 1) backwards; }
+    .src { animation: rise .4s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--k, 0) * 70ms); }
+    .src.flash { animation: flash 1.3s ease-out; }
+    .src[open] .src-body, .note, .flag, .line .btn { animation: rise .3s ease-out backwards; }
+    .steps .on::before { outline: 2px solid transparent; animation: pulse 1.3s ease-out infinite; }
+    .steps li.done::before { animation: pop .35s ease-out; }
+    .wait i { background: linear-gradient(90deg, var(--line) 30%, var(--strong) 50%, var(--line) 70%) 0 0 / 200% 100%; animation: sheen 1.5s linear infinite; }
+    .live .body > p:last-child::after, .live .body > ul:last-child > li:last-child::after { animation: blink 1s steps(2, jump-none) infinite; }
+    .src.used .num, .tag { animation: pop .4s ease-out; }
+    .setup.nudge { animation: nudge .3s ease-in-out; }
+  }
 </style>
 </head>
 <body>
 <main>
-  <h1>Ask the docs</h1>
-  <p class="muted">Answers come from the scikit-learn 1.10, LightGBM 4.7 and MLflow 3.19 docs, a data science pipeline series and <a href="https://yaksh-patel.github.io/ml-guide/">ML Atlas</a>, a guide to the ideas behind machine learning, with sources. If they don't have the answer, it should say so. It can still be wrong, so open the source before you rely on it.</p>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent)"/><path d="M12 9H9v14h3M20 9h3v14h-3" fill="none" stroke="var(--on)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.4" fill="var(--on)"/></svg>
+      <h1>Ask the docs</h1>
+    </div>
+    <p class="lede">Answers come from these docs, and each one points to the passage it used.</p>
+    <ul class="covers" aria-label="What it searches">
+      <li data-lib="scikit-learn">scikit-learn 1.10</li>
+      <li data-lib="lightgbm">LightGBM 4.7</li>
+      <li data-lib="mlflow">MLflow 3.19</li>
+      <li data-lib="pipeline-series">Data science pipeline series</li>
+      <li data-lib="ml-atlas" id="cover-atlas"><span><a href="https://yaksh-patel.github.io/ml-guide/" target="_blank" rel="noopener">ML Atlas</a><i>, the ideas behind machine learning</i></span></li>
+    </ul>
+    <p class="caveat"><span>If the docs don't have the answer, it should say so. It can still be wrong, so open the source before you rely on it.</span></p>
+  </header>
   <div class="setup" id="setup" hidden></div>
-  <div class="tries" id="tries">
-    <button type="button">How do I stop LightGBM from overfitting on a small dataset?</button>
-    <button type="button">Why did my ROC AUC move after I calibrated the model?</button>
-    <button type="button">How do I resume a crashed Optuna study?</button>
+  <div id="tries-wrap">
+    <p class="tries-h" id="tries-h">Try one</p>
+    <div class="tries" id="tries" role="group" aria-labelledby="tries-h">
+      <button type="button">How do I stop LightGBM from overfitting on a small dataset?</button>
+      <button type="button">Why did my ROC AUC move after I calibrated the model?</button>
+      <button type="button">How do I resume a crashed Optuna study?</button>
+    </div>
   </div>
   <div id="log"></div>
+  <p class="sr" id="say" role="status"></p>
 </main>
 <footer><div class="bar">
   <form id="form">
-    <textarea id="q" rows="1" maxlength="2000" placeholder="Ask a question" aria-label="Your question"></textarea>
-    <button id="send">Ask</button>
+    <textarea id="q" rows="1" maxlength="2000" placeholder="Ask a question" aria-label="Your question" enterkeyhint="send"></textarea>
+    <button id="send" class="empty">Ask</button>
   </form>
-  <div class="opts small muted">
+  <div class="opts">
+    <label class="pick"><span>Search</span><select id="where"><option value="atlas">Docs + ML Atlas</option><option value="docs">Docs only</option></select></label>
+    <label class="pick"><span>Model</span><select id="model"><option value="">loading</option></select></label>
     <span id="where-runs">Runs on this computer. Each question stands alone.</span>
-    <label>Search <select id="where"><option value="atlas">Docs + ML Atlas</option><option value="docs">Docs only</option></select></label>
-    <label>Model <select id="model"><option value="">loading</option></select></label>
   </div>
 </div></footer>
 <script>
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const key = new URLSearchParams(location.search).get('key') || '';  // only in the phone link
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const scrollTo = (node, block) => node.scrollIntoView({ block, behavior: calm.matches ? 'auto' : 'smooth' });
+const say = (t) => { $('say').textContent = ''; setTimeout(() => { $('say').textContent = t; }, 60); };  // for screen readers
 let running = null, n = 0;
+
+/* A Copy button, only where the browser allows copying (not over plain http on the phone link). */
+function copier(text) {
+  if (!navigator.clipboard || !isSecureContext) return null;
+  const b = el('button', 'btn copy', 'Copy'); b.type = 'button';
+  b.onclick = async () => {
+    try { await navigator.clipboard.writeText(text()); b.textContent = 'Copied'; b.className = 'btn yes'; say('Copied'); } catch { b.textContent = 'Couldn\'t copy'; }
+    setTimeout(() => { b.textContent = 'Copy'; b.className = 'btn copy'; }, 1600);
+  };
+  return b;
+}
+function show(sid) {  // open a source, bring it into view and mark it for a moment
+  const d = $(sid); d.open = true; d.firstChild.focus({ preventScroll: true }); scrollTo(d, 'nearest');
+  d.classList.remove('flash'); void d.offsetWidth; d.classList.add('flash');
+}
+const peek = (a, on) => { const d = a.classList?.contains('cite') && $(a.hash.slice(1)); if (d) d.classList.toggle('peek', on); };
 
 /* Everything the model or a document wrote goes in as text, never as HTML. */
 function inline(parent, text, id, count) {
@@ -81,16 +316,20 @@ function inline(parent, text, id, count) {
     else if (/^\*\*.+\*\*$/.test(part)) inline(parent.appendChild(el('strong')), part.slice(2, -2), id, count);
     else if (/^\[\d/.test(part)) for (const k of part.match(/\d+/g)) {
       if (+k < 1 || +k > count) { parent.append('[' + k + ']'); continue; }
-      const a = el('a', 'cite', '[' + k + ']'); a.href = '#' + id + '-' + k; a.setAttribute('aria-label', 'Source ' + k);
-      a.onclick = (e) => { e.preventDefault(); const d = $(id + '-' + k); d.open = true; d.scrollIntoView({ block: 'nearest' }); d.firstChild.focus(); };
+      const a = el('a', 'cite', k); a.href = '#' + id + '-' + k; a.setAttribute('aria-label', 'Source ' + k);
+      a.onclick = (e) => { e.preventDefault(); show(id + '-' + k); };
       parent.append(a);
     } else if (part) parent.append(part);
   }
 }
-function render(box, text, id, count) {
-  box.textContent = '';
+function render(box, text, id, count, finished) {
+  box.textContent = ''; document.querySelectorAll('.src.peek').forEach((d) => d.classList.remove('peek'));
   text.split('```').forEach((block, i) => {
-    if (i % 2) { box.append(el('pre')); box.lastChild.append(el('code', '', block.replace(/^\w*\n/, '').trimEnd())); return; }
+    if (i % 2) {
+      const code = block.replace(/^\w*\n/, '').trimEnd(), wrap = box.appendChild(el('div', 'code')), b = finished && copier(() => code);
+      if (b) { b.setAttribute('aria-label', 'Copy this code'); wrap.append(b); }
+      wrap.append(el('pre')); wrap.lastChild.append(el('code', '', code)); return;
+    }
     let list = null;
     for (const line of block.split('\n')) {
       const m = line.match(/^\s*(?:[*-]|\d+\.)\s+(.*)/);
@@ -100,49 +339,83 @@ function render(box, text, id, count) {
   });
 }
 
-let picked = false;
+let picked = false, shown = '';
+const covers = () => { const off = $('where').value !== 'atlas', c = $('cover-atlas'); c.classList.toggle('off', off); c.querySelector('i').textContent = off ? ', not searched' : ', the ideas behind machine learning'; };
 async function status() {
   let s;
   try { s = await (await fetch('/status', { headers: { 'X-Key': key } })).json(); } catch { return; }
-  if (!picked) { $('where').value = s.atlas ? 'atlas' : 'docs'; picked = true; }
+  if (!picked) { $('where').value = s.atlas ? 'atlas' : 'docs'; picked = true; covers(); }
   const keep = $('model').value; $('model').textContent = '';
   for (const m of s.models) { const o = el('option', '', m); o.value = m; $('model').append(o); }
   if (s.models.includes(keep)) $('model').value = keep;
   const todo = !s.running ? ['Ollama isn\'t running. In a terminal:', 'ollama serve']
     : !s.search_model || !s.models.length ? ['A model is missing. In a terminal:', [!s.search_model && 'ollama pull ' + s.need.search, !s.models.length && 'ollama pull ' + s.need.answer[0]].filter(Boolean).join('\n')] : null;
-  $('setup').hidden = !todo; $('setup').textContent = '';
-  if (todo) { const b = el('button', '', 'Check again'); b.onclick = status; $('setup').append(el('p', '', todo[0]), el('pre', '', todo[1]), b); }
   if (!s.models.length) { const o = el('option', '', 'none yet'); o.value = ''; $('model').append(o); }
+  const now = todo ? todo.join('\n') : '';
+  if (now === shown) return;  // nothing new: leave the box, and the focus, where they are
+  if (shown && !now) { say('Ready. Ask your question.'); if ($('setup').contains(document.activeElement)) $('q').focus(); }
+  shown = now; $('setup').hidden = !todo; $('setup').textContent = '';
+  if (todo) {
+    const b = el('button', 'btn check', 'Check again'), row = el('div', 'row'), c = copier(() => todo[1]); b.type = 'button';
+    b.onclick = async () => { await status(); if (shown) { say('Still not ready.'); nudge(); } };
+    row.append(b); if (c) row.append(c); row.append(el('span', '', 'This page also checks by itself.'));
+    $('setup').append(el('p', '', todo[0]), el('pre', '', todo[1]), row);
+  }
 }
+const nudge = () => { const s = $('setup'); s.classList.remove('nudge'); void s.offsetWidth; s.classList.add('nudge'); };
+setInterval(() => { if (shown && !document.hidden && !running) status(); }, 4000);
 
 async function ask(q) {
-  const id = 's' + (++n), item = el('section'), box = el('div', 'a');
-  const stage = el('p', 'stage', 'Starting'), body = el('div'), foot = el('div');
-  stage.setAttribute('role', 'status');
-  box.append(body, stage, foot); item.append(el('p', 'q', q), box); $('log').append(item); $('tries').hidden = true;
-  item.scrollIntoView({ block: 'start' });
-  let text = '', sources = [], done = false;
-  running = new AbortController(); $('send').textContent = 'Stop';
+  const id = 's' + (++n), item = el('section', 'turn'), box = el('div', 'a live'), where = $('where').selectedOptions[0].textContent;
+  const body = el('div', 'body'), prog = el('div', 'prog'), steps = el('ol', 'steps'), line = el('div', 'line'), wait = el('div', 'wait'), foot = el('div', 'foot');
+  const stage = el('p', 'stage', 'Starting'), timer = el('span', 'timer');
+  stage.setAttribute('role', 'status'); steps.setAttribute('aria-hidden', 'true'); timer.setAttribute('aria-hidden', 'true'); wait.setAttribute('aria-hidden', 'true');
+  for (const t of ['Search', 'Read', 'Write']) steps.append(el('li', '', t));
+  wait.append(el('i'), el('i'), el('i')); line.append(stage, timer); prog.append(steps, line, wait);
+  box.append(body, prog, foot); item.append(el('h2', 'q', q), box); $('log').append(item); $('tries-wrap').hidden = true; $('tries').hidden = true;
+  document.body.classList.add('started'); scrollTo(item, 'start');
+  let text = '', sources = [], done = false, count = null;
+  const began = performance.now(), tick = setInterval(() => { timer.textContent = Math.round((performance.now() - began) / 1000) + ' s'; }, 1000);
+  const step = (at) => [...steps.children].forEach((li, i) => { li.className = i < at ? 'done' : i === at ? 'on' : ''; });
+  const end = (cls, words, again) => {  // the last line of an answer: how long it took, or what went wrong
+    clearInterval(tick); timer.remove(); steps.remove(); wait.remove(); box.classList.remove('live');
+    stage.hidden = false; stage.className = cls; stage.textContent = words;
+    if (!again) return;
+    const b = el('button', 'btn again', 'Ask again'); b.type = 'button';
+    b.onclick = () => { if (running) return; $('q').value = q; $('form').requestSubmit(); };
+    line.append(b);
+  };
+  running = new AbortController(); $('send').textContent = 'Stop'; $('send').className = 'busy';
   const handle = (e) => {
-    if (e.stage) stage.textContent = e.stage + '…';
+    if (e.stage) { stage.textContent = e.stage + (e.stage.endsWith('.') ? '' : '…'); if (/^(Search|Load)/.test(e.stage)) step(0); if (/^Read/.test(e.stage)) step(1); }
     if (e.sources) {
-      sources = e.sources;
-      foot.append(el('p', 'small muted', 'What the search found'));
+      sources = e.sources; step(1);
+      const head = el('div', 'srcs-h'); count = el('span', '', sources.length + (sources.length === 1 ? ' passage' : ' passages'));
+      head.append(el('p', '', 'What the search found'), count); foot.append(head);
       sources.forEach((s, i) => {
-        const d = el('details', 'src'); d.id = id + '-' + (i + 1);
-        const pre = el('pre', '', s.text), p = el('p');
-        if (s.url.startsWith('https://')) { const a = el('a', '', 'Open the page'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; p.append(a); }
-        d.append(el('summary', '', `[${i + 1}] ${s.head}: ${s.title}`), p, pre); foot.append(d);
+        const d = el('details', 'src'); d.id = id + '-' + (i + 1); d.style.setProperty('--k', i);
+        const sum = el('summary'), num = el('span', 'num'), what = el('span'), title = el('span', 'st'), from = el('span', 'sh', s.head);
+        num.append(el('span', 'sr', 'Source '), String(i + 1)); from.dataset.lib = s.head.split('/')[0];
+        inline(title, s.title, id, 0); what.append(title, from); sum.append(num, what);
+        const inside = el('div', 'src-body'), p = el('p'), pre = el('pre', '', s.text); pre.tabIndex = 0;
+        if (s.url.startsWith('https://')) {
+          const a = el('a', '', 'Open the page'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener';
+          p.append(a, el('span', 'small muted', new URL(s.url).hostname));
+        }
+        inside.append(p, pre); d.append(sum, inside); foot.append(d);
       });
     }
-    if (e.text) { stage.hidden = true; text += e.text; render(body, text, id, sources.length); }
-    if (e.error) { done = true; stage.hidden = false; stage.className = 'note'; stage.textContent = e.error; status(); }
+    if (e.text) { if (!text) { stage.textContent = 'Writing the answer…'; step(2); wait.remove(); } text += e.text; render(body, text, id, sources.length); }
+    if (e.error) { done = true; end('note bad', e.error, true); status(); }
     if (e.done) {
-      done = true;
+      done = true; render(body, text, id, sources.length, true);
       for (const k of e.cited) { const d = $(id + '-' + k); d.classList.add('used'); d.firstChild.append(el('span', 'tag', 'cited')); }
-      if (e.bad_citations.length) body.append(el('p', 'note', 'This answer cites a source that doesn\'t exist. Don\'t rely on it.'));
+      if (count) count.textContent = e.cited.length ? `${e.cited.length} of ${sources.length} cited` : 'None cited';
+      if (e.refused) body.prepend(el('p', 'flag', 'Not in the docs'));
+      if (e.bad_citations.length) body.append(el('p', 'note bad', 'This answer cites a source that doesn\'t exist. Don\'t rely on it.'));
       else if (!e.refused && !e.cited.length) body.append(el('p', 'note', 'This answer cites no source, so check it yourself.'));
-      stage.hidden = false; stage.className = 'small muted'; stage.textContent = `${e.model}, ${e.seconds} seconds`;
+      end('stage meta', `${e.model} · ${e.seconds} seconds · ${where}`);
+      const c = copier(() => text); if (c) { c.setAttribute('aria-label', 'Copy the answer'); line.append(c); }
     }
   };
   try {
@@ -150,31 +423,35 @@ async function ask(q) {
     if (!r.ok) throw new Error('refused');
     const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
     for (let rest = ''; ;) {
-      const { value, done: end } = await reader.read(); if (end) break;
+      const { value, done: finished } = await reader.read(); if (finished) break;
       const lines = (rest + value).split('\n'); rest = lines.pop();
       lines.filter(Boolean).forEach((x) => handle(JSON.parse(x)));
     }
     if (!done) throw new Error('cut off');
   } catch (e) {
-    stage.hidden = false; stage.className = 'note';
-    stage.textContent = e.name === 'AbortError' ? 'Stopped.' : 'The connection was lost. Is python -m docrag.web still running?';
+    if (e.name === 'AbortError') end('note quiet', 'Stopped.', true);
+    else end('note bad', 'The connection was lost. Is python -m docrag.web still running?', true);
   }
-  running = null; $('send').textContent = 'Ask';
+  running = null; $('send').textContent = 'Ask'; ready();
 }
 
-const grow = () => { $('q').style.height = 'auto'; $('q').style.height = $('q').scrollHeight + 2 + 'px'; };
-$('q').oninput = grow;
+const grow = () => { $('q').style.height = 'auto'; $('q').style.height = $('q').scrollHeight + 'px'; };
+const ready = () => { if (!running) $('send').className = $('q').value.trim() ? '' : 'empty'; };
+$('q').oninput = () => { grow(); ready(); };
 $('q').onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!running) $('form').requestSubmit(); } };
 $('form').onsubmit = async (e) => {
   e.preventDefault();
   if (running) return running.abort();
   const q = $('q').value.trim(); if (!q) return;
-  await status(); if (!$('setup').hidden) { $('setup').scrollIntoView({ block: 'center' }); return; }
+  await status(); if (!$('setup').hidden) { scrollTo($('setup'), 'center'); nudge(); say($('setup').firstChild.textContent + ' ' + $('setup').children[1].textContent); return; }
   $('q').value = ''; grow(); ask(q);
 };
 $('tries').onclick = (e) => { if (e.target.tagName === 'BUTTON' && !running) { $('q').value = e.target.textContent; $('form').requestSubmit(); } };
+$('where').onchange = covers;
+for (const [on, off] of [['mouseover', 'mouseout'], ['focusin', 'focusout']]) { $('log').addEventListener(on, (e) => peek(e.target, true)); $('log').addEventListener(off, (e) => peek(e.target, false)); }
+new ResizeObserver(() => document.documentElement.style.setProperty('--foot-h', document.querySelector('footer').offsetHeight + 'px')).observe(document.querySelector('footer'));
 if (key) $('where-runs').textContent = 'Runs on your computer. Each question stands alone.';
-status(); if (!key) $('q').focus();
+status(); if (!key) $('q').focus({ preventScroll: true });
 </script>
 </body>
 </html>

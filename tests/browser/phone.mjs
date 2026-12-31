@@ -9,5 +9,6 @@ check('answers with a cited source', await count(p, '.src.used') > 0);
 check('fits the phone width', await sideways(p) <= 0, await sideways(p));
 await p.tap('.cite'); await wait(300);
 check('a citation opens its source', await count(p, '.src[open]') === 1);
+check('still fits with a source open', await sideways(p) <= 0, await sideways(p));
 await p.screenshot({ path: dir + '/phone.png' });
 await finish(b);
