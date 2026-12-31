@@ -1,0 +1,44 @@
+{
+ "needed": 121,
+ "of": 134,
+ "found": {
+  "current search": 111,
+  "labels": 116,
+  "labels + fine-tuned": 113
+ },
+ "against labels": {
+  "gained": [
+   "lgb-15",
+   "atl-38"
+  ],
+  "lost": [
+   "lgb-08",
+   "lgb-10",
+   "ser-11",
+   "skl-01",
+   "skl-08"
+  ],
+  "diff_ci": [
+   -0.06,
+   0.015
+  ]
+ },
+ "tuning_mrr@10_in_ollama": {
+  "untrained": 0.6083,
+  "fine-tuned": 0.7858
+ },
+ "meaning_only, diagnosis after the decision": {
+  "untrained": {
+   "top1": 69,
+   "top5": 111,
+   "top10": 116
+  },
+  "fine-tuned": {
+   "top1": 85,
+   "top5": 114,
+   "top10": 122
+  }
+ },
+ "sections_read": 107,
+ "accepted_by_both": 3
+}

@@ -64,14 +64,16 @@ test now waits for step 3, so the 180 questions can judge both. **Next: step 3,*
   - 1e-4 plain: 0.759 (pass 3)
   - 1e-4 hard: **0.782** (pass 3), best so far. Every version was still rising at pass 3, but the plan allows three passes.
   - 2e-5 hard: 0.747 (pass 2)
-- **Then part 3 of the plan:** the best version, scored once on the 134 practice questions; at least 121 to reach the final test. Not started: no trained model has
-  searched the practice or new questions.
+- **Part 3 done: the fine-tuned model is out.** 1e-4 hard found 113 of 134 practice questions; it needed 121, and names on passages alone finds 116. It is not
+  faulty: by meaning alone it ranks the right section first for 85 questions against 69. Details at the end of FINETUNE_PLAN.md.
+- **Next, when the owner says so: the one test,** on the 180 new questions, with two versions: A the current search, B names on passages. No search has been run on them yet.
+- `docrag-embed` in Ollama (639 MB) is the packaged model. Not needed by anything.
 - **Plain-language pages are owed** once everything is finished: see "Closing the project" below.
 - **Only on this Mac, not in git:** the trained models (`index/finetune/`, about 30 MB each) and the training questions (`data/`).
 
 
 **Don't forget, once step 3 has a model (owner asked, 2026-12-31):**
-- The final test compares up to three versions, so it uses the **stricter 97.5% rule**, not 95%.
+- The final test now has two versions (the fine-tuned model dropped out), so it uses the **95% rule**, as the plan says.
 - The **new headline numbers** are still owed. They come from the same test, then the defaults, the README and the site. Order: FINETUNE_PLAN.md, part 5.
 
 After the one test, refresh `corpus/atlas.jsonl`: the owner fixed the attention divisor sentence in ML Atlas (2026-12-30). Not before, because it would

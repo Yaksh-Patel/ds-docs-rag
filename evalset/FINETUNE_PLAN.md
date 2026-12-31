@@ -100,3 +100,15 @@ These wait for the test. The list is also in STATUS.md.
 - **How the chosen version is packaged** (`docrag.tuned`, written before the choice): a copy of the file Ollama uses for the current model, with only the 112 trained tables
   replaced, compressed in the same way (Q8_0). Swapping in the untrained tables must give the current file back byte for byte. It is then checked on the tuning
   questions, before the practice questions are searched.
+
+## Result on the practice questions (2026-12-31): the fine-tuned model is out
+
+- **Tuning scores (MRR@10), untrained 0.611:** 2e-5 plain 0.730, 2e-5 hard 0.747, 1e-4 plain 0.759, **1e-4 hard 0.782**. Chosen: 1e-4 hard. Packaged for Ollama it
+  scores 0.786, and the untrained model 0.608.
+- **Found in the top five, of 134:** current search 111, names on passages 116, names and the fine-tuned model **113. It needed 121, so it doesn't go to the final test.**
+  Against names alone it gains 2 and loses 5 (interval of the difference -6.0 to +1.5 points).
+- **Answer key:** it brought 107 unread sections. Opus and Fable each read all of them blind and accepted the same 3, now in `practice_key.json`.
+- **Why, checked after the decision:** the training did work. By meaning alone it ranks the right section first for 85 questions against 69, and in the top five for 114
+  against 111. But most of that gain is in order within the top five, which this score doesn't count, and mixing in the keyword results loses the rest.
+- **The final test has two versions, A and B,** so B needs the 95% interval, as section 4 says.
+- Results: `results/finetune_*.json`, `results/practice_tuned.json`, `results/practice_search.json`.

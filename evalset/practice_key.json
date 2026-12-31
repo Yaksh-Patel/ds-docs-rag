@@ -9,6 +9,10 @@
   {
    "sid": "ml-atlas/coding#cleaning-a-messy-table-in-an-order-that-works",
    "replaces": "pipeline-series/ds-pipeline-03-raw-data#joins-that-go-wrong"
+  },
+  {
+   "sid": "ml-atlas/pipelines#check-yourself",
+   "replaces": "pipeline-series/ds-pipeline-03-raw-data#joins-that-go-wrong"
   }
  ],
  "skl-15": [
@@ -60,7 +64,8 @@
  ],
  "skl-28": [
   "ml-atlas/compare#check-yourself",
-  "pipeline-series/ds-pipeline-02-framing-and-setup#four-feasibility-checks"
+  "pipeline-series/ds-pipeline-02-framing-and-setup#four-feasibility-checks",
+  "ml-atlas/biasvar#how-this-shows-up-in-real-work"
  ],
  "skl-08": [
   "ml-atlas/crossval#which-splitter-and-why-the-default-is-often-wrong",
@@ -107,6 +112,12 @@
   {
    "sid": "ml-atlas/imbalanced#top",
    "replaces": "ml-atlas/imbalanced#the-threshold-is-derivable-not-searchable"
+  }
+ ],
+ "skl-33": [
+  {
+   "sid": "ml-atlas/calibration#check-yourself",
+   "replaces": "scikit-learn/modules/calibration#calibrating-a-classifier"
   }
  ]
 }

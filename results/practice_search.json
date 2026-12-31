@@ -361,5 +361,37 @@
   ],
   "within_1000_words": 115,
   "ms_per_question": 25.2
+ },
+ "labels + fine-tuned": {
+  "how": {
+   "labels": true,
+   "model": "lr0.0001-hard"
+  },
+  "found": 113,
+  "of": 134,
+  "docs": 80,
+  "atlas": 33,
+  "gained": [
+   "lgb-13",
+   "lgb-15",
+   "mlf-24",
+   "skl-26",
+   "skl-28",
+   "skl-30",
+   "atl-39"
+  ],
+  "lost": [
+   "lgb-10",
+   "lgb-16",
+   "ser-11",
+   "skl-01",
+   "skl-33"
+  ],
+  "diff_ci": [
+   -0.037,
+   0.067
+  ],
+  "within_1000_words": 111,
+  "ms_per_question": 25.6
  }
 }
