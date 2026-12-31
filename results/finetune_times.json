@@ -1,0 +1,18 @@
+{
+ "machine": "MacBook Pro M2 Pro, 16 GB",
+ "minutes": {
+  "write the training questions (2,021 passages, 9B model)": 95,
+  "filter them": 0.1,
+  "learning test": 6,
+  "speed test": 5,
+  "train 2e-5 plain": 95,
+  "train 1e-4 plain": 95,
+  "train 1e-4 hard": 168,
+  "train 2e-5 hard": 169,
+  "all four versions": 527,
+  "package for Ollama": 0.3,
+  "check the packaged model on the tuning questions": 4,
+  "index and search the practice questions": 5
+ },
+ "note": "Wall-clock time of each run, with loading and scoring. The minutes in finetune_lr*.json leave out loading and the first scoring."
+}

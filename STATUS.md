@@ -69,7 +69,8 @@ test now waits for step 3, so the 180 questions can judge both. **Next: step 3,*
 - **Next, when the owner says so: the one test,** on the 180 new questions, with two versions: A the current search, B names on passages. No search has been run on them yet.
 - `docrag-embed` in Ollama (639 MB) is the packaged model. Not needed by anything.
 - **Plain-language pages are owed** once everything is finished: see "Closing the project" below.
-- **Only on this Mac, not in git:** the trained models (`index/finetune/`, about 30 MB each) and the training questions (`data/`).
+- **Only on this Mac, not in git:** the trained models (`index/finetune/`, about 28 MB each), by choice: none is used, so none is published (owner, 2026-12-31). The raw
+  training questions are in the repo, and the filter rebuilds the rest from them. Times for every step: FINETUNE_PLAN.md, "How long everything took".
 
 
 **Don't forget, once step 3 has a model (owner asked, 2026-12-31):**
@@ -94,6 +95,7 @@ Agreed with the owner on 2026-12-31. Start when all training and the final test 
 
 1. **`docs/fine-tuning.md`, in plain language:** what was trained and why, which questions were used for what, all four versions with their scores, what went wrong,
    and the result, also if the fine-tuned model loses.
+   Wherever the fine-tuned models are shown or compared, here and on the site, also give the times: writing the questions, each version, about 9 hours in all.
 2. **`docs/project.md`, the same for the whole project,** start to finish: the problem, the docs, the questions, search, answers and marking, ML Atlas, injection
    tests, MCP server, search fixes, fine-tuning, what worked and what didn't. Link both pages from the top of the README.
 3. **The table of question groups (below), wherever the numbers appear:** README, both pages, FINETUNE_PLAN.md and SEARCH_PLAN.md. Extend it with the earlier groups: the

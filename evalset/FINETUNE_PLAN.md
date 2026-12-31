@@ -113,6 +113,30 @@ These wait for the test. The list is also in STATUS.md.
 - **The final test has two versions, A and B,** so B needs the 95% interval, as section 4 says.
 - Results: `results/finetune_*.json`, `results/practice_tuned.json`, `results/practice_search.json`.
 
+### How long everything took
+
+On a MacBook Pro (M2 Pro, 16 GB), one job at a time, on 2026-12-31. Wall-clock times, with loading and scoring (`results/finetune_times.json`).
+
+| Step | Time | Tuning score |
+|---|---|---|
+| Write the training questions: two for each of 2,021 passages, by the local 9B model | 1 h 35 min | |
+| Filter them: 3,709 kept | 3 s | |
+| Learning test: 32 pairs by heart | 6 min | |
+| Speed test | 5 min | |
+| Train 2e-5, plain | 1 h 35 min | 0.730 |
+| Train 1e-4, plain | 1 h 35 min | 0.759 |
+| Train 1e-4, hard | 2 h 48 min | **0.782** |
+| Train 2e-5, hard | 2 h 49 min | 0.747 |
+| **All four versions** | **8 h 47 min** | untrained: 0.611 |
+| Package the best one for Ollama and check it | 4 min | 0.786 in Ollama |
+| Index 3,404 passages and search the 134 practice questions | 5 min | |
+
+So about 9 hours of training and 11 hours in all. "Hard" takes longer because each question comes with a third text, the deliberately wrong passage. The two Claude
+agents' reading isn't included.
+
+**To repeat it:** the training questions are in the repo (`data/train_questions_raw.jsonl`), so the first step can be skipped. Run `python -m docrag.train_data filter`, which rebuilds the
+same 3,709, then `python -m docrag.finetune train 1e-4 hard`, and so on. Scores may differ slightly. The trained models are not published, because none of them is used.
+
 ## Final choice, written before any search on the 180 new questions (2026-12-31)
 
 - **C has dropped out.** The test compares A, the current search, with B, names on passages. Nothing else is tried on these questions.

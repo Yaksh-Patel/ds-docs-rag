@@ -10,3 +10,5 @@ __pycache__/
 logs/
 raw/
 node_modules/
+# rebuilt from data/train_questions_raw.jsonl by docrag.train_data filter
+data/train_pairs.jsonl
