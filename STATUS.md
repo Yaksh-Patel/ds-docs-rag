@@ -73,7 +73,10 @@ test now waits for step 3, so the 180 questions can judge both. **Next: step 3,*
 - **Defaults and atlas refresh done (2026-12-31):** the chat page, terminal and MCP server search the docs and ML Atlas together (`settings.ATLAS = True`), by the owner's choice; the
   README says it isn't a test result. "Docs only", `--no-atlas` and `include_ml_atlas=false` leave it out. `corpus/atlas.jsonl` is from ml-guide commit 6f42650: only the attention
   divisor sentence changed. `scripts/fetch_docs.sh` still needs all the docs; for ML Atlas alone, call `corpus.build(raw, [from_atlas])`.
-- **Next: the README and site numbers** (FINETUNE_PLAN.md, part 5, item 4). The site still says ML Atlas is off by default, wherever it says so. Ask the owner before starting.
+- **README and site results updated (2026-12-31).** Headline: 139 of 180. The 83-question scores stay, labelled "the first test, docs only". Never compare the two tests: questions and
+  sources both changed. Site: Work page, a section in each of the four posts, three interview answers, one line in Resources 03. The posts' drawings and walk-throughs still use the first test.
+- **Next (owner, 2026-12-31): the README redesign,** step 6 of "Closing the project". Steps 1 to 5 are still owed: the plain-language pages, the full group table, the site clarity pass and the
+  fresh-reader check. Part 3 has a short group table already. `docs/chat.png` is out of date (no Search choice, old intro).
 - `docrag-embed` in Ollama (639 MB) is the packaged model. Not needed by anything.
 - **Plain-language pages are owed** once everything is finished: see "Closing the project" below.
 - **Only on this Mac, not in git:** the trained models (`index/finetune/`, about 28 MB each), by choice: none is used, so none is published (owner, 2026-12-31). The raw
@@ -82,7 +85,7 @@ test now waits for step 3, so the 180 questions can judge both. **Next: step 3,*
 
 **Don't forget, once step 3 has a model (owner asked, 2026-12-31):**
 - The final test now has two versions (the fine-tuned model dropped out), so it uses the **95% rule**, as the plan says.
-- The **new headline numbers** are done. The defaults are done too. Still owed: the README and the site. Order: FINETUNE_PLAN.md, part 5.
+- The **new headline numbers** are done. The defaults, the README and the site are done too. Order: FINETUNE_PLAN.md, part 5.
 
 Scope from now on is the docs plus ML Atlas (owner's choice), and the headline numbers move to it. The new questions are checked by one Fable and one
 Opus agent, not by a person.

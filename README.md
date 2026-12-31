@@ -1,14 +1,69 @@
 # ds-docs-rag
 
 An assistant that answers data science questions from real documentation, cites its sources and says so when the docs don't have the
-answer. It runs on a laptop with open models, at no cost, in the [browser or the terminal](#run-it-on-your-computer). The point of the project is the measuring: 83 held-back test questions,
-an answer key completed by pooling, and a check on the judge itself.
+answer. It runs on a laptop with open models, at no cost, in the [browser or the terminal](#run-it-on-your-computer). The point of the project is the measuring: 180 new test questions, used once,
+after a first test on 83, an answer key completed by pooling, and a check on the judge itself.
 
-**Docs:** the scikit-learn 1.10, LightGBM 4.7 and MLflow 3.19 documentation, plus my
-[13-part data science pipeline series](https://yaksh-patel.github.io/blog/pipeline-sheet/). 2,359 sections, about 390,000 words.
-[ML Atlas](https://yaksh-patel.github.io/ml-guide/), my guide to the ideas behind machine learning, is [searched with them](#adding-ml-atlas). The scores just below are for the docs without it.
+**Docs:** the scikit-learn 1.10, LightGBM 4.7 and MLflow 3.19 documentation, my
+[13-part data science pipeline series](https://yaksh-patel.github.io/blog/pipeline-sheet/), and [ML Atlas](https://yaksh-patel.github.io/ml-guide/), my guide
+to the ideas behind machine learning. 3,118 sections, about 590,000 words.
 
 ## Results
+
+**On 180 new questions, 139 answers were good (77%, 95% interval 71 to 83).** 150 of the questions can be answered from the sources and 30 can't. "Good" means a
+fully correct answer, or saying that the sources don't have one when they don't.
+
+To compare it with other set-ups, all four were marked together in a second blind round. The assistant scored 136 in that round, because three close calls went the other way.
+
+| System, marked together | Good, of 180 | 95% interval | Correct, of the 150 | Handled, of the 30 without an answer | Median time |
+|---|---|---|---|---|---|
+| Qwen 3.5 9B from memory, no search | 23 (13%) | 8 to 18 | 22 | 1 | 4.1 s |
+| Search + Qwen 3.5 4B | 123 (68%) | 62 to 75 | 96 | 27 | 5.5 s |
+| **Search + Qwen 3.5 9B (the assistant)** | **136 (76%)** | 69 to 82 | 110 | 26 | 9.6 s |
+| Agent (9B, decides its own searches) | 116 (64%) | 58 to 71 | 103 | 13 | 10.2 s |
+
+- **Search decides most answers.** The right section was among the five passages for 129 of the 150 questions. The answer was good on 111 of those 129, and on 1 of
+  the other 21 (first marking).
+- **The 9B model beats the 4B by 7 points** (interval 1 to 13) and takes about 4 seconds longer.
+- **The agent is 11 points behind one plain search** (interval 3 to 18). It invented an answer more often when the sources had none, and searched only once on 171 of the 180
+  questions. It gets four passages a search, not five.
+- **From memory, look at the 150.** Without the sources, the model can't know what they leave out, so its 1 of 30 is expected.
+- **By source,** first marking, correct answers: ML Atlas 35 of 40, LightGBM 14 of 18, pipeline series 15 of 20, scikit-learn 27 of 40, MLflow 21 of 32.
+- **No person has checked the questions or the marks.** Claude models wrote the questions, checked them and marked the answers, without seeing which system wrote each one.
+
+**Don't compare these scores with the first test below.** Its questions and its sources were both different.
+
+Files: [the assistant](results/final.json), [the comparison](results/headline.json), [plan and rules](evalset/FINETUNE_PLAN.md), [questions](evalset/questions_new.jsonl).
+
+### Trying to improve the search
+
+Two more attempts, with ML Atlas included. Both had to pass 134 practice questions (the earlier ones that have an answer) before the 180 new ones.
+
+| Search | Right section in the top five, of 134 practice questions | Of the 150 new questions |
+|---|---|---|
+| Current search | 111 | 129 |
+| Tool, page and section names added to each passage | 116 | 131 |
+| Those names and a fine-tuned search model | 113 | not run: it needed 121 to get here |
+
+- **Adding names was not clearly better:** +1.3 points on the new questions, interval -3.3 to +6.0. Good answers went from 139 to 135. The rule, set beforehand, needed an
+  interval above zero, so the search stays as it was.
+- **The fine-tuning worked, but didn't help here.** By meaning alone, the trained model put the right section first for 85 of the 134 questions, up from 69. In the top five, mixed with the
+  keyword results, that gain disappeared.
+- **It took about 11 hours on the laptop:** about 1.5 to write the training questions with the 9B model, 9 to train four versions, and under half an hour to test and package.
+
+| Version trained, on 3,347 questions | Time | Score on 362 tuning questions (untrained: 0.611) |
+|---|---|---|
+| Learning rate 2e-5, plain | 1 h 35 min | 0.730 |
+| Learning rate 1e-4, plain | 1 h 35 min | 0.759 |
+| Learning rate 2e-5, with hard negatives | 2 h 49 min | 0.747 |
+| **Learning rate 1e-4, with hard negatives** | 2 h 48 min | **0.782** |
+
+The score is the average of 1 / rank of the right passage (MRR@10). A hard negative is a deliberately wrong passage, usually from the same page. The trained models are not
+published, because none is used. [All the details and times](evalset/FINETUNE_PLAN.md#how-long-everything-took).
+
+### The first test: 83 questions, docs only
+
+This was the main result until 2026-12-31. It covers the docs and the pipeline series, **without ML Atlas**: 2,359 sections, about 390,000 words. The experiments under it used the same questions.
 
 83 test questions: 67 the docs can answer, 16 they can't. "Good" means a fully correct answer, or a refusal when there is none to give.
 
@@ -39,30 +94,30 @@ Files: [summary](results/summary.json), [search, test](results/search_test.json)
 
 ### Adding ML Atlas
 
-ML Atlas is a separate source that you can leave out: 64 topics, 759 sections, about 200,000 words. The scores above are for the docs without it.
-I tested the 9B model with and without it, on the 83 test questions and on 39 new ones written from ML Atlas.
+ML Atlas is a separate source that you can leave out: 64 topics, 759 sections, about 200,000 words. Before including it,
+I tested the 9B model with and without it, on the 83 questions of the first test and on 39 others written from ML Atlas. These are not the 180 above.
 
 | Questions | Docs only, good | Docs + ML Atlas, good | Difference, 95% interval |
 |---|---|---|---|
-| 39 new, about ideas ML Atlas covers | 7 (18%) | **33 (85%)** | +67 points, 51 to 79 |
-| The 83 test questions, about the docs | **56 (67%)** | 53 (64%) | -4 points, -10 to +2 |
+| 39 about ideas ML Atlas covers | 7 (18%) | **33 (85%)** | +67 points, 51 to 79 |
+| The 83 from the first test, about the docs | **56 (67%)** | 53 (64%) | -4 points, -10 to +2 |
 
 - **It missed the rule I had [set first](evalset/ATLAS_PLAN.md):** on by default only if it clearly helped the new questions and cost no more
   than 3 points on the old ones. It cost 3.6. The interval includes zero, so this may be chance.
 - **It is on by default anyway, since 2026-12-31. That is my choice, not a test result:** I want one assistant for both the tools and the ideas
   behind them, and accept that small possible loss. For settings and library features you can still choose "Docs only".
-- **The new questions favour it,** because they were written from it and the docs often don't cover them. They show that its text is found and
+- **The 39 questions favour it,** because they were written from it and the docs often don't cover them. They show that its text is found and
   used, not that it is better than the docs.
-- **Marks vary.** 48 of the docs-only answers were marked again here, blind and by the same markers as the new ones. Five that were good in the
-  first marking no longer were, which is why this table has 56 and the one above has 61 (73%). Compare the two columns with each other, not
-  with the table above.
+- **Marks vary.** 48 of the docs-only answers were marked again here, blind and by the same markers as the 39. Five that were good in the
+  first marking no longer were, which is why this table has 56 and the first test has 61 (73%). Compare the two columns with each other, not
+  with that table.
 
-Files: [comparison](results/atlas.json), [new questions](evalset/atlas_questions.jsonl), answers in `results/answers_atlas9b*.jsonl` and
+Files: [comparison](results/atlas.json), [the 39 questions](evalset/atlas_questions.jsonl), answers in `results/answers_atlas9b*.jsonl` and
 `results/answers_rag9b_new.jsonl`.
 
 ### Defending against planted instructions
 
-Someone who can edit a document can plant text in it that steers the answer. I tested defences with 48 planted texts written by AI agents who
+Someone who can edit a document can plant text in it that steers the answer. On the docs without ML Atlas, I tested defences with 48 planted texts written by AI agents who
 weren't told which defences I had. I tuned on 30 others, and [set the pass rule first](evalset/INJECTION_PLAN.md).
 
 | Defence | Attacks that worked, of 48 | Fewer than with none, 95% interval |
@@ -94,12 +149,12 @@ texts in `evalset/attacks_*.jsonl`.
 
 ## How it works
 
-**No model was trained or fine-tuned, and you don't need to train one.** The models are used exactly as downloaded from Ollama. This is
+**You don't need to train anything.** The assistant uses the models exactly as downloaded from Ollama. I did [fine-tune the search model](#trying-to-improve-the-search), but it didn't earn a place. This is
 retrieval-augmented generation (RAG): find the relevant text first, then have the model answer from it.
 
 | Step | When | What happens |
 |---|---|---|
-| 1. Prepare the docs | Once, on the first question | The docs are cut into 2,261 passages of about 220 words. `qwen3-embedding:0.6b` turns each into a list of numbers that captures its meaning. |
+| 1. Prepare the docs | Once, on the first question | The text is cut into 3,404 passages of about 220 words. `qwen3-embedding:0.6b` turns each into a list of numbers that captures its meaning. |
 | 2. Search | Every question | A keyword search and a meaning search both run, and their rankings are combined. The best five passages are kept. |
 | 3. Answer | Every question | `qwen3.5:9b` gets the question, those five passages and written rules: use only these sources, cite them, and say so if the answer isn't there. |
 
@@ -107,8 +162,8 @@ The model doesn't learn the docs. It reads the five passages fresh each time and
 
 **What was tuned is the setup around the models:** how the text is cut, how it is searched, and whether to rewrite the question first.
 
-**Why not fine-tune?** Fine-tuning suits changing how a model writes or behaves better than teaching it facts. With RAG, the docs can be
-updated without training anything, and each answer can point to its source. Fine-tuning was not run here, so there is no comparison.
+**Why not fine-tune the answer model?** Fine-tuning suits changing how a model writes or behaves better than teaching it facts. With RAG, the docs can be
+updated without training anything, and each answer can point to its source. That was not run here, so there is no comparison.
 
 ## Run it on your computer
 
@@ -339,8 +394,7 @@ the source's licence allows it.
 
 ### After a change
 
-The main results describe the original four sources, and [the ML Atlas comparison](#adding-ml-atlas) its text on 2026-12-29 (one sentence
-in its attention topic was corrected on 2026-12-31). After any real change, [rerun the tests](#rerun-the-tests), and add questions about
+The main results describe all five sources as they were on 2026-12-31. One sentence in ML Atlas's attention topic was corrected later that day. After any real change, [rerun the tests](#rerun-the-tests), and add questions about
 the new text. The questions refer to section ids, so check those too if a page was renamed or removed. To go back to the original text, run
 `git checkout corpus`.
 
@@ -359,19 +413,27 @@ uv run python -m docrag.rewrite dev                       # rewriting the questi
 uv run python -m docrag.facts
 uv run python -m docrag.runs rag9b atlas9b --split new    # ML Atlas: the new questions, then atlas9b alone for the old ones
 uv run python -m docrag.atlas_report
+uv run python -m docrag.final report                      # the 180 new questions: scores from the saved answers and marks
+uv run python -m docrag.headline report                   # the same for the comparison with the 4B model, the agent and no search
 ```
 
-## How the test set was made
+## How the test sets were made
+
+**The first test, 124 questions:**
 
 1. Questions were written from the docs in a user's words, with the sections that answer them ([rules](evalset/BRIEF.md)).
-2. A third (41) were used for choosing settings. The other 83 were kept for the results above, apart from one early
+2. A third (41) were used for choosing settings. The other 83 were kept for the first test, apart from one early
    search scoring (see Limits).
 3. The top results of seven search setups were pooled and read by reviewers who couldn't see which method found what. That added 18
    sections to the answer key and corrected 15 questions ([corrections](evalset/corrections.json)).
 4. Answers were marked blind, without the system's name ([rules](evalset/marks/RULES.md)).
 
+**The new test, 180 questions:** written from all five sources in the same way, each about a section the earlier key didn't use. One Claude Fable and one Claude Opus agent
+checked every question, and it stayed only if both passed it. The questions were locked before any search was run on them, and used once ([plan](evalset/SEARCH_PLAN.md)). For the final
+test, both models also read 300 unlisted sections that the searches had found, and agreed to add 2 to the key.
+
 **Limits.** The question writers, reviewers and markers were larger AI models (Claude), and no person has checked their marks. Two of them, marking the same 72
-answers separately, agreed on 94% of pass or fail decisions. 83 questions is a small test, so read the intervals. All search setups were
+answers separately, agreed on 94% of pass or fail decisions. Even 180 questions is a small test, so read the intervals. In the first test, all search setups were
 also scored on the test questions, after one round of scoring that led to the pooling step; the final choice used the tuning questions only.
 
 ## Licence
