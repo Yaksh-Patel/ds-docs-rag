@@ -66,6 +66,8 @@ test now waits for step 3, so the 180 questions can judge both. **Next: step 3,*
   - 2e-5 hard: **not run,** it would have started after the owner's 6:30 am limit. `caffeinate -i .venv/bin/python -m docrag.finetune train 2e-5 hard`, about 2 h 50 min.
 - **Then part 3 of the plan:** the best version, scored once on the 134 practice questions; at least 121 to reach the final test. Not started: no trained model has
   searched the practice or new questions.
+- **Owed (owner asked, 2026-12-31):** a plain-language page, `docs/fine-tuning.md`, that anyone can follow: what was trained and why, which questions were used for what,
+  all four versions with their scores, what went wrong, and the result, also if the fine-tuned model loses. Write it after the practice score, finish it after the final test.
 - **Only on this Mac, not in git:** the trained models (`index/finetune/`, about 30 MB each) and the training questions (`data/`).
 
 
