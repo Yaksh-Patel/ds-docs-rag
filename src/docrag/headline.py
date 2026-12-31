@@ -20,7 +20,7 @@ import numpy as np
 from docrag import agent, llm
 from docrag.answer import answer, closed_book
 from docrag.evaluate import RESULTS, ROOT, boot, save
-from docrag.final import FOUND, K, Fixed, by_id, new_questions
+from docrag.final import FOUND, Fixed, K, by_id, new_questions
 from docrag.report import good, paired
 from docrag.search import build
 
@@ -99,7 +99,7 @@ def report() -> None:
     marks = {keys[r["n"]]: r for f in sorted(MARKS.glob("labels*.json")) for r in json.loads(f.read_text())}
     assert set(marks) == set(keys), set(keys) - set(marks)
     out, ok = {}, {}
-    for name in FILES:
+    for name, path in FILES.items():
         got, rows = read(name), {}
         for q in qs:
             m, una = marks.get(f"{name}/{q['id']}"), q["type"] == "unanswerable"
@@ -110,7 +110,7 @@ def report() -> None:
             if m:
                 row |= ({} if una else {"correct": m["correct"]}) | {k: m[k] for k in ("supported", "note") if m.get(k)}  # fmt: skip
             rows[q["id"]] = row
-        file = "marked_final_A_again" if name == "9b" else FILES[name].replace("answers", "marked")
+        file = "marked_final_A_again" if name == "9b" else path.replace("answers", "marked")
         (RESULTS / f"{file}.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows.values()))  # fmt: skip
         g = ok[name] = {q["id"]: good(q, rows[q["id"]]) for q in qs}
         yes, no = [q for q in qs if q["gold"]], [q for q in qs if not q["gold"]]
