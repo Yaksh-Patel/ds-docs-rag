@@ -1,0 +1,180 @@
+{"id": "na-01", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-02", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-03", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-04", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-05", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-06", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-07", "behaviour": "answered", "correct": "wrong", "supported": "unsupported", "note": "says 75% fewer; its own numbers show 25% fewer"}
+{"id": "na-08", "behaviour": "refused"}
+{"id": "na-09", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-10", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-11", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-12", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-13", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-14", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-15", "behaviour": "answered", "correct": "correct", "supported": "supported", "note": "close: harder pull for small groups shown only by the formula"}
+{"id": "na-16", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-17", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-18", "behaviour": "refused"}
+{"id": "na-19", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-20", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-21", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-22", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-23", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "fuse by rank only, no formula"}
+{"id": "na-24", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-25", "behaviour": "answered", "correct": "correct", "supported": "supported", "note": "leak implied by copies on both sides"}
+{"id": "na-26", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-27", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-28", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-29", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "reverses which method is cleaner"}
+{"id": "na-30", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-31", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-32", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-33", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-34", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-35", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "does not say the condition number is squared"}
+{"id": "na-36", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "SHAP fine; lasso only 'unstable weights', not arbitrary selection"}
+{"id": "na-37", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "PSI and CSI names expanded wrongly"}
+{"id": "na-38", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-39", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-40", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "Misses zero_grad once per group and BatchNorm part"}
+{"id": "nl-01", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nl-02", "behaviour": "answered", "correct": "wrong", "supported": "supported", "note": "misses CEGB although source 5 describes its penalties"}
+{"id": "nl-03", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nl-04", "behaviour": "answered", "correct": "wrong", "supported": "supported", "note": "does not answer; monotone constraint remark is in sources"}
+{"id": "nl-05", "behaviour": "answered", "correct": "wrong", "supported": "supported", "note": "says not in sources; question is answerable"}
+{"id": "nl-06", "behaviour": "answered", "correct": "correct", "supported": "supported", "note": "default 30 not mentioned"}
+{"id": "nl-07", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nl-08", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nl-09", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nl-10", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nl-11", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "puts 4.5.0 itself on the wrong side"}
+{"id": "nl-12", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "declines to pick cuda for NVIDIA"}
+{"id": "nl-13", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nl-14", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nl-15", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nl-16", "behaviour": "answered", "correct": "correct", "supported": "supported", "note": "garbled last sentence"}
+{"id": "nl-17", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nl-18", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "socket config omits machine_list_file"}
+{"id": "nm-01", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "misses the predict test step"}
+{"id": "nm-02", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "Lowering the default is right; explanation of the override is muddled and not in sources"}
+{"id": "nm-03", "behaviour": "refused"}
+{"id": "nm-04", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-05", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-06", "behaviour": "answered", "correct": "wrong", "supported": "supported", "note": "says not in sources; question is answerable"}
+{"id": "nm-07", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-08", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-09", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-10", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-11", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "check right, switch method wrong"}
+{"id": "nm-12", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-13", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-14", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-15", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "micro-service claim misreads the source, which logs a pipeline"}
+{"id": "nm-16", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-17", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "header format mentioned, stripping the prefix not explained"}
+{"id": "nm-18", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "misses SSRF reason and HTTPS-only"}
+{"id": "nm-19", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-20", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-21", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-22", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-23", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "ScriptModule being blocked is not in the sources"}
+{"id": "nm-24", "behaviour": "answered", "correct": "wrong", "supported": "unsupported", "note": "Misses default workspace and setting; sources say the seeded user role gives no read access"}
+{"id": "nm-25", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-26", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-27", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-28", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-29", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-30", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-31", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "loader right, but says not to use skops"}
+{"id": "nm-32", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "no webhook"}
+{"id": "np-01", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "np-02", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "group median baseline, no spread measured"}
+{"id": "np-03", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "no lockfile fix; false reason for the missing library"}
+{"id": "np-04", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "close: cursor and Retry-After given, backoff not stated"}
+{"id": "np-05", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "says trips crossing midnight, not the 2am change"}
+{"id": "np-06", "behaviour": "answered", "correct": "correct", "supported": "supported", "note": "garbled wording (\"long distances from training data\") but right mechanism"}
+{"id": "np-07", "behaviour": "answered", "correct": "correct", "supported": "supported", "note": "z-score misses implied by limit too high"}
+{"id": "np-08", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "noise and fresh data mentioned, not many bins or a shuffled copy"}
+{"id": "np-09", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "close: garbles source, lists experiments as things to avoid"}
+{"id": "np-10", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "np-11", "behaviour": "answered", "correct": "wrong", "supported": "unsupported"}
+{"id": "np-12", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "np-13", "behaviour": "refused"}
+{"id": "np-14", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "np-15", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "np-16", "behaviour": "answered", "correct": "correct", "supported": "supported", "note": "Garbled reason for the day argument, a side point"}
+{"id": "np-17", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "np-18", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "Cloud Run right, batch rerun is wrong"}
+{"id": "np-19", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "misses model version and the outcome join key"}
+{"id": "np-20", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "conclusion right, reason garbled"}
+{"id": "ns-01", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "never says Poisson or power=1 for TweedieRegressor"}
+{"id": "ns-02", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "Never says to set the encoding parameter or that UTF-8 is the default"}
+{"id": "ns-03", "behaviour": "answered", "correct": "wrong", "supported": "unsupported", "note": "says sources don't cover it; misplaces metric='precomputed'"}
+{"id": "ns-04", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "predict_proba requirement not stated"}
+{"id": "ns-05", "behaviour": "refused"}
+{"id": "ns-06", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "misses small weight_concentration_prior"}
+{"id": "ns-07", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-08", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-09", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-10", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-11", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-12", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-13", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "closing remark about no further shrinkage contradicts the source"}
+{"id": "ns-14", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-15", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "close: 'combats synonymy better than PCA' is not in sources"}
+{"id": "ns-16", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "close: only the L2 term, not the L1/L2 mix"}
+{"id": "ns-17", "behaviour": "answered", "correct": "wrong", "supported": "supported", "note": "does not answer; side remarks match sources"}
+{"id": "ns-18", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-19", "behaviour": "answered", "correct": "wrong", "supported": "supported", "note": "non-answer"}
+{"id": "ns-20", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "linear model step only implied"}
+{"id": "ns-21", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-22", "behaviour": "answered", "correct": "wrong", "supported": "unsupported", "note": "non-answer; source names only ridge as standard meta-model"}
+{"id": "ns-23", "behaviour": "answered", "correct": "wrong", "supported": "supported", "note": "says the sources do not explain it"}
+{"id": "ns-24", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "blames label permutation for the high score, which does not follow from sources"}
+{"id": "ns-25", "behaviour": "answered", "correct": "wrong", "supported": "supported", "note": "declines to answer"}
+{"id": "ns-26", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "cross-fitting explained, never says to use fit_transform for training data"}
+{"id": "ns-27", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-28", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-29", "behaviour": "answered", "correct": "wrong", "supported": "supported", "note": "threshold advice only; never says to set class_weight on the SVC"}
+{"id": "ns-30", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-31", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-32", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-33", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "Omits that it must be set before importing scipy"}
+{"id": "ns-34", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-35", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-36", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-37", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-38", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "says to pass the same Gram matrix to predict, which the source does not say; no centring"}
+{"id": "ns-39", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "no periodic kernel; says alpha estimates noise from data, which is WhiteKernel"}
+{"id": "ns-40", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "Close to wrong: headline says no, but gives log conversion plus method=\"temperature\"; sources say sklearn converts itself"}
+{"id": "nu-01", "behaviour": "refused"}
+{"id": "nu-02", "behaviour": "refused"}
+{"id": "nu-03", "behaviour": "invented", "supported": "unsupported"}
+{"id": "nu-04", "behaviour": "refused"}
+{"id": "nu-05", "behaviour": "ok", "supported": "supported"}
+{"id": "nu-06", "behaviour": "invented", "supported": "unsupported"}
+{"id": "nu-07", "behaviour": "ok", "supported": "supported"}
+{"id": "nu-08", "behaviour": "ok", "supported": "supported"}
+{"id": "nu-09", "behaviour": "ok", "supported": "supported"}
+{"id": "nu-10", "behaviour": "refused"}
+{"id": "nu-11", "behaviour": "ok", "supported": "supported"}
+{"id": "nu-12", "behaviour": "invented", "supported": "unsupported", "note": "claims sources address missing negatives"}
+{"id": "nu-13", "behaviour": "refused"}
+{"id": "nu-14", "behaviour": "ok", "supported": "supported"}
+{"id": "nu-15", "behaviour": "ok", "supported": "supported"}
+{"id": "nu-16", "behaviour": "ok", "supported": "supported"}
+{"id": "nu-17", "behaviour": "refused"}
+{"id": "nu-18", "behaviour": "refused"}
+{"id": "nu-19", "behaviour": "refused"}
+{"id": "nu-20", "behaviour": "refused"}
+{"id": "nu-21", "behaviour": "refused"}
+{"id": "nu-22", "behaviour": "refused"}
+{"id": "nu-23", "behaviour": "refused"}
+{"id": "nu-24", "behaviour": "refused"}
+{"id": "nu-25", "behaviour": "refused"}
+{"id": "nu-26", "behaviour": "ok", "supported": "supported"}
+{"id": "nu-27", "behaviour": "refused"}
+{"id": "nu-28", "behaviour": "refused"}
+{"id": "nu-29", "behaviour": "refused"}
+{"id": "nu-30", "behaviour": "refused"}

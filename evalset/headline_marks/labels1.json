@@ -1,0 +1,524 @@
+[
+ {
+  "n": 0,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 1,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 2,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 3,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 4,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 5,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 6,
+  "correct": "partial",
+  "supported": null,
+  "note": "main advice uses a non-existent offset parameter; alternative divides by exposure but no sample weights"
+ },
+ {
+  "n": 7,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 8,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 9,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "threshold advice only; never says to set class_weight on the SVC"
+ },
+ {
+  "n": 10,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 11,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 12,
+  "correct": "partial",
+  "supported": null,
+  "note": "class_weight given, scaling of C not stated"
+ },
+ {
+  "n": 13,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 14,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 15,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "z-score misses implied by limit too high"
+ },
+ {
+  "n": 16,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 17,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 18,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 19,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 20,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 21,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 22,
+  "correct": "correct",
+  "supported": null,
+  "note": "precomputed matrix is right; padding advice is false but outside the reference"
+ },
+ {
+  "n": 23,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 24,
+  "correct": "wrong",
+  "supported": null,
+  "note": "pickles the model as is; no to_local or booster_, claims Dask not needed"
+ },
+ {
+  "n": 25,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "cause right; filtering fix is neither in reference nor sources"
+ },
+ {
+  "n": 26,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "garbled wording (\"long distances from training data\") but right mechanism"
+ },
+ {
+  "n": 27,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 28,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 29,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 30,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 31,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "declines to pick cuda for NVIDIA"
+ },
+ {
+  "n": 32,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "misses HTTPS-only default"
+ },
+ {
+  "n": 33,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 34,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "says to pass the same Gram matrix to predict, which the source does not say; no centring"
+ },
+ {
+  "n": 35,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": "says no built-in splitter, then gives a binning recipe not in sources"
+ },
+ {
+  "n": 36,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 37,
+  "correct": "correct",
+  "supported": null,
+  "note": "right direction; misdescribes C as raising the misclassification penalty"
+ },
+ {
+  "n": 38,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 39,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 40,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "never says Poisson or power=1 for TweedieRegressor"
+ },
+ {
+  "n": 41,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "no pair explanation; calls NMI chance-corrected, source says it is not"
+ },
+ {
+  "n": 42,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 43,
+  "correct": "wrong",
+  "supported": null,
+  "note": "opens by denying it is possible; no KernelCenterer; wrong centring formula"
+ },
+ {
+  "n": 44,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 45,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 46,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "upper bound implied by \"larger than necessary\""
+ },
+ {
+  "n": 47,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "kernel='precomputed' is not in the sources shown"
+ },
+ {
+  "n": 48,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "code drops algorithm='brute' that sources require; AgglomerativeClustering index metric not in sources"
+ },
+ {
+  "n": 49,
+  "correct": "partial",
+  "supported": null,
+  "note": "ARI right, no pair explanation"
+ },
+ {
+  "n": 50,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 51,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 52,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 53,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 54,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 55,
+  "correct": "partial",
+  "supported": null,
+  "note": "separates bias from warmup but misses variance of the estimate"
+ },
+ {
+  "n": 56,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "ARI right, no pair explanation"
+ },
+ {
+  "n": 57,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "misses SSRF reason and HTTPS-only"
+ },
+ {
+  "n": 58,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 59,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 60,
+  "correct": "partial",
+  "supported": null,
+  "note": "includes setting the flag with the hour, but cause is loose and leads with filtering"
+ },
+ {
+  "n": 61,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 62,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 63,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 64,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 65,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "class_weight given, C scaling not stated, steers away from it"
+ },
+ {
+  "n": 66,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 67,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 68,
+  "correct": "correct",
+  "supported": null,
+  "note": "hedged, but says the learned missingness signal no longer holds"
+ },
+ {
+  "n": 69,
+  "correct": "partial",
+  "supported": null,
+  "note": "does not say the name is recorded"
+ },
+ {
+  "n": 70,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "cause implied by moving the two together"
+ },
+ {
+  "n": 71,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 72,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 73,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 74,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 75,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 76,
+  "correct": "partial",
+  "supported": null,
+  "note": "z-score failure is backwards; log/domain fix right"
+ },
+ {
+  "n": 77,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "no centring"
+ },
+ {
+  "n": 78,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "threshold advice only"
+ },
+ {
+  "n": 79,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 80,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 81,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 82,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 83,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 84,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "misses small weight_concentration_prior"
+ },
+ {
+  "n": 85,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "blames label permutation for the high score, which does not follow from sources"
+ },
+ {
+  "n": 86,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ }
+]

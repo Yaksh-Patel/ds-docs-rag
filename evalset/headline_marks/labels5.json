@@ -1,0 +1,482 @@
+[
+ {
+  "n": 340,
+  "correct": "wrong",
+  "supported": null,
+  "note": "never mentions segments"
+ },
+ {
+  "n": 341,
+  "correct": "ok",
+  "supported": null,
+  "note": "says no such setting; workaround suggestions are generic"
+ },
+ {
+  "n": 342,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 343,
+  "correct": "partial",
+  "supported": null,
+  "note": "right loss, but keeps nn.Sigmoid as final layer and misses saturation"
+ },
+ {
+  "n": 344,
+  "correct": "partial",
+  "supported": null,
+  "note": "hints at reference model and SFT merge, but muddled and partly false"
+ },
+ {
+  "n": 345,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "new version and alias move given; immutability only implicit"
+ },
+ {
+  "n": 346,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 347,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "last sentence's density-alignment reason is not in the sources"
+ },
+ {
+  "n": 348,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "does not say the test set is untouched in tuning and used once"
+ },
+ {
+  "n": 349,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 350,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 351,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 352,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 353,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 354,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "default 30 not mentioned"
+ },
+ {
+  "n": 355,
+  "correct": "partial",
+  "supported": null,
+  "note": "right recommendation, wrong reason"
+ },
+ {
+  "n": 356,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "blames autologging"
+ },
+ {
+  "n": 357,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "bias reduction by boosting only implied; overfitting reason not in sources"
+ },
+ {
+  "n": 358,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 359,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 360,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 361,
+  "correct": "correct",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 362,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "no pip_requirements_override"
+ },
+ {
+  "n": 363,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 364,
+  "correct": "partial",
+  "supported": null,
+  "note": "misses optimistic search score and use-once rule"
+ },
+ {
+  "n": 365,
+  "correct": "partial",
+  "supported": null,
+  "note": "never says averaging leaves bias unchanged"
+ },
+ {
+  "n": 366,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 367,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": "applies rare-positive advice to unlabelled negatives as if it answered"
+ },
+ {
+  "n": 368,
+  "correct": "partial",
+  "supported": null,
+  "note": "names best_iteration, not num_iteration; false num_leaves advice"
+ },
+ {
+  "n": 369,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "predict named without override; fix is re-logging, not updating"
+ },
+ {
+  "n": 370,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 371,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 372,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 373,
+  "correct": "partial",
+  "supported": null,
+  "note": "says leakage, but from future data, not the row's own label"
+ },
+ {
+  "n": 374,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 375,
+  "correct": "partial",
+  "supported": null,
+  "note": "fewer layers is right, diagnosis is not over-smoothing"
+ },
+ {
+  "n": 376,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 377,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 378,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "both facts stated; wrongly says BCEWithLogitsLoss clamps at -100"
+ },
+ {
+  "n": 379,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "metric half is wrong"
+ },
+ {
+  "n": 380,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "declines to answer"
+ },
+ {
+  "n": 381,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": "claims sources address missing negatives"
+ },
+ {
+  "n": 382,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 383,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 384,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 385,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "default-to-best-iteration claim not in sources"
+ },
+ {
+  "n": 386,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 387,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "says leakage, but from future data, not the row's own label"
+ },
+ {
+  "n": 388,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "PSI and CSI names expanded wrongly"
+ },
+ {
+  "n": 389,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 390,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "nested being cleaner only implied"
+ },
+ {
+  "n": 391,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 392,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 393,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 394,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 395,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 396,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "misses convex preference; misreads the table"
+ },
+ {
+  "n": 397,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 398,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "reverses which method is cleaner"
+ },
+ {
+  "n": 399,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 400,
+  "correct": "partial",
+  "supported": null,
+  "note": "skew and salting named, but hedged among other causes"
+ },
+ {
+  "n": 401,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 402,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": "presents anomaly detection as the answer"
+ },
+ {
+  "n": 403,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 404,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "claim about default using all iterations not in sources"
+ },
+ {
+  "n": 405,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 406,
+  "correct": "wrong",
+  "supported": null,
+  "note": "denies the filter exists"
+ },
+ {
+  "n": 407,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "misses the predict test step"
+ },
+ {
+  "n": 408,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 409,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 410,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "different models per fold only implied"
+ },
+ {
+  "n": 411,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 412,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "default 30 not mentioned"
+ },
+ {
+  "n": 413,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 414,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 415,
+  "correct": "wrong",
+  "supported": null,
+  "note": "new version and alias mentioned, but no re-logging with a signature"
+ },
+ {
+  "n": 416,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 417,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 418,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 419,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ }
+]

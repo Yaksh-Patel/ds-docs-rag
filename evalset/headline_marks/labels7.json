@@ -1,0 +1,506 @@
+[
+ {
+  "n": 502,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 503,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 504,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 505,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 506,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 507,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "Close to wrong: headline says no, but gives log conversion plus method=\"temperature\"; sources say sklearn converts itself"
+ },
+ {
+  "n": 508,
+  "correct": "partial",
+  "supported": null,
+  "note": "Names the default workspace and need for permission; misses the config setting"
+ },
+ {
+  "n": 509,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 510,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 511,
+  "correct": "wrong",
+  "supported": null,
+  "note": "Never says trees cannot extrapolate; no detrending"
+ },
+ {
+  "n": 512,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "Right cause, but sources shown say nothing about latency breakdown or ONNX overhead"
+ },
+ {
+  "n": 513,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 514,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 515,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "Vague on BatchNorm; zero_grad placed right after last backward; BatchNorm claim not in sources"
+ },
+ {
+  "n": 516,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 517,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "DENY is right; says default applies because no grant matches, not as a floor"
+ },
+ {
+  "n": 518,
+  "correct": "partial",
+  "supported": null,
+  "note": "Says trees are not the bottleneck, but blames mostly interpreter, serialization and I/O"
+ },
+ {
+  "n": 519,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 520,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "Lowering the default is right; explanation of the override is muddled and not in sources"
+ },
+ {
+  "n": 521,
+  "correct": "correct",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 522,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 523,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 524,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 525,
+  "correct": "partial",
+  "supported": null,
+  "note": "Encoding fix given; default UTF-8 not stated, no decode_error fallback"
+ },
+ {
+  "n": 526,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 527,
+  "correct": "partial",
+  "supported": null,
+  "note": "Misses the nobody-would-act-differently case"
+ },
+ {
+  "n": 528,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "Workspace-level grant implied rather than spelled out"
+ },
+ {
+  "n": 529,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 530,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "Misses BatchNorm part"
+ },
+ {
+  "n": 531,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "Misses zero_grad once per group and BatchNorm part"
+ },
+ {
+  "n": 532,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 533,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 534,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 535,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 536,
+  "correct": "correct",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 537,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 538,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 539,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 540,
+  "correct": "partial",
+  "supported": null,
+  "note": "Own examples yes; tests rely on text similarity, not structure or a judged property"
+ },
+ {
+  "n": 541,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "Never says to set the encoding parameter or that UTF-8 is the default"
+ },
+ {
+  "n": 542,
+  "correct": "correct",
+  "supported": null,
+  "note": "Partition not named, but overwrite without duplicates and atomic swap are there"
+ },
+ {
+  "n": 543,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 544,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 545,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 546,
+  "correct": "wrong",
+  "supported": null,
+  "note": "Says BatchNorm works seamlessly; zero_grad placed before the backward pass"
+ },
+ {
+  "n": 547,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 548,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 549,
+  "correct": "partial",
+  "supported": null,
+  "note": "Hints at default taking precedence and removing it; floor not clear, no DENY"
+ },
+ {
+  "n": 550,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 551,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "Not exact match, but offers agent metrics and calibration; misapplied to regression tests"
+ },
+ {
+  "n": 552,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 553,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 554,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 555,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "Close to partial: mentions default workspace access, but says to create one and misses the setting"
+ },
+ {
+  "n": 556,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 557,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 558,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 559,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 560,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 561,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "Says sources name no metric; doesn't answer"
+ },
+ {
+  "n": 562,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 563,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 564,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "Right cause; misreads \"under a tenth\" as under a tenth of a millisecond"
+ },
+ {
+  "n": 565,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 566,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 567,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "Never says to set the encoding parameter or that UTF-8 is the default"
+ },
+ {
+  "n": 568,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "Misses default workspace and setting; sources say the seeded user role gives no read access"
+ },
+ {
+  "n": 569,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "Omits that it must be set before importing scipy"
+ },
+ {
+  "n": 570,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "Misses default workspace and setting; sources say workspace membership alone gives no read access"
+ },
+ {
+  "n": 571,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "Lacks workspace visibility, but doesn't mention the direct experiment grant; muddled"
+ },
+ {
+  "n": 572,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "Garbled reason for the day argument, a side point"
+ },
+ {
+  "n": 573,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 574,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "Misses FrozenEstimator with CalibratedClassifierCV"
+ },
+ {
+  "n": 575,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 576,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 577,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 578,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 579,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 580,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 581,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 582,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 583,
+  "correct": "correct",
+  "supported": null,
+  "note": "Permission name invented, but both facts are there"
+ },
+ {
+  "n": 584,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 585,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ }
+]

@@ -172,3 +172,22 @@ same 3,709, then `python -m docrag.finetune train 1e-4 hard`, and so on. Scores 
 - **Marking:** Opus agents, blind, the same rules. The 9B answers are mixed in and marked a second time, because an earlier set scored 61 good and then 56 when
   marked twice. The differences use this second marking. **The headline score stays the first one, 139 of 180,** and both are published.
 - Nothing is chosen from these numbers. Code: `docrag.headline`.
+
+## Result of the three comparisons (2026-12-31)
+
+Good answers on the 180 new questions, all marked in the same blind round. "Difference" is the 9B model minus that row, with its 95% interval.
+
+| Version | Good, of 180 | Of the 150 with an answer | Of the 30 with no answer in the docs | Difference, in points | Typical time |
+|---|---|---|---|---|---|
+| **9B model with the search (the assistant)** | 136 (76%) | 110 | 26 | | 9.6 s |
+| 4B model, same passages | 123 (68%) | 96 | 27 | +7.2 (+1.1 to +12.8) | 5.5 s |
+| Agent: 9B, does its own searches | 116 (64%) | 103 | 13 | +11.1 (+3.3 to +18.3) | 10.2 s |
+| 9B model without documents | 23 (13%) | 22 | 1 | +62.8 (+54.4 to +70.6) | 4.1 s |
+
+- **The headline score stays 139 of 180 (77%),** from the first marking, as set beforehand. The second gave the same answers 136; three marks changed, all close calls.
+- **The documents matter most.** Without them the model has no way to know what the docs leave out, so its 1 of 30 is expected. Compare it on the 150: 22 against 110.
+- **The 4B model** loses on questions that have an answer, not on the other 30. It is about 4 seconds faster.
+- **The agent** loses mainly on the 30 questions with no answer in the docs, where it invents one more often. It searched 1.02 times a question on average, so
+  it hardly used its freedom to search again. It also gets four passages a search, not five, so this compares two set-ups, not searching alone.
+- **Marking:** 664 answers by eight Opus agents, blind; the other 56 plainly refused and are scored by rule. No person has checked the questions or the marks.
+- Results: `results/headline.json`, `answers_new_*.jsonl`, `marked_new_*.jsonl`, `marked_final_A_again.jsonl`; marks: `evalset/headline_marks/`.

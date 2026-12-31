@@ -1,0 +1,470 @@
+[
+ {
+  "n": 586,
+  "correct": "wrong",
+  "supported": null,
+  "note": "redeploy/rerun, neither required mechanism"
+ },
+ {
+  "n": 587,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 588,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 589,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 590,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "cross-fitting explained, never says to use fit_transform for training data"
+ },
+ {
+  "n": 591,
+  "correct": "wrong",
+  "supported": null,
+  "note": "invents an rbf loss for SGDClassifier"
+ },
+ {
+  "n": 592,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": "flat no; sources silent on it"
+ },
+ {
+  "n": 593,
+  "correct": "ok",
+  "supported": "unsupported",
+  "note": "says undocumented; misnamed delete call and manual removal not in sources"
+ },
+ {
+  "n": 594,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "misses the <=4.5.0 case"
+ },
+ {
+  "n": 595,
+  "correct": "correct",
+  "supported": null,
+  "note": "close: says model may read data as directives"
+ },
+ {
+  "n": 596,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "omits that it is only a temporary workaround"
+ },
+ {
+  "n": 597,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 598,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "loader right, but says not to use skops"
+ },
+ {
+  "n": 599,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 600,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 601,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "says auth still required; source says FastAPI routes may bypass it"
+ },
+ {
+  "n": 602,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 603,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "prefix described, stripping implied"
+ },
+ {
+  "n": 604,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": "admits docs silent, then prescribes a library and isotonic fix"
+ },
+ {
+  "n": 605,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "Cloud Run right, batch rerun is wrong"
+ },
+ {
+  "n": 606,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "predict_proba requirement not stated"
+ },
+ {
+  "n": 607,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "says trips crossing midnight, not the 2am change"
+ },
+ {
+  "n": 608,
+  "correct": "correct",
+  "supported": null,
+  "note": "calls mixing parameter alpha, not l1_ratio"
+ },
+ {
+  "n": 609,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 610,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "never names mlflow.lightgbm.load_model"
+ },
+ {
+  "n": 611,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "check right, switch method wrong"
+ },
+ {
+  "n": 612,
+  "correct": "wrong",
+  "supported": null,
+  "note": "says only the body is signed; encoding right"
+ },
+ {
+  "n": 613,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 614,
+  "correct": "partial",
+  "supported": null,
+  "note": "made-up class name; manual self-training loop with threshold is right"
+ },
+ {
+  "n": 615,
+  "correct": "correct",
+  "supported": null,
+  "note": "close: similar routes and time slots, uses standard deviation"
+ },
+ {
+  "n": 616,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 617,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 618,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "never says to use fit_transform for training data"
+ },
+ {
+  "n": 619,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 620,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 621,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 622,
+  "correct": "partial",
+  "supported": null,
+  "note": "distribution shift, but not the season mismatch"
+ },
+ {
+  "n": 623,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 624,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "puts 4.5.0 itself on the wrong side"
+ },
+ {
+  "n": 625,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "conclusion right, reason garbled"
+ },
+ {
+  "n": 626,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "batch given the Cloud Run rollback"
+ },
+ {
+  "n": 627,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 628,
+  "correct": "partial",
+  "supported": null,
+  "note": "no, but not the missing instruction/data separation"
+ },
+ {
+  "n": 629,
+  "correct": "partial",
+  "supported": null,
+  "note": "says trashed runs may be excluded by default"
+ },
+ {
+  "n": 630,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "random Fourier features = RBFSampler"
+ },
+ {
+  "n": 631,
+  "correct": "partial",
+  "supported": null,
+  "note": "loop with partial_fit, not warm_start/max_iter=1"
+ },
+ {
+  "n": 632,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 633,
+  "correct": "wrong",
+  "supported": null,
+  "note": "says no switch exists"
+ },
+ {
+  "n": 634,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "prefix step given from the signing side"
+ },
+ {
+  "n": 635,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "check right, switch method wrong"
+ },
+ {
+  "n": 636,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "error around a median, not near-identical trips"
+ },
+ {
+  "n": 637,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 638,
+  "correct": "partial",
+  "supported": null,
+  "note": "indicator columns by hand, misses add_indicator/MissingIndicator"
+ },
+ {
+  "n": 639,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "header format mentioned, stripping the prefix not explained"
+ },
+ {
+  "n": 640,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 641,
+  "correct": "wrong",
+  "supported": null,
+  "note": "says results should be identical"
+ },
+ {
+  "n": 642,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 643,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "redeploy/rerun, neither required mechanism"
+ },
+ {
+  "n": 644,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "loop idea only, no warm_start/max_iter=1"
+ },
+ {
+  "n": 645,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 646,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "loader right, skops missing"
+ },
+ {
+  "n": 647,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "close: only the L2 term, not the L1/L2 mix"
+ },
+ {
+  "n": 648,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "close: only the L2 term, not the L1/L2 mix"
+ },
+ {
+  "n": 649,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 650,
+  "correct": "wrong",
+  "supported": null,
+  "note": "wraps an inner model; super().__init__ treated as optional"
+ },
+ {
+  "n": 651,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 652,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 653,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 654,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 655,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "cause right; offers removing rows as a fix"
+ },
+ {
+  "n": 656,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "spread around route median, not same date and hour"
+ },
+ {
+  "n": 657,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "new conda env mentioned, but also a wrong channel-switch API"
+ },
+ {
+  "n": 658,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "linear model step only implied"
+ },
+ {
+  "n": 659,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 660,
+  "correct": "wrong",
+  "supported": null,
+  "note": "says it can't be inspected"
+ },
+ {
+  "n": 661,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "group median baseline, no spread measured"
+ },
+ {
+  "n": 662,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 663,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ }
+]

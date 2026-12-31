@@ -1,0 +1,494 @@
+[
+ {
+  "n": 420,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 421,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 422,
+  "correct": "wrong",
+  "supported": null,
+  "note": "advises a smaller batch; negatives only a side remark"
+ },
+ {
+  "n": 423,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "\"nearly half of late trips\" misreads the source (24%)"
+ },
+ {
+  "n": 424,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "why it matters is stated loosely"
+ },
+ {
+  "n": 425,
+  "correct": "partial",
+  "supported": null,
+  "note": "no MKL as the source"
+ },
+ {
+  "n": 426,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": "classifier soft voting passed off as label combining"
+ },
+ {
+  "n": 427,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "names rank fusion but recommends normalising scores"
+ },
+ {
+  "n": 428,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 429,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 430,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "ScriptModule being blocked is not in the sources"
+ },
+ {
+  "n": 431,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 432,
+  "correct": "partial",
+  "supported": null,
+  "note": "mentions BLAS, but says n_jobs=1 prevents multi-core use"
+ },
+ {
+  "n": 433,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 434,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "standard processing not stated; source logs a pipeline for the micro-service case"
+ },
+ {
+  "n": 435,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 436,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "fuse by rank only, no formula"
+ },
+ {
+  "n": 437,
+  "correct": "wrong",
+  "supported": null,
+  "note": "says yes, hedges on noise; never says noise points are left out"
+ },
+ {
+  "n": 438,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 439,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 440,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 441,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 442,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 443,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 444,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 445,
+  "correct": "correct",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 446,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "no condition-number squaring; Ridge as an SVD solver not in sources"
+ },
+ {
+  "n": 447,
+  "correct": "correct",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 448,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 449,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "aside about non-customers is speculative"
+ },
+ {
+  "n": 450,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 451,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "does not say the condition number is squared"
+ },
+ {
+  "n": 452,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 453,
+  "correct": "correct",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 454,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 455,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 456,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "micro-service claim misreads the source, which logs a pipeline"
+ },
+ {
+  "n": 457,
+  "correct": "partial",
+  "supported": null,
+  "note": "no size of the gain"
+ },
+ {
+  "n": 458,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "fuse by rank only, no formula"
+ },
+ {
+  "n": 459,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 460,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 461,
+  "correct": "partial",
+  "supported": null,
+  "note": "wrong denominator (adds 1, not alpha times V)"
+ },
+ {
+  "n": 462,
+  "correct": "partial",
+  "supported": null,
+  "note": "hold-out check, but not that many bins inflate IV"
+ },
+ {
+  "n": 463,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 464,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": "admits the gap, then gives a method anyway"
+ },
+ {
+  "n": 465,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "noise and fresh data mentioned, not many bins or a shuffled copy"
+ },
+ {
+  "n": 466,
+  "correct": "partial",
+  "supported": null,
+  "note": "standard pre/postprocessing not stated"
+ },
+ {
+  "n": 467,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": "close: admits no instructions, but still asserts it cannot be done"
+ },
+ {
+  "n": 468,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "micro-service claim misreads the source, which logs a pipeline"
+ },
+ {
+  "n": 469,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 470,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 471,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 472,
+  "correct": "wrong",
+  "supported": null,
+  "note": "asymmetry stated backwards"
+ },
+ {
+  "n": 473,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 474,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 475,
+  "correct": "partial",
+  "supported": null,
+  "note": "selection yes, but calls it a confounder, no collider"
+ },
+ {
+  "n": 476,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 477,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 478,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 479,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 480,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "says the sources do not explain it"
+ },
+ {
+  "n": 481,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 482,
+  "correct": "partial",
+  "supported": null,
+  "note": "no condition-number squaring"
+ },
+ {
+  "n": 483,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 484,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 485,
+  "correct": "wrong",
+  "supported": null,
+  "note": "normalises scores instead of using ranks"
+ },
+ {
+  "n": 486,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "calls it likely real; sparse-bin point not in sources"
+ },
+ {
+  "n": 487,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 488,
+  "correct": "partial",
+  "supported": null,
+  "note": "vague; scope of the two roughly reversed"
+ },
+ {
+  "n": 489,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 490,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 491,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 492,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "leak implied by copies on both sides"
+ },
+ {
+  "n": 493,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 494,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "BLAS threads not in the shown sources (text cut off)"
+ },
+ {
+  "n": 495,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "last sentence on non-convex shapes is hedged speculation"
+ },
+ {
+  "n": 496,
+  "correct": "correct",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 497,
+  "correct": "partial",
+  "supported": null,
+  "note": "no borrowed pickup-zone median"
+ },
+ {
+  "n": 498,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "mostly leakage; few-rows advice is for hundreds, not thousands"
+ },
+ {
+  "n": 499,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 500,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "garbled remark on where checks are skipped"
+ },
+ {
+  "n": 501,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ }
+]

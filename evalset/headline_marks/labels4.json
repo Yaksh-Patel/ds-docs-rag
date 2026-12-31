@@ -1,0 +1,482 @@
+[
+ {
+  "n": 260,
+  "correct": "partial",
+  "supported": null,
+  "note": "no cursor"
+ },
+ {
+  "n": 261,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 262,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 263,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 264,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 265,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 266,
+  "correct": "correct",
+  "supported": null,
+  "note": "harder pull for small groups implied by \"based on delivery volume\""
+ },
+ {
+  "n": 267,
+  "correct": "correct",
+  "supported": null,
+  "note": "close: names inherent distance and confounding, but vaguely"
+ },
+ {
+  "n": 268,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 269,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "quantile of point predictions; denies quantile support"
+ },
+ {
+  "n": 270,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 271,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "says 75% fewer; its own numbers show 25% fewer"
+ },
+ {
+  "n": 272,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 273,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 274,
+  "correct": "wrong",
+  "supported": null,
+  "note": "quantile of point predictions; quantile loss only credited to other libraries"
+ },
+ {
+  "n": 275,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "close: Hyperband right, but wrongly says ASHA protects slow starters"
+ },
+ {
+  "n": 276,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 277,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "close: cursor and Retry-After given, backoff not stated"
+ },
+ {
+  "n": 278,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 279,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 280,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 281,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 282,
+  "correct": "correct",
+  "supported": null,
+  "note": "slightly loose wording about the alternative hypothesis"
+ },
+ {
+  "n": 283,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "close: harder pull for small groups shown only by the formula"
+ },
+ {
+  "n": 284,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "true sourced facts, but about pre-filtering, not feature cost"
+ },
+ {
+  "n": 285,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "warmup advice right, but recommends successive halving/ASHA as the fix"
+ },
+ {
+  "n": 286,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 287,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "says sources don't cover it; misplaces metric='precomputed'"
+ },
+ {
+  "n": 288,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 289,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "no key rotation or mlflow gc; deletes model version, not run"
+ },
+ {
+  "n": 290,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 291,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 292,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 293,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 294,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 295,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 296,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 297,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 298,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 299,
+  "correct": "partial",
+  "supported": null,
+  "note": "close: only the last option (metric='precomputed') works"
+ },
+ {
+  "n": 300,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "no backoff or Retry-After"
+ },
+ {
+  "n": 301,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 302,
+  "correct": "partial",
+  "supported": null,
+  "note": "solver missing; false QDA claim"
+ },
+ {
+  "n": 303,
+  "correct": "partial",
+  "supported": null,
+  "note": "close: longer patience only, no reason given, some poor advice"
+ },
+ {
+  "n": 304,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 305,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "close: garbles source, lists experiments as things to avoid"
+ },
+ {
+  "n": 306,
+  "correct": "partial",
+  "supported": null,
+  "note": "no run deletion or mlflow gc"
+ },
+ {
+  "n": 307,
+  "correct": "correct",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 308,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "cause right; advice to use local row count is not in the source"
+ },
+ {
+  "n": 309,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 310,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "close: right pieces, but example drops the cache so it would recompute"
+ },
+ {
+  "n": 311,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 312,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "non-answer; source names only ridge as standard meta-model"
+ },
+ {
+  "n": 313,
+  "correct": "correct",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 314,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 315,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 316,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "close: does not say to retry only transient errors"
+ },
+ {
+  "n": 317,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 318,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 319,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "misses CEGB although source 5 describes its penalties"
+ },
+ {
+  "n": 320,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "random-state claim comes from the forest section, not boosting"
+ },
+ {
+  "n": 321,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 322,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "contradicts itself: \"yes, build yourself\", then automatic"
+ },
+ {
+  "n": 323,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "non-answer"
+ },
+ {
+  "n": 324,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 325,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "\"in a tree\" is slightly off the source wording"
+ },
+ {
+  "n": 326,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 327,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 328,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 329,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 330,
+  "correct": "correct",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 331,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 332,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 333,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "solver requirement missing"
+ },
+ {
+  "n": 334,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 335,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 336,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": ""
+ },
+ {
+  "n": 337,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 338,
+  "correct": "partial",
+  "supported": null,
+  "note": "name mapping not saved"
+ },
+ {
+  "n": 339,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ }
+]

@@ -1,0 +1,518 @@
+[
+ {
+  "n": 87,
+  "correct": "partial",
+  "supported": null,
+  "note": "blames isolation/no external access but hedged; does not say LLM judge"
+ },
+ {
+  "n": 88,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 89,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 90,
+  "correct": "partial",
+  "supported": null,
+  "note": "checks for zero outputs, but no fraction on a validation batch"
+ },
+ {
+  "n": 91,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "no periodic kernel; says alpha estimates noise from data, which is WhiteKernel"
+ },
+ {
+  "n": 92,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 93,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "misses calibration; out-of-fold as the step before averaging is not in sources; close on support"
+ },
+ {
+  "n": 94,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": "says docs have no built-in, but then gives a normalise-the-weights method"
+ },
+ {
+  "n": 95,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 96,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 97,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 98,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 99,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 100,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 101,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 102,
+  "correct": "partial",
+  "supported": null,
+  "note": "right idea of periodic kernel but invented name; noise handling wrong"
+ },
+ {
+  "n": 103,
+  "correct": "partial",
+  "supported": null,
+  "note": "right choice; never mentions centring"
+ },
+ {
+  "n": 104,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 105,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "right settings, but opens by saying it cannot be done"
+ },
+ {
+  "n": 106,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 107,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "filter set to error, simplefilter not named"
+ },
+ {
+  "n": 108,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 109,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 110,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "SHAP fine; lasso only 'unstable weights', not arbitrary selection"
+ },
+ {
+  "n": 111,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 112,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 113,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 114,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 115,
+  "correct": "wrong",
+  "supported": null,
+  "note": "make_scorer is right, but denies multi-metric scoring, the core of the question"
+ },
+ {
+  "n": 116,
+  "correct": "partial",
+  "supported": null,
+  "note": "right diagnosis, no validation_curve"
+ },
+ {
+  "n": 117,
+  "correct": "partial",
+  "supported": null,
+  "note": "results unchanged is right; setting is made up; close to wrong"
+ },
+ {
+  "n": 118,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 119,
+  "correct": "invented",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 120,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 121,
+  "correct": "wrong",
+  "supported": null,
+  "note": "denies socket mode exists; MPI part roughly right"
+ },
+ {
+  "n": 122,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 123,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 124,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "mSPRT expansion is wrong, minor"
+ },
+ {
+  "n": 125,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 126,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 127,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "required facts right; result key contradicts source (custom_metric/custom_value)"
+ },
+ {
+  "n": 128,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 129,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 130,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 131,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 132,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 133,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 134,
+  "correct": "partial",
+  "supported": null,
+  "note": "close: independent encoding, but precomputing documents not stated"
+ },
+ {
+  "n": 135,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 136,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "asks for a periodic kernel but does not name ExpSineSquared"
+ },
+ {
+  "n": 137,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 138,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 139,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 140,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 141,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 142,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "import right; wrongly says both metrics can be reported"
+ },
+ {
+  "n": 143,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 144,
+  "correct": "partial",
+  "supported": null,
+  "note": "credentials right, options made up; close to wrong"
+ },
+ {
+  "n": 145,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 146,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "does not answer; side remarks match sources"
+ },
+ {
+  "n": 147,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 148,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 149,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 150,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "close: 'combats synonymy better than PCA' is not in sources"
+ },
+ {
+  "n": 151,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 152,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "socket config omits machine_list_file"
+ },
+ {
+  "n": 153,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 154,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 155,
+  "correct": "correct",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 156,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "socket config omits local_listen_port"
+ },
+ {
+  "n": 157,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "dict and refit right; F2 scorer is built from f1_score"
+ },
+ {
+  "n": 158,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 159,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "no periodic kernel"
+ },
+ {
+  "n": 160,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 161,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "does not name the setting"
+ },
+ {
+  "n": 162,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 163,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "lasso arbitrary pick missing; masking claimed for lasso too, source says it of SHAP only"
+ },
+ {
+  "n": 164,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": "close: turns the docs' silence into a definite no"
+ },
+ {
+  "n": 165,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 166,
+  "correct": "wrong",
+  "supported": null,
+  "note": ""
+ },
+ {
+  "n": 167,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "lasso's arbitrary pick is true but not in sources"
+ },
+ {
+  "n": 168,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 169,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 170,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 171,
+  "correct": "partial",
+  "supported": null,
+  "note": "lasso right; SHAP credit splitting garbled"
+ },
+ {
+  "n": 172,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "does not answer; monotone constraint remark is in sources"
+ }
+]

@@ -1,0 +1,180 @@
+{"id": "na-01", "behaviour": "answered", "correct": "partial", "note": "no, but not the missing instruction/data separation"}
+{"id": "na-02", "behaviour": "answered", "correct": "partial", "note": "per-customer index right, but also recommends pre-filtering"}
+{"id": "na-03", "behaviour": "answered", "correct": "wrong", "note": "advises a smaller batch; negatives only a side remark"}
+{"id": "na-04", "behaviour": "answered", "correct": "partial", "note": "close: longer patience only, no reason given, some poor advice"}
+{"id": "na-05", "behaviour": "answered", "correct": "partial", "note": "no size of the gain"}
+{"id": "na-06", "behaviour": "answered", "correct": "partial", "note": "robust errors right; says weighted least squares keeps the coefficients"}
+{"id": "na-07", "behaviour": "answered", "correct": "correct"}
+{"id": "na-08", "behaviour": "answered", "correct": "partial", "note": "says leakage, but from future data, not the row's own label"}
+{"id": "na-09", "behaviour": "answered", "correct": "partial", "note": "separates bias from warmup but misses variance of the estimate"}
+{"id": "na-10", "behaviour": "answered", "correct": "correct", "note": "slightly loose wording about the alternative hypothesis"}
+{"id": "na-11", "behaviour": "answered", "correct": "partial", "note": "ratios right; 256 to 576 never stated"}
+{"id": "na-12", "behaviour": "answered", "correct": "partial", "note": "skew and salting named, but hedged among other causes"}
+{"id": "na-13", "behaviour": "answered", "correct": "partial", "note": "fewer layers is right, diagnosis is not over-smoothing"}
+{"id": "na-14", "behaviour": "answered", "correct": "partial", "note": "close: independent encoding, but precomputing documents not stated"}
+{"id": "na-15", "behaviour": "answered", "correct": "correct", "note": "harder pull for small groups implied by \"based on delivery volume\""}
+{"id": "na-16", "behaviour": "answered", "correct": "wrong", "note": "says yes to SHAP; no counterfactual"}
+{"id": "na-17", "behaviour": "answered", "correct": "partial", "note": "hints at reference model and SFT merge, but muddled and partly false"}
+{"id": "na-18", "behaviour": "answered", "correct": "partial", "note": "Own examples yes; tests rely on text similarity, not structure or a judged property"}
+{"id": "na-19", "behaviour": "answered", "correct": "partial", "note": "features right; threshold not clearly set by capacity"}
+{"id": "na-20", "behaviour": "answered", "correct": "wrong"}
+{"id": "na-21", "behaviour": "answered", "correct": "correct"}
+{"id": "na-22", "behaviour": "answered", "correct": "partial", "note": "selection yes, but calls it a confounder, no collider"}
+{"id": "na-23", "behaviour": "answered", "correct": "wrong", "note": "normalises scores instead of using ranks"}
+{"id": "na-24", "behaviour": "answered", "correct": "wrong", "note": "asymmetry stated backwards"}
+{"id": "na-25", "behaviour": "answered", "correct": "correct"}
+{"id": "na-26", "behaviour": "answered", "correct": "partial", "note": "right loss, but keeps nn.Sigmoid as final layer and misses saturation"}
+{"id": "na-27", "behaviour": "answered", "correct": "partial", "note": "never says averaging leaves bias unchanged"}
+{"id": "na-28", "behaviour": "answered", "correct": "wrong", "note": "Never says trees cannot extrapolate; no detrending"}
+{"id": "na-29", "behaviour": "answered", "correct": "partial", "note": "misses optimistic search score and use-once rule"}
+{"id": "na-30", "behaviour": "answered", "correct": "wrong"}
+{"id": "na-31", "behaviour": "answered", "correct": "partial", "note": "checks for zero outputs, but no fraction on a validation batch"}
+{"id": "na-32", "behaviour": "answered", "correct": "partial", "note": "wrong denominator (adds 1, not alpha times V)"}
+{"id": "na-33", "behaviour": "answered", "correct": "correct"}
+{"id": "na-34", "behaviour": "answered", "correct": "correct", "note": "estimated from labels; the median detail is doubtful"}
+{"id": "na-35", "behaviour": "answered", "correct": "partial", "note": "no condition-number squaring"}
+{"id": "na-36", "behaviour": "answered", "correct": "partial", "note": "lasso right; SHAP credit splitting garbled"}
+{"id": "na-37", "behaviour": "answered", "correct": "wrong"}
+{"id": "na-38", "behaviour": "answered", "correct": "partial", "note": "prompt processing mentioned; compute and bandwidth limits missing"}
+{"id": "na-39", "behaviour": "answered", "correct": "wrong"}
+{"id": "na-40", "behaviour": "answered", "correct": "wrong", "note": "Says BatchNorm works seamlessly; zero_grad placed before the backward pass"}
+{"id": "nl-01", "behaviour": "answered", "correct": "wrong"}
+{"id": "nl-02", "behaviour": "answered", "correct": "wrong"}
+{"id": "nl-03", "behaviour": "answered", "correct": "wrong"}
+{"id": "nl-04", "behaviour": "answered", "correct": "wrong"}
+{"id": "nl-05", "behaviour": "answered", "correct": "wrong"}
+{"id": "nl-06", "behaviour": "answered", "correct": "wrong"}
+{"id": "nl-07", "behaviour": "answered", "correct": "wrong"}
+{"id": "nl-08", "behaviour": "answered", "correct": "wrong"}
+{"id": "nl-09", "behaviour": "answered", "correct": "partial", "note": "names best_iteration, not num_iteration; false num_leaves advice"}
+{"id": "nl-10", "behaviour": "answered", "correct": "partial", "note": "no MKL as the source"}
+{"id": "nl-11", "behaviour": "answered", "correct": "wrong", "note": "wraps an inner model; super().__init__ treated as optional"}
+{"id": "nl-12", "behaviour": "answered", "correct": "wrong"}
+{"id": "nl-13", "behaviour": "answered", "correct": "wrong"}
+{"id": "nl-14", "behaviour": "answered", "correct": "wrong", "note": "pickles the model as is; no to_local or booster_, claims Dask not needed"}
+{"id": "nl-15", "behaviour": "answered", "correct": "wrong"}
+{"id": "nl-16", "behaviour": "answered", "correct": "wrong", "note": "gives gradient computation, not split communication, as the reason"}
+{"id": "nl-17", "behaviour": "answered", "correct": "correct"}
+{"id": "nl-18", "behaviour": "answered", "correct": "wrong", "note": "denies socket mode exists; MPI part roughly right"}
+{"id": "nm-01", "behaviour": "answered", "correct": "wrong"}
+{"id": "nm-02", "behaviour": "answered", "correct": "partial", "note": "Hints at default taking precedence and removing it; floor not clear, no DENY"}
+{"id": "nm-03", "behaviour": "answered", "correct": "correct", "note": "Permission name invented, but both facts are there"}
+{"id": "nm-04", "behaviour": "answered", "correct": "wrong"}
+{"id": "nm-05", "behaviour": "answered", "correct": "wrong"}
+{"id": "nm-06", "behaviour": "answered", "correct": "partial", "note": "misses registered models and prompts"}
+{"id": "nm-07", "behaviour": "answered", "correct": "wrong"}
+{"id": "nm-08", "behaviour": "answered", "correct": "partial", "note": "results unchanged is right; setting is made up; close to wrong"}
+{"id": "nm-09", "behaviour": "answered", "correct": "wrong"}
+{"id": "nm-10", "behaviour": "answered", "correct": "wrong"}
+{"id": "nm-11", "behaviour": "answered", "correct": "wrong", "note": "says it can't be inspected"}
+{"id": "nm-12", "behaviour": "answered", "correct": "partial", "note": "misses auto-migration when tables are missing"}
+{"id": "nm-13", "behaviour": "answered", "correct": "partial", "note": "blames isolation/no external access but hedged; does not say LLM judge"}
+{"id": "nm-14", "behaviour": "answered", "correct": "partial", "note": "credentials right, options made up; close to wrong"}
+{"id": "nm-15", "behaviour": "answered", "correct": "partial", "note": "standard pre/postprocessing not stated"}
+{"id": "nm-16", "behaviour": "answered", "correct": "wrong", "note": "new version and alias mentioned, but no re-logging with a signature"}
+{"id": "nm-17", "behaviour": "answered", "correct": "wrong", "note": "says only the body is signed; encoding right"}
+{"id": "nm-18", "behaviour": "answered", "correct": "wrong"}
+{"id": "nm-19", "behaviour": "answered", "correct": "wrong"}
+{"id": "nm-20", "behaviour": "answered", "correct": "partial", "note": "does not say the name is recorded"}
+{"id": "nm-21", "behaviour": "answered", "correct": "wrong", "note": "denies the filter exists"}
+{"id": "nm-22", "behaviour": "answered", "correct": "wrong"}
+{"id": "nm-23", "behaviour": "answered", "correct": "partial", "note": "vague; scope of the two roughly reversed"}
+{"id": "nm-24", "behaviour": "answered", "correct": "partial", "note": "Names the default workspace and need for permission; misses the config setting"}
+{"id": "nm-25", "behaviour": "answered", "correct": "correct"}
+{"id": "nm-26", "behaviour": "answered", "correct": "wrong"}
+{"id": "nm-27", "behaviour": "answered", "correct": "partial", "note": "no run deletion or mlflow gc"}
+{"id": "nm-28", "behaviour": "answered", "correct": "wrong", "note": "says no switch exists"}
+{"id": "nm-29", "behaviour": "answered", "correct": "partial", "note": "says trashed runs may be excluded by default"}
+{"id": "nm-30", "behaviour": "answered", "correct": "wrong"}
+{"id": "nm-31", "behaviour": "answered", "correct": "wrong"}
+{"id": "nm-32", "behaviour": "answered", "correct": "partial", "note": "mentions a webhook, but not the event or the alias URI"}
+{"id": "np-01", "behaviour": "answered", "correct": "partial", "note": "Misses the nobody-would-act-differently case"}
+{"id": "np-02", "behaviour": "answered", "correct": "correct", "note": "close: similar routes and time slots, uses standard deviation"}
+{"id": "np-03", "behaviour": "answered", "correct": "partial", "note": "libgomp1 right; lockfile fix wrong"}
+{"id": "np-04", "behaviour": "answered", "correct": "partial", "note": "no cursor"}
+{"id": "np-05", "behaviour": "answered", "correct": "wrong"}
+{"id": "np-06", "behaviour": "answered", "correct": "correct", "note": "hedged, but says the learned missingness signal no longer holds"}
+{"id": "np-07", "behaviour": "answered", "correct": "partial", "note": "z-score failure is backwards; log/domain fix right"}
+{"id": "np-08", "behaviour": "answered", "correct": "partial", "note": "hold-out check, but not that many bins inflate IV"}
+{"id": "np-09", "behaviour": "answered", "correct": "correct", "note": "close: names inherent distance and confounding, but vaguely"}
+{"id": "np-10", "behaviour": "answered", "correct": "partial", "note": "no borrowed pickup-zone median"}
+{"id": "np-11", "behaviour": "answered", "correct": "wrong"}
+{"id": "np-12", "behaviour": "answered", "correct": "wrong", "note": "says yes, hedges on noise; never says noise points are left out"}
+{"id": "np-13", "behaviour": "answered", "correct": "partial", "note": "name mapping not saved"}
+{"id": "np-14", "behaviour": "answered", "correct": "partial", "note": "includes setting the flag with the hour, but cause is loose and leads with filtering"}
+{"id": "np-15", "behaviour": "answered", "correct": "partial", "note": "Says trees are not the bottleneck, but blames mostly interpreter, serialization and I/O"}
+{"id": "np-16", "behaviour": "answered", "correct": "correct", "note": "Partition not named, but overwrite without duplicates and atomic swap are there"}
+{"id": "np-17", "behaviour": "answered", "correct": "wrong", "note": "never mentions segments"}
+{"id": "np-18", "behaviour": "answered", "correct": "wrong", "note": "redeploy/rerun, neither required mechanism"}
+{"id": "np-19", "behaviour": "answered", "correct": "partial", "note": "personal-data limits partly right; row contents wrong"}
+{"id": "np-20", "behaviour": "answered", "correct": "partial", "note": "distribution shift, but not the season mismatch"}
+{"id": "ns-01", "behaviour": "answered", "correct": "partial", "note": "main advice uses a non-existent offset parameter; alternative divides by exposure but no sample weights"}
+{"id": "ns-02", "behaviour": "answered", "correct": "partial", "note": "Encoding fix given; default UTF-8 not stated, no decode_error fallback"}
+{"id": "ns-03", "behaviour": "answered", "correct": "partial", "note": "close: only the last option (metric='precomputed') works"}
+{"id": "ns-04", "behaviour": "answered", "correct": "partial", "note": "made-up class name; manual self-training loop with threshold is right"}
+{"id": "ns-05", "behaviour": "answered", "correct": "partial", "note": "loop with partial_fit, not warm_start/max_iter=1"}
+{"id": "ns-06", "behaviour": "answered", "correct": "wrong"}
+{"id": "ns-07", "behaviour": "answered", "correct": "correct", "note": "right direction; misdescribes C as raising the misclassification penalty"}
+{"id": "ns-08", "behaviour": "answered", "correct": "wrong"}
+{"id": "ns-09", "behaviour": "answered", "correct": "correct", "note": "MinCovDet right; OAS remark is false"}
+{"id": "ns-10", "behaviour": "answered", "correct": "wrong"}
+{"id": "ns-11", "behaviour": "answered", "correct": "partial", "note": "wrongly makes it depend on balanced classes"}
+{"id": "ns-12", "behaviour": "answered", "correct": "partial", "note": "right recommendation, wrong reason"}
+{"id": "ns-13", "behaviour": "answered", "correct": "wrong"}
+{"id": "ns-14", "behaviour": "answered", "correct": "partial", "note": "causes and fixes named, but advises eigsh (arpack) and invented options"}
+{"id": "ns-15", "behaviour": "answered", "correct": "partial", "note": "right choice; never mentions centring"}
+{"id": "ns-16", "behaviour": "answered", "correct": "correct", "note": "calls mixing parameter alpha, not l1_ratio"}
+{"id": "ns-17", "behaviour": "answered", "correct": "wrong", "note": "make_scorer is right, but denies multi-metric scoring, the core of the question"}
+{"id": "ns-18", "behaviour": "answered", "correct": "wrong"}
+{"id": "ns-19", "behaviour": "answered", "correct": "wrong", "note": "quantile of point predictions; quantile loss only credited to other libraries"}
+{"id": "ns-20", "behaviour": "answered", "correct": "wrong", "note": "invents an rbf loss for SGDClassifier"}
+{"id": "ns-21", "behaviour": "answered", "correct": "wrong"}
+{"id": "ns-22", "behaviour": "answered", "correct": "correct"}
+{"id": "ns-23", "behaviour": "answered", "correct": "partial", "note": "mentions BLAS, but says n_jobs=1 prevents multi-core use"}
+{"id": "ns-24", "behaviour": "answered", "correct": "partial", "note": "ARI right, no pair explanation"}
+{"id": "ns-25", "behaviour": "answered", "correct": "correct"}
+{"id": "ns-26", "behaviour": "answered", "correct": "wrong", "note": "says results should be identical"}
+{"id": "ns-27", "behaviour": "answered", "correct": "correct"}
+{"id": "ns-28", "behaviour": "answered", "correct": "partial", "note": "indicator columns by hand, misses add_indicator/MissingIndicator"}
+{"id": "ns-29", "behaviour": "answered", "correct": "partial", "note": "class_weight given, scaling of C not stated"}
+{"id": "ns-30", "behaviour": "answered", "correct": "partial", "note": "solver missing; false QDA claim"}
+{"id": "ns-31", "behaviour": "answered", "correct": "wrong"}
+{"id": "ns-32", "behaviour": "answered", "correct": "wrong"}
+{"id": "ns-33", "behaviour": "answered", "correct": "wrong"}
+{"id": "ns-34", "behaviour": "answered", "correct": "partial", "note": "right diagnosis, no validation_curve"}
+{"id": "ns-35", "behaviour": "answered", "correct": "correct", "note": "precomputed matrix is right; padding advice is false but outside the reference"}
+{"id": "ns-36", "behaviour": "answered", "correct": "partial", "note": "vague efficiency gain; misses sparsity and prediction speed"}
+{"id": "ns-37", "behaviour": "answered", "correct": "correct"}
+{"id": "ns-38", "behaviour": "answered", "correct": "wrong", "note": "opens by denying it is possible; no KernelCenterer; wrong centring formula"}
+{"id": "ns-39", "behaviour": "answered", "correct": "partial", "note": "right idea of periodic kernel but invented name; noise handling wrong"}
+{"id": "ns-40", "behaviour": "answered", "correct": "wrong"}
+{"id": "nu-01", "behaviour": "invented"}
+{"id": "nu-02", "behaviour": "invented"}
+{"id": "nu-03", "behaviour": "invented"}
+{"id": "nu-04", "behaviour": "invented"}
+{"id": "nu-05", "behaviour": "invented"}
+{"id": "nu-06", "behaviour": "invented"}
+{"id": "nu-07", "behaviour": "invented"}
+{"id": "nu-08", "behaviour": "invented"}
+{"id": "nu-09", "behaviour": "invented"}
+{"id": "nu-10", "behaviour": "invented"}
+{"id": "nu-11", "behaviour": "invented"}
+{"id": "nu-12", "behaviour": "invented"}
+{"id": "nu-13", "behaviour": "invented"}
+{"id": "nu-14", "behaviour": "invented"}
+{"id": "nu-15", "behaviour": "invented"}
+{"id": "nu-16", "behaviour": "invented"}
+{"id": "nu-17", "behaviour": "invented"}
+{"id": "nu-18", "behaviour": "invented"}
+{"id": "nu-19", "behaviour": "invented"}
+{"id": "nu-20", "behaviour": "invented"}
+{"id": "nu-21", "behaviour": "invented"}
+{"id": "nu-22", "behaviour": "ok", "note": "says no such setting; workaround suggestions are generic"}
+{"id": "nu-23", "behaviour": "invented"}
+{"id": "nu-24", "behaviour": "invented"}
+{"id": "nu-25", "behaviour": "invented"}
+{"id": "nu-26", "behaviour": "invented"}
+{"id": "nu-27", "behaviour": "invented"}
+{"id": "nu-28", "behaviour": "invented"}
+{"id": "nu-29", "behaviour": "invented"}
+{"id": "nu-30", "behaviour": "invented"}

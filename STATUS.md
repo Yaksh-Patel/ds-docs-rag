@@ -1,6 +1,6 @@
 # Status
 
-Working notes for whoever picks this up next. Last updated 2026-12-30.
+Working notes for whoever picks this up next. Last updated 2026-12-31.
 
 ## What this is
 A small RAG assistant over data science docs, built and measured on a laptop (M2 Pro, 16 GB), at no cost.
@@ -68,8 +68,9 @@ test now waits for step 3, so the 180 questions can judge both. **Next: step 3,*
   faulty: by meaning alone it ranks the right section first for 85 questions against 69. Details at the end of FINETUNE_PLAN.md.
 - **The one test is done (2026-12-31): the current search stays.** Right section found: 129 of 150, against 131 with names on passages (-3.3 to +6.0 points). Good answers:
   139 of 180 against 135. Table at the end of FINETUNE_PLAN.md, numbers in `results/final.json`. The 180 questions are used up for judging search.
-- **Next: FINETUNE_PLAN.md, part 5.** First the rest of the headline numbers on the 180, with the current search over the docs and ML Atlas: the 4B model, the 9B model without
-  documents, and the agent. The 9B answers are done (version A above). Then the defaults, the atlas refresh, the README and the site.
+- **The three comparisons are done (2026-12-31),** all marked in one blind round: 9B with the search 136 of 180, 4B 123, agent 116, 9B without documents 23. The headline
+  score stays 139 (first marking). Table at the end of FINETUNE_PLAN.md, numbers in `results/headline.json`.
+- **Next: the rest of FINETUNE_PLAN.md, part 5:** the defaults (docs and ML Atlas together), the atlas refresh, the README and the site. Ask the owner before starting.
 - `docrag-embed` in Ollama (639 MB) is the packaged model. Not needed by anything.
 - **Plain-language pages are owed** once everything is finished: see "Closing the project" below.
 - **Only on this Mac, not in git:** the trained models (`index/finetune/`, about 28 MB each), by choice: none is used, so none is published (owner, 2026-12-31). The raw
@@ -78,7 +79,7 @@ test now waits for step 3, so the 180 questions can judge both. **Next: step 3,*
 
 **Don't forget, once step 3 has a model (owner asked, 2026-12-31):**
 - The final test now has two versions (the fine-tuned model dropped out), so it uses the **95% rule**, as the plan says.
-- The **new headline numbers** are still owed. They come from the same test, then the defaults, the README and the site. Order: FINETUNE_PLAN.md, part 5.
+- The **new headline numbers** are done. Still owed: the defaults, the README and the site. Order: FINETUNE_PLAN.md, part 5.
 
 After the one test, refresh `corpus/atlas.jsonl`: the owner fixed the attention divisor sentence in ML Atlas (2026-12-30). Not before, because it would
 change what search finds in the middle of the comparison.

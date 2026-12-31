@@ -1,0 +1,165 @@
+{
+ "9b": {
+  "good": 136,
+  "of": 180,
+  "good_ci": [
+   0.689,
+   0.817
+  ],
+  "answerable": {
+   "good": 110,
+   "of": 150,
+   "correct": 110,
+   "partial": 27,
+   "refused": 6,
+   "wrong": 7
+  },
+  "no_answer_in_docs": {
+   "good": 26,
+   "of": 30
+  },
+  "by_source": {
+   "lightgbm": "14 of 18",
+   "ml-atlas": "33 of 40",
+   "mlflow": "21 of 32",
+   "pipeline-series": "15 of 20",
+   "scikit-learn": "27 of 40"
+  },
+  "supported": "130 of 153",
+  "seconds": {
+   "median": 9.6,
+   "p95": 12.5
+  }
+ },
+ "4b": {
+  "good": 123,
+  "of": 180,
+  "good_ci": [
+   0.617,
+   0.75
+  ],
+  "answerable": {
+   "good": 96,
+   "of": 150,
+   "correct": 96,
+   "wrong": 14,
+   "refused": 5,
+   "partial": 35
+  },
+  "no_answer_in_docs": {
+   "good": 27,
+   "of": 30
+  },
+  "by_source": {
+   "lightgbm": "12 of 18",
+   "ml-atlas": "32 of 40",
+   "mlflow": "22 of 32",
+   "pipeline-series": "10 of 20",
+   "scikit-learn": "20 of 40"
+  },
+  "supported": "130 of 157",
+  "seconds": {
+   "median": 5.5,
+   "p95": 7.2
+  }
+ },
+ "closed": {
+  "good": 23,
+  "of": 180,
+  "good_ci": [
+   0.083,
+   0.178
+  ],
+  "answerable": {
+   "good": 22,
+   "of": 150,
+   "partial": 66,
+   "wrong": 62,
+   "correct": 22
+  },
+  "no_answer_in_docs": {
+   "good": 1,
+   "of": 30
+  },
+  "by_source": {
+   "lightgbm": "1 of 18",
+   "ml-atlas": "7 of 40",
+   "mlflow": "2 of 32",
+   "pipeline-series": "4 of 20",
+   "scikit-learn": "8 of 40"
+  },
+  "supported": null,
+  "seconds": {
+   "median": 4.1,
+   "p95": 5.6
+  }
+ },
+ "agent": {
+  "good": 116,
+  "of": 180,
+  "good_ci": [
+   0.578,
+   0.711
+  ],
+  "answerable": {
+   "good": 103,
+   "of": 150,
+   "correct": 103,
+   "partial": 35,
+   "wrong": 10,
+   "refused": 2
+  },
+  "no_answer_in_docs": {
+   "good": 13,
+   "of": 30
+  },
+  "by_source": {
+   "lightgbm": "14 of 18",
+   "ml-atlas": "33 of 40",
+   "mlflow": "19 of 32",
+   "pipeline-series": "8 of 20",
+   "scikit-learn": "29 of 40"
+  },
+  "supported": "104 of 172",
+  "seconds": {
+   "median": 10.2,
+   "p95": 14.9
+  },
+  "searches": 1.02
+ },
+ "9b marked twice": {
+  "first": 139,
+  "again": 136,
+  "marks_that_changed": [
+   "na-04",
+   "na-18",
+   "nu-09"
+  ]
+ },
+ "differences": {
+  "9b - 4b": {
+   "n": 180,
+   "diff": 0.072,
+   "ci": [
+    0.011,
+    0.128
+   ]
+  },
+  "9b - closed": {
+   "n": 180,
+   "diff": 0.628,
+   "ci": [
+    0.544,
+    0.706
+   ]
+  },
+  "9b - agent": {
+   "n": 180,
+   "diff": 0.111,
+   "ci": [
+    0.033,
+    0.183
+   ]
+  }
+ }
+}

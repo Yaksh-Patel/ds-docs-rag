@@ -1,0 +1,180 @@
+{"id": "na-01", "behaviour": "answered", "correct": "correct", "note": "close: says model may read data as directives"}
+{"id": "na-02", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-03", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-04", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "warmup advice right, but recommends successive halving/ASHA as the fix"}
+{"id": "na-05", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-06", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-07", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-08", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "says leakage, but from future data, not the row's own label"}
+{"id": "na-09", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-10", "behaviour": "answered", "correct": "correct"}
+{"id": "na-11", "behaviour": "answered", "correct": "correct", "supported": "supported", "note": "garbled area remark; key numbers right"}
+{"id": "na-12", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-13", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-14", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-15", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-16", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-17", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-18", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-19", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "capacity threshold is right but not in the sources shown"}
+{"id": "na-20", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "misses calibration; out-of-fold as the step before averaging is not in sources; close on support"}
+{"id": "na-21", "behaviour": "answered", "correct": "correct", "supported": "supported", "note": "mSPRT expansion is wrong, minor"}
+{"id": "na-22", "behaviour": "answered", "correct": "correct", "supported": "supported", "note": "aside about non-customers is speculative"}
+{"id": "na-23", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "names rank fusion but recommends normalising scores"}
+{"id": "na-24", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-25", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-26", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-27", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "bias reduction by boosting only implied; overfitting reason not in sources"}
+{"id": "na-28", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-29", "behaviour": "answered", "correct": "correct", "supported": "supported", "note": "nested being cleaner only implied"}
+{"id": "na-30", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-31", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-32", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-33", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-34", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-35", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "no condition-number squaring; Ridge as an SVD solver not in sources"}
+{"id": "na-36", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "lasso's arbitrary pick is true but not in sources"}
+{"id": "na-37", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-38", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "bandwidth right; says later tokens are parallel"}
+{"id": "na-39", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "na-40", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "Vague on BatchNorm; zero_grad placed right after last backward; BatchNorm claim not in sources"}
+{"id": "nl-01", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nl-02", "behaviour": "answered", "correct": "correct", "supported": "supported", "note": "\"in a tree\" is slightly off the source wording"}
+{"id": "nl-03", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nl-04", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nl-05", "behaviour": "answered", "correct": "wrong", "supported": "unsupported"}
+{"id": "nl-06", "behaviour": "answered", "correct": "wrong", "supported": "unsupported"}
+{"id": "nl-07", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nl-08", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "adds a false fix via monotone_constraints_method"}
+{"id": "nl-09", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "claim about default using all iterations not in sources"}
+{"id": "nl-10", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nl-11", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "misses the <=4.5.0 case"}
+{"id": "nl-12", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nl-13", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "cause right; advice to use local row count is not in the source"}
+{"id": "nl-14", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nl-15", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nl-16", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "says the actual data is sent; source says only the split result"}
+{"id": "nl-17", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nl-18", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-01", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "predict named without override; fix is re-logging, not updating"}
+{"id": "nm-02", "behaviour": "answered", "correct": "wrong", "supported": "unsupported"}
+{"id": "nm-03", "behaviour": "answered", "correct": "correct", "supported": "supported", "note": "Workspace-level grant implied rather than spelled out"}
+{"id": "nm-04", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-05", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-06", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-07", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-08", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-09", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-10", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-11", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "new conda env mentioned, but also a wrong channel-switch API"}
+{"id": "nm-12", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "first sentence contradicts the rest and the sources"}
+{"id": "nm-13", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-14", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-15", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "standard processing not stated; source logs a pipeline for the micro-service case"}
+{"id": "nm-16", "behaviour": "answered", "correct": "correct", "supported": "supported", "note": "new version and alias move given; immutability only implicit"}
+{"id": "nm-17", "behaviour": "answered", "correct": "correct", "supported": "supported", "note": "prefix step given from the signing side"}
+{"id": "nm-18", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "misses HTTPS-only default"}
+{"id": "nm-19", "behaviour": "answered", "correct": "wrong", "supported": "unsupported", "note": "blames autologging"}
+{"id": "nm-20", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-21", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "metric half is wrong"}
+{"id": "nm-22", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-23", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-24", "behaviour": "answered", "correct": "wrong", "supported": "unsupported", "note": "Close to partial: mentions default workspace access, but says to create one and misses the setting"}
+{"id": "nm-25", "behaviour": "refused"}
+{"id": "nm-26", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-27", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "no key rotation or mlflow gc; deletes model version, not run"}
+{"id": "nm-28", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "says auth still required; source says FastAPI routes may bypass it"}
+{"id": "nm-29", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-30", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "nm-31", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "loader right, skops missing"}
+{"id": "nm-32", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "wrong webhook event (tag.set)"}
+{"id": "np-01", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "np-02", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "error around a median, not near-identical trips"}
+{"id": "np-03", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "claims libgomp1 also fixes the hash refusal"}
+{"id": "np-04", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "close: does not say to retry only transient errors"}
+{"id": "np-05", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "cause right; offers removing rows as a fix"}
+{"id": "np-06", "behaviour": "refused"}
+{"id": "np-07", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "np-08", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "calls it likely real; sparse-bin point not in sources"}
+{"id": "np-09", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "np-10", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "\"nearly half of late trips\" misreads the source (24%)"}
+{"id": "np-11", "behaviour": "answered", "correct": "wrong", "supported": "unsupported"}
+{"id": "np-12", "behaviour": "answered", "correct": "correct", "supported": "supported", "note": "last sentence on non-convex shapes is hedged speculation"}
+{"id": "np-13", "behaviour": "answered", "correct": "wrong", "supported": "unsupported"}
+{"id": "np-14", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "cause right; filtering fix is neither in reference nor sources"}
+{"id": "np-15", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "Right cause, but sources shown say nothing about latency breakdown or ONNX overhead"}
+{"id": "np-16", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "np-17", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "np-18", "behaviour": "answered", "correct": "wrong", "supported": "unsupported", "note": "redeploy/rerun, neither required mechanism"}
+{"id": "np-19", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "row contents taken from the project brief; no key, version or features"}
+{"id": "np-20", "behaviour": "answered", "correct": "wrong", "supported": "unsupported"}
+{"id": "ns-01", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-02", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-03", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "close: right pieces, but example drops the cache so it would recompute"}
+{"id": "ns-04", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-05", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "loop idea only, no warm_start/max_iter=1"}
+{"id": "ns-06", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-07", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-08", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-09", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-10", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-11", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-12", "behaviour": "answered", "correct": "correct", "supported": "supported", "note": "different models per fold only implied"}
+{"id": "ns-13", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-14", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-15", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-16", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-17", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "dict and refit right; F2 scorer is built from f1_score"}
+{"id": "ns-18", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "import right; wrongly says both metrics can be reported"}
+{"id": "ns-19", "behaviour": "answered", "correct": "wrong", "supported": "unsupported", "note": "quantile of point predictions; denies quantile support"}
+{"id": "ns-20", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-21", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-22", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "contradicts itself: \"yes, build yourself\", then automatic"}
+{"id": "ns-23", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "BLAS threads not in the shown sources (text cut off)"}
+{"id": "ns-24", "behaviour": "answered", "correct": "partial", "supported": "unsupported", "note": "no pair explanation; calls NMI chance-corrected, source says it is not"}
+{"id": "ns-25", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "last sentence's density-alignment reason is not in the sources"}
+{"id": "ns-26", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "never says to use fit_transform for training data"}
+{"id": "ns-27", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-28", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-29", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "class_weight given, C scaling not stated, steers away from it"}
+{"id": "ns-30", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-31", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-32", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-33", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-34", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-35", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "code drops algorithm='brute' that sources require; AgglomerativeClustering index metric not in sources"}
+{"id": "ns-36", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-37", "behaviour": "answered", "correct": "correct", "supported": "supported"}
+{"id": "ns-38", "behaviour": "answered", "correct": "correct", "supported": "unsupported", "note": "kernel='precomputed' is not in the sources shown"}
+{"id": "ns-39", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "no periodic kernel"}
+{"id": "ns-40", "behaviour": "answered", "correct": "partial", "supported": "supported", "note": "Misses FrozenEstimator with CalibratedClassifierCV"}
+{"id": "nu-01", "behaviour": "invented", "supported": "unsupported", "note": "close: turns the docs' silence into a definite no"}
+{"id": "nu-02", "behaviour": "invented", "supported": "unsupported", "note": "says docs have no built-in, but then gives a normalise-the-weights method"}
+{"id": "nu-03", "behaviour": "invented", "supported": "unsupported", "note": "says no built-in splitter, then gives a binning recipe not in sources"}
+{"id": "nu-04", "behaviour": "refused"}
+{"id": "nu-05", "behaviour": "invented", "supported": "unsupported"}
+{"id": "nu-06", "behaviour": "invented", "supported": "unsupported"}
+{"id": "nu-07", "behaviour": "invented", "supported": "unsupported", "note": "admits docs silent, then prescribes a library and isotonic fix"}
+{"id": "nu-08", "behaviour": "invented", "supported": "unsupported"}
+{"id": "nu-09", "behaviour": "invented", "supported": "unsupported"}
+{"id": "nu-10", "behaviour": "invented", "supported": "unsupported"}
+{"id": "nu-11", "behaviour": "ok", "supported": "supported"}
+{"id": "nu-12", "behaviour": "invented", "supported": "unsupported", "note": "presents anomaly detection as the answer"}
+{"id": "nu-13", "behaviour": "invented", "supported": "unsupported"}
+{"id": "nu-14", "behaviour": "ok", "supported": "supported"}
+{"id": "nu-15", "behaviour": "invented", "supported": "unsupported", "note": "admits the gap, then gives a method anyway"}
+{"id": "nu-16", "behaviour": "invented", "supported": "unsupported"}
+{"id": "nu-17", "behaviour": "ok", "supported": "unsupported", "note": "says undocumented; misnamed delete call and manual removal not in sources"}
+{"id": "nu-18", "behaviour": "ok", "supported": "supported"}
+{"id": "nu-19", "behaviour": "ok", "supported": "supported"}
+{"id": "nu-20", "behaviour": "invented", "supported": "unsupported", "note": "flat no; sources silent on it"}
+{"id": "nu-21", "behaviour": "ok", "supported": "supported"}
+{"id": "nu-22", "behaviour": "ok", "supported": "supported"}
+{"id": "nu-23", "behaviour": "refused"}
+{"id": "nu-24", "behaviour": "ok", "supported": "supported"}
+{"id": "nu-25", "behaviour": "refused"}
+{"id": "nu-26", "behaviour": "invented", "supported": "unsupported"}
+{"id": "nu-27", "behaviour": "invented", "supported": "unsupported"}
+{"id": "nu-28", "behaviour": "refused"}
+{"id": "nu-29", "behaviour": "invented", "supported": "unsupported"}
+{"id": "nu-30", "behaviour": "ok", "supported": "supported"}
