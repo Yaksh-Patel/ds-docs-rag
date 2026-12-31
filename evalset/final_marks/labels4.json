@@ -1,0 +1,350 @@
+[
+ {
+  "n": 181,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 182,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "sources list the approximation beside LinearSVC; combining them is a small inference"
+ },
+ {
+  "n": 183,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 184,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 185,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "never says silhouette favours convex shapes; misreads the source table on k-means and noise"
+ },
+ {
+  "n": 186,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 187,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 188,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "mentions spread around the route median, not same route/date/hour, and gives no method"
+ },
+ {
+  "n": 189,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": "offers single-label stratification as if it handled several tags"
+ },
+ {
+  "n": 190,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "lasso only 'unstable weights', not the arbitrary pick"
+ },
+ {
+  "n": 191,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "no reason beyond lack of chance correction; pairs different in both not mentioned"
+ },
+ {
+  "n": 192,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 193,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 194,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 195,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "last sentence slightly overstates the benefit of full data"
+ },
+ {
+  "n": 196,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 197,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "hedged cause; no workspace-level role named; 'shared in a way' clause not in sources"
+ },
+ {
+  "n": 198,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 199,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "lasso only 'unstable weights', not the arbitrary pick"
+ },
+ {
+  "n": 200,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 201,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "calls 6.93/6.68 log loss; the source gives them as linear model error in minutes"
+ },
+ {
+  "n": 202,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": "applies classifier soft voting to human reviewers"
+ },
+ {
+  "n": 203,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "wrong reason (label permutation), right score"
+ },
+ {
+  "n": 204,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 205,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 206,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 207,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 208,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 209,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 210,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 211,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 212,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "does not say silhouette favours convex shapes"
+ },
+ {
+  "n": 213,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "close: baseline and spread around it given, wording muddled"
+ },
+ {
+  "n": 214,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 215,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 216,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 217,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 218,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 219,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 220,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": "applies classifier soft voting to human reviewers"
+ },
+ {
+  "n": 221,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 222,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 223,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 224,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 225,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 226,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "hints at missing workspace visibility; direct resource grant missed, READ and empty-workspace claims not sourced"
+ },
+ {
+  "n": 227,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 228,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 229,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 230,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 231,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "result key should be custom_metric/custom_value per source"
+ },
+ {
+  "n": 232,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 233,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 234,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 235,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "no linear model fitted on the approximation; drifts to KernelRidge and misquotes separability"
+ },
+ {
+  "n": 236,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 237,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 238,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ }
+]

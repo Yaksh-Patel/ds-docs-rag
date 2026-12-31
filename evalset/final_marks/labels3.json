@@ -1,0 +1,374 @@
+[
+ {
+  "n": 119,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 120,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 121,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 122,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "close: omits that the switch is only a temporary workaround"
+ },
+ {
+  "n": 123,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 124,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 125,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "close: names the L2 term only, not the L1+L2 mix or l1_ratio"
+ },
+ {
+  "n": 126,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 127,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "says no; the source says log of predict_proba works"
+ },
+ {
+  "n": 128,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 129,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "close: names quadratic-weighted kappa but says no metric is specified"
+ },
+ {
+  "n": 130,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 131,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 132,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 133,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 134,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "says pool, but not shrinkage toward the mean or stronger pull for small groups"
+ },
+ {
+  "n": 135,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 136,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "close: \"under a tenth of a millisecond\" misreads \"under a tenth\""
+ },
+ {
+  "n": 137,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "close: omits that the switch is only a temporary workaround"
+ },
+ {
+  "n": 138,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 139,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "close: garbled side remark on Databricks checks"
+ },
+ {
+  "n": 140,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "BatchNorm part not answered"
+ },
+ {
+  "n": 141,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 142,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 143,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 144,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 145,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 146,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 147,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "says no while quoting the source that says it works"
+ },
+ {
+  "n": 148,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 149,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 150,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "DENY is right; explains the default as a no-match fallback, not a floor"
+ },
+ {
+  "n": 151,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "says it must be built by hand; no StackingRegressor"
+ },
+ {
+  "n": 152,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 153,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 154,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 155,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 156,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 157,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "BatchNorm part not answered"
+ },
+ {
+  "n": 158,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "close: lower default is a valid fix, but the explanation is wrong"
+ },
+ {
+  "n": 159,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 160,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 161,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 162,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 163,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 164,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 165,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 166,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 167,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "close: blames Python feature steps, not that they are most of the time; garbled timings"
+ },
+ {
+  "n": 168,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 169,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 170,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 171,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 172,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "says fuse by rank but no RRF formula or k"
+ },
+ {
+  "n": 173,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "omits the HTTPS-only rule"
+ },
+ {
+  "n": 174,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "close: robust errors, but no HC3 and does not say coefficients are unbiased"
+ },
+ {
+  "n": 175,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "does not name a metric"
+ },
+ {
+  "n": 176,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "close: names the L2 term only, not the L1+L2 mix or l1_ratio"
+ },
+ {
+  "n": 177,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 178,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 179,
+  "correct": "wrong",
+  "supported": "unsupported",
+  "note": "says it must be built by hand; no StackingRegressor"
+ },
+ {
+  "n": 180,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ }
+]

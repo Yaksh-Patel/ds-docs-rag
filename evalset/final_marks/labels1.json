@@ -1,0 +1,374 @@
+[
+ {
+  "n": 0,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 1,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "conda.yaml check right; the switch given edits pip requirements, not the channel"
+ },
+ {
+  "n": 2,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "says sources lack it; no answer given"
+ },
+ {
+  "n": 3,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 4,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 5,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "names OpenMP and MKL; \"independently of n_jobs\" is inferred"
+ },
+ {
+  "n": 6,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 7,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 8,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 9,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 10,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 11,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 12,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "pre-filtering is not CEGB; the stated pre-filter facts are in the source"
+ },
+ {
+  "n": 13,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 14,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 15,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 16,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "role route only; misses grant_default_workspace_access and the default workspace"
+ },
+ {
+  "n": 17,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "tests with predict but fixes by re-logging; no update_model_requirements"
+ },
+ {
+  "n": 18,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 19,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "vague on what the good score really means"
+ },
+ {
+  "n": 20,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 21,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "default 30 not mentioned; not asked"
+ },
+ {
+  "n": 22,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 23,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 24,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 25,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 26,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "does not say how to switch it on (env variable)"
+ },
+ {
+  "n": 27,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "wrongly blames the rare-route artefact for the late share changing across splits"
+ },
+ {
+  "n": 28,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 29,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "names grant_default_workspace_access but not as the fix; default workspace not identified"
+ },
+ {
+  "n": 30,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "MCD named, not the MinCovDet class"
+ },
+ {
+  "n": 31,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "pre-filtering is not CEGB; the stated pre-filter facts are in the source"
+ },
+ {
+  "n": 32,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "default 30 not mentioned; not asked"
+ },
+ {
+  "n": 33,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 34,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 35,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "does not say how to switch it on (env variable)"
+ },
+ {
+  "n": 36,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "no KernelCenterer"
+ },
+ {
+  "n": 37,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "says SHAP does not serve ECOA notices; source 3 says it does"
+ },
+ {
+  "n": 38,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 39,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 40,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": "offers class stratification as if it handled a continuous target"
+ },
+ {
+  "n": 41,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 42,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 43,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 44,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 45,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "MCD named, not the MinCovDet class"
+ },
+ {
+  "n": 46,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 47,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "pip_requirements_override missing"
+ },
+ {
+  "n": 48,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "wrongly says BCEWithLogitsLoss clamps the log at -100; that is BCELoss"
+ },
+ {
+  "n": 49,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 50,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "gives the right settings but opens by saying it cannot be done"
+ },
+ {
+  "n": 51,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 52,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 53,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 54,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 55,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 56,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 57,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "no KernelCenterer"
+ },
+ {
+  "n": 58,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 59,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "says indices come from input strings; never says to feed an index column"
+ },
+ {
+  "n": 60,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 61,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ }
+]

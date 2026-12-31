@@ -66,7 +66,10 @@ test now waits for step 3, so the 180 questions can judge both. **Next: step 3,*
   - 2e-5 hard: 0.747 (pass 2)
 - **Part 3 done: the fine-tuned model is out.** 1e-4 hard found 113 of 134 practice questions; it needed 121, and names on passages alone finds 116. It is not
   faulty: by meaning alone it ranks the right section first for 85 questions against 69. Details at the end of FINETUNE_PLAN.md.
-- **Next, when the owner says so: the one test,** on the 180 new questions, with two versions: A the current search, B names on passages. No search has been run on them yet.
+- **The one test is done (2026-12-31): the current search stays.** Right section found: 129 of 150, against 131 with names on passages (-3.3 to +6.0 points). Good answers:
+  139 of 180 against 135. Table at the end of FINETUNE_PLAN.md, numbers in `results/final.json`. The 180 questions are used up for judging search.
+- **Next: FINETUNE_PLAN.md, part 5.** First the rest of the headline numbers on the 180, with the current search over the docs and ML Atlas: the 4B model, the 9B model without
+  documents, and the agent. The 9B answers are done (version A above). Then the defaults, the atlas refresh, the README and the site.
 - `docrag-embed` in Ollama (639 MB) is the packaged model. Not needed by anything.
 - **Plain-language pages are owed** once everything is finished: see "Closing the project" below.
 - **Only on this Mac, not in git:** the trained models (`index/finetune/`, about 28 MB each), by choice: none is used, so none is published (owner, 2026-12-31). The raw

@@ -1,0 +1,344 @@
+[
+ {
+  "n": 62,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 63,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 64,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "moves the threshold instead of class_weight/sample_weight"
+ },
+ {
+  "n": 65,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 66,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 67,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "both fixes right; closing TLS-error advice is taken from a different FAQ item"
+ },
+ {
+  "n": 68,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 69,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "omits copying constructor arguments for <=4.5.0"
+ },
+ {
+  "n": 70,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "declines to answer"
+ },
+ {
+  "n": 71,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "grouping rule stated, income/age separation only implied; example format mislabelled as CLI"
+ },
+ {
+  "n": 72,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 73,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 74,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "never names mlflow.lightgbm.load_model"
+ },
+ {
+  "n": 75,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 76,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "rejects exact matching but offers agent metrics, not structure/judged property; source is about agents"
+ },
+ {
+  "n": 77,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 78,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 79,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "omits the webhook"
+ },
+ {
+  "n": 80,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 81,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 82,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "facts right; source says log a pipeline and load components for micro-services"
+ },
+ {
+  "n": 83,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "omits solver lsqr/eigen"
+ },
+ {
+  "n": 84,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 85,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 86,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 87,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 88,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 89,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 90,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 91,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 92,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 93,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 94,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 95,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "facts right; source says log a pipeline and load components for micro-services"
+ },
+ {
+  "n": 96,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 97,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 98,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "omits solver lsqr/eigen"
+ },
+ {
+  "n": 99,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 100,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 101,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": "flat no, though docs do not say"
+ },
+ {
+  "n": 102,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "moves the threshold instead of class_weight/sample_weight"
+ },
+ {
+  "n": 103,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 104,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": "flat no, though docs do not say"
+ },
+ {
+  "n": 105,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": "offers one-class detection for this case; source gives it for rare positives"
+ },
+ {
+  "n": 106,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "facts right; wrongly says ASHA runs brackets and protects slow starters"
+ },
+ {
+  "n": 107,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "facts right; wrongly says ASHA runs multiple brackets"
+ },
+ {
+  "n": 108,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 109,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 110,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "caching mentioned only briefly"
+ },
+ {
+  "n": 111,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 112,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 113,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 114,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "random_state claim comes from the forest section, not gradient boosting"
+ },
+ {
+  "n": 115,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "omits skops; logging as in the example is not shown to load under the restriction"
+ },
+ {
+  "n": 116,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 117,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "omits the webhook"
+ },
+ {
+  "n": 118,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "task success and LLM judge count as a judged property; test advice stretches an agent-only source"
+ }
+]

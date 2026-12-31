@@ -1,0 +1,169 @@
+{
+ "search": {
+  "of": 150,
+  "A": {
+   "found": 129,
+   "by_source": {
+    "lightgbm": "16 of 18",
+    "ml-atlas": "35 of 40",
+    "mlflow": "27 of 32",
+    "pipeline-series": "18 of 20",
+    "scikit-learn": "33 of 40"
+   },
+   "within_1000_words": 119,
+   "ms_per_question": 25.8
+  },
+  "B": {
+   "found": 131,
+   "by_source": {
+    "lightgbm": "17 of 18",
+    "ml-atlas": "36 of 40",
+    "mlflow": "27 of 32",
+    "pipeline-series": "19 of 20",
+    "scikit-learn": "32 of 40"
+   },
+   "within_1000_words": 128,
+   "ms_per_question": 25.8
+  },
+  "B - A": {
+   "diff": 0.013,
+   "ci": [
+    -0.033,
+    0.06
+   ],
+   "gained": [
+    "na-23",
+    "nl-04",
+    "nm-02",
+    "nm-06",
+    "np-11",
+    "np-18",
+    "ns-22"
+   ],
+   "lost": [
+    "nm-01",
+    "nm-31",
+    "np-15",
+    "ns-10",
+    "ns-25"
+   ]
+  }
+ },
+ "answers": {
+  "A": {
+   "good": 139,
+   "of": 180,
+   "behaviour": {
+    "answered": 144,
+    "refused": 27,
+    "ok": 6,
+    "invented": 3
+   },
+   "correct": {
+    "correct": 112,
+    "partial": 26,
+    "wrong": 6
+   },
+   "good_ci": [
+    0.711,
+    0.833
+   ],
+   "answerable": {
+    "good": 112,
+    "of": 150,
+    "refused": 6
+   },
+   "no_answer_in_docs": {
+    "good": 27,
+    "of": 30
+   },
+   "by_source": {
+    "lightgbm": "14 of 18",
+    "ml-atlas": "35 of 40",
+    "mlflow": "21 of 32",
+    "pipeline-series": "15 of 20",
+    "scikit-learn": "27 of 40"
+   },
+   "good_when_section_found": "111 of 129",
+   "good_when_not": "1 of 21"
+  },
+  "B": {
+   "good": 135,
+   "of": 180,
+   "behaviour": {
+    "answered": 146,
+    "refused": 25,
+    "ok": 4,
+    "invented": 5
+   },
+   "correct": {
+    "correct": 110,
+    "partial": 29,
+    "wrong": 7
+   },
+   "good_ci": [
+    0.683,
+    0.811
+   ],
+   "answerable": {
+    "good": 110,
+    "of": 150,
+    "refused": 4
+   },
+   "no_answer_in_docs": {
+    "good": 25,
+    "of": 30
+   },
+   "by_source": {
+    "lightgbm": "14 of 18",
+    "ml-atlas": "34 of 40",
+    "mlflow": "23 of 32",
+    "pipeline-series": "16 of 20",
+    "scikit-learn": "23 of 40"
+   },
+   "good_when_section_found": "110 of 131",
+   "good_when_not": "0 of 19"
+  },
+  "B - A": {
+   "n": 180,
+   "diff": -0.022,
+   "ci": [
+    -0.072,
+    0.028
+   ],
+   "gained": [
+    "na-23",
+    "na-29",
+    "nl-04",
+    "nm-06",
+    "nm-11",
+    "nm-22",
+    "np-02",
+    "np-04",
+    "nu-12"
+   ],
+   "lost": [
+    "na-06",
+    "na-15",
+    "na-18",
+    "nl-11",
+    "nm-18",
+    "np-15",
+    "ns-06",
+    "ns-10",
+    "ns-20",
+    "ns-35",
+    "nu-03",
+    "nu-06",
+    "nu-26"
+   ],
+   "answers_reused": 11
+  }
+ },
+ "rule": {
+  "finds_clearly_more": false,
+  "good_answers_fall_by_at_most_3_points": true,
+  "adds_at_most_one_second": true
+ },
+ "use_B": false
+}

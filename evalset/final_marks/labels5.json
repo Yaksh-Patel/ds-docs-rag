@@ -1,0 +1,362 @@
+[
+ {
+  "n": 239,
+  "correct": "ok",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 240,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 241,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "garbled wording, but season mismatch and missing feature are there"
+ },
+ {
+  "n": 242,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "never says to set the encoding parameter"
+ },
+ {
+  "n": 243,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 244,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 245,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 246,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 247,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 248,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 249,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 250,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 251,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "use of fit_transform on training data implied by discouraging the other route"
+ },
+ {
+  "n": 252,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "batch rollback wrong: gives the Cloud Run command"
+ },
+ {
+  "n": 253,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "misses upper bound and weight_concentration_prior"
+ },
+ {
+  "n": 254,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 255,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 256,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 257,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "leakage advice only; no noise inflation or shuffled/held-out check"
+ },
+ {
+  "n": 258,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "Boruta noise test hints at it; no bins/noise point; misreads IV bands and row guidance"
+ },
+ {
+  "n": 259,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "repair stated loosely as accounting for the clock change"
+ },
+ {
+  "n": 260,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 261,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 262,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 263,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 264,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 265,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 266,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "predict() default claim is true but not in sources"
+ },
+ {
+  "n": 267,
+  "correct": "correct",
+  "supported": "unsupported",
+  "note": "invented reason and workaround for metrics; core answer right"
+ },
+ {
+  "n": 268,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 269,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "upper bound implied by n_components larger than necessary"
+ },
+ {
+  "n": 270,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "no periodic kernel named"
+ },
+ {
+  "n": 271,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 272,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "says periodic kernel but does not name ExpSineSquared"
+ },
+ {
+  "n": 273,
+  "correct": "partial",
+  "supported": "unsupported",
+  "note": "batch rollback wrong: gives the Cloud Run command"
+ },
+ {
+  "n": 274,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 275,
+  "correct": "wrong",
+  "supported": "supported",
+  "note": "says not in sources; no refit answer"
+ },
+ {
+  "n": 276,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 277,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "classifier route framed around DBSCAN"
+ },
+ {
+  "n": 278,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 279,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 280,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 281,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 282,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 283,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 284,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 285,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 286,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 287,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "error filter described without naming simplefilter"
+ },
+ {
+  "n": 288,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 289,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 290,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 291,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "misses local_listen_port"
+ },
+ {
+  "n": 292,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "misses local_listen_port"
+ },
+ {
+  "n": 293,
+  "correct": "correct",
+  "supported": "supported",
+  "note": "reason for metrics is muddled, conclusion right"
+ },
+ {
+  "n": 294,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "no backoff or Retry-After"
+ },
+ {
+  "n": 295,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 296,
+  "correct": "partial",
+  "supported": "supported",
+  "note": "does not say the test set stays untouched and is used once"
+ },
+ {
+  "n": 297,
+  "correct": "correct",
+  "supported": "supported",
+  "note": ""
+ },
+ {
+  "n": 298,
+  "correct": "invented",
+  "supported": "unsupported",
+  "note": "offers MLflow gateway key endpoints as the answer"
+ }
+]

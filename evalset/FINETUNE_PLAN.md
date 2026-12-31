@@ -147,3 +147,20 @@ same 3,709, then `python -m docrag.finetune train 1e-4 hard`, and so on. Scores 
 - **Answers:** the 9B model, with the current prompt. Identical passages in the same order reuse the answer. **Marking:** Opus agents, blind, the rules in
   `marks/RULES.md`, with both answers to a question marked by the same agent.
 - Code: `docrag.final`, tried out beforehand on the practice questions only (111 and 116, as before).
+
+## Result of the one test (2026-12-31): the current search stays
+
+| On the new questions | A: current search | B: names on passages | B minus A (95% interval) |
+|---|---|---|---|
+| Right section found, of the 150 with an answer | 129 (86%) | 131 (87%) | +1.3 points (-3.3 to +6.0) |
+| Good answers, all 180 | 139 (77%) | 135 (75%) | -2.2 points (-7.2 to +2.8) |
+| – of the 150 with an answer | 112 | 110 | |
+| – of the 30 with no answer in the docs | 27 | 25 | |
+| Time to search, a question | 26 ms | 26 ms | |
+
+- **B doesn't qualify:** it doesn't find clearly more. The other two conditions hold.
+- **B gained 7 questions in search and lost 5.** Within the first 1,000 words it found 128 against 119, but that was the side measure, so it decides nothing.
+- **Search decides most answers:** with A, 111 of the 129 answers were good when the right section was found, and 1 of 21 when it wasn't.
+- **Answer key:** 300 unlisted sections read; both readers accepted the same 2. **Marking:** 299 answers by five Opus agents, blind. No person has checked the
+  questions or the marks.
+- **The 180 questions are now used up for judging search.** Results: `results/final.json`, `final_found.json`, `answers_final_*.jsonl`, `marked_final_*.jsonl`; marks: `evalset/final_marks/`.

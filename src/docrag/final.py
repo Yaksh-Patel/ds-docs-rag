@@ -223,6 +223,17 @@ def report() -> None:
     ok = {v: {q["id"]: good(q, m[v][q["id"]]) for q in qs} for v in VERSIONS}
     ans = {v: {"good": sum(ok[v].values()), "of": len(qs), "behaviour": Counter(r["behaviour"] for r in m[v].values()),
                "correct": Counter(r.get("correct") for r in m[v].values() if r.get("correct"))} for v in VERSIONS}  # fmt: skip
+    yes, no = [q for q in qs if q["gold"]], [q for q in qs if not q["gold"]]
+    for v, h in hits(yes, found, chunks).items():
+        g = np.array([ok[v][q["id"]] for q in yes])
+        src = np.array([q["source"] for q in yes])
+        ans[v] |= {
+            "good_ci": boot(list(ok[v].values())),
+            "answerable": {"good": int(g.sum()), "of": len(yes), "refused": sum(m[v][q["id"]]["behaviour"] == "refused" for q in yes)},
+            "no_answer_in_docs": {"good": sum(ok[v][q["id"]] for q in no), "of": len(no)},
+            "by_source": {s: f"{int(g[src == s].sum())} of {int((src == s).sum())}" for s in sorted(set(src))},
+            "good_when_section_found": f"{int(g[h].sum())} of {int(h.sum())}", "good_when_not": f"{int(g[~h].sum())} of {int((~h).sum())}",
+        }  # fmt: skip
     ans["B - A"] = paired(ok["B"], ok["A"]) | {
         "gained": [i for i in ok["B"] if ok["B"][i] and not ok["A"][i]],
         "lost": [i for i in ok["B"] if ok["A"][i] and not ok["B"][i]],
