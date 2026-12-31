@@ -62,6 +62,11 @@ test now waits for step 3, so the 180 questions can judge both. **Next: step 3,*
 - **Training, started 2026-12-31 02:29,** `python -m docrag.finetune train LR plain|hard`, results in `results/finetune_*.json`. Tuning score (MRR@10), 0.611 untrained:
   - 2e-5 plain: 0.730 (pass 3)
   - 1e-4 plain: 0.759 (pass 3)
+  - 1e-4 hard: **0.782** (pass 3), best so far. Every version was still rising at pass 3, but the plan allows three passes.
+  - 2e-5 hard: **not run,** it would have started after the owner's 6:30 am limit. `caffeinate -i .venv/bin/python -m docrag.finetune train 2e-5 hard`, about 2 h 50 min.
+- **Then part 3 of the plan:** the best version, scored once on the 134 practice questions; at least 121 to reach the final test. Not started: no trained model has
+  searched the practice or new questions.
+- **Only on this Mac, not in git:** the trained models (`index/finetune/`, about 30 MB each) and the training questions (`data/`).
 
 
 **Don't forget, once step 3 has a model (owner asked, 2026-12-31):**
