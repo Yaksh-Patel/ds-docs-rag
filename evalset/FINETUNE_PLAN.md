@@ -164,3 +164,11 @@ same 3,709, then `python -m docrag.finetune train 1e-4 hard`, and so on. Scores 
 - **Answer key:** 300 unlisted sections read; both readers accepted the same 2. **Marking:** 299 answers by five Opus agents, blind. No person has checked the
   questions or the marks.
 - **The 180 questions are now used up for judging search.** Results: `results/final.json`, `final_found.json`, `answers_final_*.jsonl`, `marked_final_*.jsonl`; marks: `evalset/final_marks/`.
+
+## The other headline numbers, set before they were run (2026-12-31)
+
+- **Compared with the 9B model and the current search,** on the same 180 questions over the docs and ML Atlas: the 4B model on the same passages, the 9B model without documents,
+  and the agent (9B, its own searches, four passages each). Prompts and settings as before, except that the agent's tool description now also names ML Atlas.
+- **Marking:** Opus agents, blind, the same rules. The 9B answers are mixed in and marked a second time, because an earlier set scored 61 good and then 56 when
+  marked twice. The differences use this second marking. **The headline score stays the first one, 139 of 180,** and both are published.
+- Nothing is chosen from these numbers. Code: `docrag.headline`.
